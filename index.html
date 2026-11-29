@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075c3a">
+<title>আল ফারুক পরিবার</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:#f4f7f2;
+ color:#183d2b
+}
+header{
+ background:linear-gradient(135deg,#064b30,#087348);
+ color:white;
+ padding:28px 18px;
+ text-align:center;
+ border-radius:0 0 25px 25px
+}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0;color:#e8d69a}
+.banner{
+ margin:16px;
+ padding:24px 15px;
+ border-radius:18px;
+ background:linear-gradient(135deg,#0a633e,#138457);
+ color:white;text-align:center
+}
+.banner h2{color:#f1d47d}
+.banner p{line-height:1.8}
+.container{padding:10px 14px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px
+}
+.card{
+ background:white;
+ border-radius:15px;
+ padding:18px 10px;
+ text-align:center;
+ box-shadow:0 2px 9px #00000012;
+ border:1px solid #e1ebdf;
+ cursor:pointer
+}
+.card .icon{font-size:30px}
+.card h3{font-size:16px;margin:9px 0 0}
+.card:active{transform:scale(.97)}
+.notice{
+ background:#e4f2e5;
+ padding:15px;
+ border-radius:12px;
+ margin:16px 0;
+ line-height:1.8
+}
+.page{display:none}
+.page.active{display:block}
+.back{
+ border:none;background:#0a6942;color:white;
+ padding:10px 16px;border-radius:10px;
+ margin-bottom:15px;font-size:16px
+}
+footer{
+ background:#064b30;color:white;
+ text-align:center;padding:20px;margin-top:25px
+}
+footer p{margin:5px;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+<div style="font-size:40px">🕌</div>
+<h1>আল ফারুক পরিবার</h1>
+<p>ঐক্য • স্মৃতি • ইলম • ভ্রাতৃত্ব</p>
+</header>
+
+<main class="container">
+
+<section id="home" class="page active">
+<div class="banner">
+<h2>আবনা ও ফুযালা পরিবার</h2>
+<p>স্মৃতির বন্ধনে, ভালোবাসার মিলনে<br>
+একসাথে এগিয়ে চলি</p>
+</div>
+
+<div class="grid">
+
+<div class="card" onclick="openPage('events')">
+<div class="icon">📅</div>
+<h3>অনুষ্ঠান ও সম্মেলন</h3>
+</div>
+
+<div class="card" onclick="openPage('registration')">
+<div class="icon">📝</div>
+<h3>অনলাইন রেজিস্ট্রেশন</h3>
+</div>
+
+<div class="card" onclick="openPage('members')">
+<div class="icon">👥</div>
+<h3>আবনা ও ফুযালা তালিকা</h3>
+</div>
+
+<div class="card" onclick="openPage('committee')">
+<div class="icon">🤝</div>
+<h3>আবনা কমিটিবৃন্দ</h3>
+</div>
+
+<div class="card" onclick="openPage('notices')">
+<div class="icon">📢</div>
+<h3>নোটিশ</h3>
+</div>
+
+<div class="card" onclick="openPage('gallery')">
+<div class="icon">🖼️</div>
+<h3>ছবি ও স্মৃতিচারণ</h3>
+</div>
+
+<div class="card" onclick="openPage('about')">
+<div class="icon">📖</div>
+<h3>আমাদের পরিচিতি</h3>
+</div>
+
+<div class="card" onclick="openPage('contact')">
+<div class="icon">☎️</div>
+<h3>যোগাযোগ</h3>
+</div>
+
+</div>
+
+<div class="notice">
+<strong>📢 ঘোষণা</strong><br>
+আল ফারুক পরিবারের সকল গুরুত্বপূর্ণ ঘোষণা
+এখানে প্রকাশ করা হবে, ইনশাআল্লাহ।
+</div>
+</section>
+
+<section id="events" class="page">
+<button class="back" onclick="openPage('home')">← ফিরে যান</button>
+<h2>📅 অনুষ্ঠান ও সম্মেলন</h2>
+<p>আল ফারুক পরিবারের সকল অনুষ্ঠান, সম্মেলন ও মিলনমেলার তথ্য এখানে প্রকাশ করা হবে।</p>
+</section>
+
+<section id="registration" class="page">
+<button class="back" onclick="openPage('home')">← ফিরে যান</button>
+<h2>📝 অনলাইন রেজিস্ট্রেশন</h2>
+<p>আবনা ও ফুযালা সম্মেলনে অংশগ্রহণের নিবন্ধন এখানে যুক্ত করা হবে।</p>
+<p>রেজিস্ট্রেশন ফরম শীঘ্রই যুক্ত হবে, ইনশাআল্লাহ।</p>
+</section>
+
+<section id="members" class="page">
+<button class="back" onclick="openPage('home')">← ফিরে যান</button>
+<h2>👥 আবনা ও ফুযালা তালিকা</h2>
+<p>আবনা ও ফুযালাদের পরিচিতি, জামাত ও শিক্ষাবর্ষের তালিকা এখানে থাকবে।</p>
+</section>
+
+<section id="committee" class="page">
+<button class="back" onclick="openPage('home')">← ফিরে যান</button>
+<h2>🤝 আবনা কমিটিবৃন্দ</h2>
+<p>কমিটির সদস্যদের নাম, পদবি, ছবি ও পরিচিতি এখানে প্রকাশ করা হবে।</p>
+</section>
+
+<section id="notices" class="page">
+<button class="back" onclick="openPage('home')">← ফিরে যান</button>
+<h2>📢 নোটিশ</h2>
+<p>সকল গুরুত্বপূর্ণ ঘোষণা ও বিজ্ঞপ্তি এই পেজে পাওয়া যাবে।</p>
+</section>
+
+<section id="gallery" class="page">
+<button class="back" onclick="openPage('home')">← ফিরে যান</button>
+<h2>🖼️ ছবি ও স্মৃতিচারণ</h2>
+<p>সম্মেলন, মাদ্রাসা ও পুরোনো স্মৃতির ছবিগুলো এখানে সাজানো হবে।</p>
+</section>
+
+<section id="about" class="page">
+<button class="back" onclick="openPage('home')">← ফিরে যান</button>
+<h2>📖 আল ফারুক পরিবার</h2>
+<p>আবনা ও ফুযালাদের পারস্পরিক সম্পর্ক, যোগাযোগ, ঐক্য ও বিভিন্ন কার্যক্রমকে সুন্দরভাবে পরিচালনার উদ্দেশ্যে এই প্ল্যাটফর্ম।</p>
+</section>
+
+<section id="contact" class="page">
+<button class="back" onclick="openPage('home')">← ফিরে যান</button>
+<h2>☎️ যোগাযোগ</h2>
+<p>আল ফারুক পরিবারের যোগাযোগ ও দায়িত্বশীল ব্যক্তিদের তথ্য এখানে যুক্ত করা হবে।</p>
+</section>
+
+</main>
+
+<footer>
+<p><strong>আল ফারুক পরিবার</strong></p>
+<p>ঐক্য • স্মৃতি • ইলম • ভ্রাতৃত্ব</p>
+<p>© Al Faruq Family</p>
+</footer>
+
+<script>
+function openPage(id){
+ document.querySelectorAll('.page').forEach(function(p){
+  p.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
