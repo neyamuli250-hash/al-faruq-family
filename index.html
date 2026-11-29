@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#075c3a">
-<title>আবনায়ে মুহাম্মাদনগর</title>
+<title>আবনায়ে মুহাম্মাদনগর | আল ফারুক পরিবার</title>
 
 <style>
 *{box-sizing:border-box}
@@ -22,7 +21,7 @@ header{
  text-align:center;
  border-radius:0 0 25px 25px
 }
-header h1{margin:0;font-size:27px}
+header h1{margin:0;font-size:26px}
 header p{margin:8px 0;color:#e8d69a}
 .banner{
  margin:16px;
@@ -49,7 +48,7 @@ header p{margin:8px 0;color:#e8d69a}
  cursor:pointer
 }
 .card .icon{font-size:30px}
-.card h3{font-size:16px;margin:9px 0 0}
+.card h3{font-size:15px;margin:9px 0 0}
 .card:active{transform:scale(.97)}
 .notice{
  background:#e4f2e5;
@@ -63,13 +62,126 @@ header p{margin:8px 0;color:#e8d69a}
 .back{
  border:none;background:#0a6942;color:white;
  padding:10px 16px;border-radius:10px;
- margin-bottom:15px;font-size:16px
+ margin-bottom:15px;font-size:16px;cursor:pointer
 }
 footer{
  background:#064b30;color:white;
  text-align:center;padding:20px;margin-top:25px
 }
 footer p{margin:5px;font-size:13px}
+h2,h3{line-height:1.6}
+.section-title{
+ background:#e5f0e6;
+ color:#075c3a;
+ padding:12px;
+ border-radius:12px;
+ margin-top:22px
+}
+.person{
+ background:white;
+ border:1px solid #e1ebdf;
+ border-radius:13px;
+ padding:14px;
+ margin:10px 0;
+ box-shadow:0 2px 6px #00000008
+}
+.person h3{margin:0 0 6px;font-size:16px}
+.person p{margin:5px 0;color:#54665b;font-size:14px}
+.badge-tag{
+ display:inline-block;
+ background:#e8f5ee;
+ color:#075c3a;
+ border:1px solid #bfe0ce;
+ padding:3px 9px;
+ border-radius:20px;
+ font-size:12px;
+ margin-right:6px;
+ margin-top:4px;
+ font-weight:bold
+}
+.call{
+ display:inline-block;
+ margin-top:8px;
+ background:#0a6942;
+ color:white;
+ text-decoration:none;
+ padding:8px 14px;
+ border-radius:8px;
+ font-size:14px
+}
+.role{
+ color:#997322;
+ font-weight:bold
+}
+.event-box{
+ background:white;
+ border-radius:16px;
+ padding:18px;
+ margin:12px 0;
+ border:1px solid #e1ebdf
+}
+.event-date{
+ font-size:23px;
+ color:#0a6942;
+ font-weight:bold;
+ text-align:center
+}
+.subtext{
+ text-align:center;
+ color:#66756b;
+ line-height:1.8
+}
+.filter-box{
+ background:white;
+ border:1px solid #e1ebdf;
+ border-radius:14px;
+ padding:12px;
+ margin:12px 0
+}
+.type-tabs{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-bottom:10px
+}
+.tab-btn{
+ flex:1;
+ min-width:80px;
+ border:1px solid #0a6942;
+ background:white;
+ color:#0a6942;
+ padding:9px 10px;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
+ font-size:14px
+}
+.tab-btn.active{
+ background:#0a6942;
+ color:white
+}
+.filter-row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px
+}
+.filter-control{
+ width:100%;
+ padding:9px 10px;
+ border:1px solid #cfe0d5;
+ border-radius:9px;
+ font-size:14px;
+ background:#fafcf9;
+ color:#183d2b
+}
+.status-msg{
+ text-align:center;
+ color:#54665b;
+ padding:16px;
+ background:white;
+ border-radius:12px;
+ border:1px solid #e1ebdf
+}
 </style>
 </head>
 
@@ -83,11 +195,23 @@ footer p{margin:5px;font-size:13px}
 
 <main class="container">
 
+<!-- HOME -->
 <section id="home" class="page active">
 <div class="banner">
 <h2>আবনা ও ফুযালা পরিবার</h2>
 <p>স্মৃতির বন্ধনে, ভালোবাসার মিলনে<br>
 একসাথে এগিয়ে চলি</p>
+</div>
+
+<div class="event-box">
+<div class="event-date">আবনা ও ফুযালা সম্মেলন ২০২৬ ইং</div>
+<p class="subtext">
+📅 ১৯ ডিসেম্বর ২০২৬ ইং<br>
+🕘 সকাল ৯টা থেকে
+</p>
+<button class="back" style="display:block;margin:auto" onclick="openPage('events')">
+অনুষ্ঠানের বিস্তারিত
+</button>
 </div>
 
 <div class="grid">
@@ -136,70 +260,141 @@ footer p{margin:5px;font-size:13px}
 
 <div class="notice">
 <strong>📢 ঘোষণা</strong><br>
-আল ফারুক পরিবারের সকল গুরুত্বপূর্ণ ঘোষণা
-এখানে প্রকাশ করা হবে, ইনশাআল্লাহ।
+আবনা ও ফুযালা সম্মেলন ২০২৬ ইং অনুষ্ঠিত হবে
+১৯ ডিসেম্বর ২০২৬, সকাল ৯টা থেকে।
+সকলকে অংশগ্রহণের আহ্বান জানানো হচ্ছে।
 </div>
 </section>
 
+<!-- EVENTS -->
 <section id="events" class="page">
 <button class="back" onclick="openPage('home')">← ফিরে যান</button>
 <h2>📅 অনুষ্ঠান ও সম্মেলন</h2>
-<p>আল ফারুক পরিবারের সকল অনুষ্ঠান, সম্মেলন ও মিলনমেলার তথ্য এখানে প্রকাশ করা হবে।</p>
+
+<div class="event-box">
+<h3 style="text-align:center;color:#0a6942">
+আবনা ও ফুযালা সম্মেলন ২০২৬ ইং
+</h3>
+<div class="event-date">১৯ ডিসেম্বর ২০২৬</div>
+<p class="subtext">⏰ সকাল ৯টা থেকে অনুষ্ঠান শুরু হবে</p>
+<p style="text-align:center">
+আবনা ও ফুযালাদের মিলন, স্মৃতিচারণ,
+পারস্পরিক সম্পর্ক ও ভ্রাতৃত্বের বন্ধন সুদৃঢ় করার
+উদ্দেশ্যে এই সম্মেলনের আয়োজন।
+</p>
+<button class="back" style="display:block;margin:auto" onclick="openPage('registration')">
+রেজিস্ট্রেশন করুন
+</button>
+</div>
 </section>
 
+<!-- REGISTRATION -->
 <section id="registration" class="page">
-<button class="back" onclick="openPage('home')">⬅</button>
+<button class="back" onclick="openPage('home')">← ফিরে যান</button>
 <h2>📝 অনলাইন রেজিস্ট্রেশন</h2>
-<p style="text-align: center; margin: 15px 0;">
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSc_svaR0HH2WaNdCZCWt8801ECynkK2DhIPqc8nixNQulSRZA/viewform?usp=sharing&ouid=115497088679886151809" 
-       target="_blank" 
-       style="display: inline-block; background-color: #0066cc; color: #ffffff; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px;">
-       নিবন্ধন ফরম পূরণ করুন
-    </a>
+<p style="text-align:center;line-height:1.8">
+আবনা ও ফুযালা সম্মেলন ২০২৬ ইং-এ অংশগ্রহণের জন্য
+নিচের বাটনে চাপ দিয়ে রেজিস্ট্রেশন সম্পন্ন করুন।
+</p>
+<p style="text-align:center;margin:20px 0">
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSc_svaR0HH2WaNdCZCWt8801ECynkK2DhIPqc8nixNQulSRZA/viewform?usp=sharing&ouid=115497088679886151809"
+target="_blank"
+style="display:inline-block;background:#087348;color:white;padding:14px 24px;text-decoration:none;border-radius:10px;font-weight:bold">
+📝 নিবন্ধন ফরম পূরণ করুন
+</a>
 </p>
 </section>
 
+<!-- MEMBERS (LIVE FIRESTORE) -->
 <section id="members" class="page">
 <button class="back" onclick="openPage('home')">← ফিরে যান</button>
 <h2>👥 আবনা ও ফুযালা তালিকা</h2>
-<p>আবনা ও ফুযালাদের পরিচিতি, জামাত ও শিক্ষাবর্ষের তালিকা এখানে থাকবে।</p>
+
+<div class="filter-box">
+ <div class="type-tabs">
+  <button type="button" class="tab-btn active" data-type="সবাই" onclick="setMemberType('সবাই', this)">সবাই</button>
+  <button type="button" class="tab-btn" data-type="আবনা" onclick="setMemberType('আবনা', this)">আবনা</button>
+  <button type="button" class="tab-btn" data-type="ফুযালা" onclick="setMemberType('ফুযালা', this)">ফুযালা</button>
+ </div>
+
+ <div class="filter-row">
+  <select id="batchFilter" class="filter-control" onchange="applyMemberFilters()">
+   <option value="">সকল ব্যাজ / সাল</option>
+  </select>
+
+  <select id="upazilaFilter" class="filter-control" onchange="applyMemberFilters()">
+   <option value="">সকল উপজেলা</option>
+  </select>
+ </div>
+
+ <input type="text" id="searchFilter" class="filter-control" style="margin-top:8px" placeholder="নাম বা ফোন দিয়ে খুঁজুন..." oninput="applyMemberFilters()">
+</div>
+
+<p id="memberCount" class="subtext" style="margin:8px 0;font-weight:bold"></p>
+<div id="firestoreMembersList">
+ <p class="status-msg">তালিকা লোড হচ্ছে...</p>
+</div>
 </section>
 
+<!-- COMMITTEE -->
 <section id="committee" class="page">
 <button class="back" onclick="openPage('home')">← ফিরে যান</button>
 <h2>🤝 আবনা কমিটিবৃন্দ</h2>
-<p>কমিটির সদস্যদের নাম, পদবি, ছবি ও পরিচিতি এখানে প্রকাশ করা হবে।</p>
+<p class="subtext">আবনা ও ফুযালা সম্মেলন ২০২৬ ইং<br>দায়িত্বশীলদের তালিকা</p>
+
+<h3 class="section-title">🕌 সম্মানিত মজলিসে শূরা সদস্যবৃন্দ</h3>
+<div id="shuraList"></div>
+
+<h3 class="section-title">📋 অনুষ্ঠান পরিচালনা কমিটি</h3>
+<div id="committeeList"></div>
+
+<h3 class="section-title">🤝 সহযোগী সদস্যবৃন্দ</h3>
+<div id="supportList"></div>
 </section>
 
+<!-- NOTICES -->
 <section id="notices" class="page">
 <button class="back" onclick="openPage('home')">← ফিরে যান</button>
 <h2>📢 নোটিশ</h2>
-<p>সকল গুরুত্বপূর্ণ ঘোষণা ও বিজ্ঞপ্তি এই পেজে পাওয়া যাবে।</p>
+<div class="notice">
+আবনা ও ফুযালা সম্মেলন ২০২৬ ইং<br>
+📅 ১৯ ডিসেম্বর ২০২৬<br>
+⏰ সকাল ৯টা থেকে
+</div>
+<p>সকল গুরুত্বপূর্ণ ঘোষণা ও বিজ্ঞপ্তি এখানে প্রকাশ করা হবে।</p>
 </section>
 
+<!-- GALLERY -->
 <section id="gallery" class="page">
 <button class="back" onclick="openPage('home')">← ফিরে যান</button>
 <h2>🖼️ ছবি ও স্মৃতিচারণ</h2>
 <p>সম্মেলন, মাদ্রাসা ও পুরোনো স্মৃতির ছবিগুলো এখানে সাজানো হবে।</p>
 </section>
 
+<!-- ABOUT -->
 <section id="about" class="page">
 <button class="back" onclick="openPage('home')">← ফিরে যান</button>
-<h2>📖 আল ফারুক পরিবার</h2>
-<p>আবনা ও ফুযালাদের পারস্পরিক সম্পর্ক, যোগাযোগ, ঐক্য ও বিভিন্ন কার্যক্রমকে সুন্দরভাবে পরিচালনার উদ্দেশ্যে এই প্ল্যাটফর্ম।</p>
+<h2>📖 আমাদের পরিচিতি</h2>
+<p>
+আবনা ও ফুযালাদের পারস্পরিক সম্পর্ক, যোগাযোগ,
+ঐক্য ও বিভিন্ন কার্যক্রমকে সুন্দরভাবে পরিচালনার
+উদ্দেশ্যে এই প্ল্যাটফর্ম।
+</p>
 </section>
 
+<!-- CONTACT -->
 <section id="contact" class="page">
 <button class="back" onclick="openPage('home')">← ফিরে যান</button>
 <h2>☎️ যোগাযোগ</h2>
-<p>আল ফারুক পরিবারের যোগাযোগ ও দায়িত্বশীল ব্যক্তিদের তথ্য এখানে যুক্ত করা হবে।</p>
+<p>আল ফারুক পরিবারের যোগাযোগ ও দায়িত্বশীলদের তথ্য এখানে যুক্ত করা হবে।</p>
 </section>
 
 </main>
 
 <footer>
-<p><strong>আল ফারুক পরিবার</strong></p>
-<p>জামিয়া উমার বিন খাত্তাব রা:মুহাম্মাদ নগর মাদ্রাসা খুলনা</p>
+<p><strong>আবনায়ে মুহাম্মাদনগর</strong></p>
+<p>জামিয়া উমার বিন খাত্তাব (রা.)</p>
+<p>মুহাম্মাদনগর, খুলনা</p>
 <p>© Al Faruq Family</p>
 </footer>
 
@@ -211,6 +406,205 @@ function openPage(id){
  document.getElementById(id).classList.add('active');
  window.scrollTo(0,0);
 }
+
+function bnToEn(number){
+ if(!number) return "";
+ return String(number).replace(/[০-৯]/g,function(d){
+  return "0123456789"["০১২৩৪৫৬৭৮৯".indexOf(d)];
+ });
+}
+
+function personCard(name,phone,role,extraTags){
+ let tel=bnToEn(phone || "").replace(/[^0-9+]/g,'');
+ return `
+ <div class="person">
+  <h3>${name || "নাম দেওয়া হয়নি"}</h3>
+  ${role ? `<p class="role">${role}</p>` : ""}
+  ${extraTags || ""}
+  ${phone ? `<p>📞 ${phone}</p>` : ""}
+  ${tel ? `<a class="call" href="tel:${tel}">ফোন করুন</a>` : ""}
+ </div>`;
+}
+
+/* SHURA */
+const shura=[
+["মুফতী আব্দুল হাই দা.বা.","০১৭১১৯০৬৮১৩"],
+["মাওলানা সাইফুদ্দীন দা.বা.","০১৯৯৬৪৬৫৬৬৬"],
+["মাও: আবু বকর","০১৫২১৭৬৭৫৪৮"],
+["মুফতী মিজানুর রশিদ দা.বা.","০১৯১২১১৪৯৯০"],
+["মাওলানা হাফীজুর রহমান দা:বা:","০১৯১১০৭৩৫৭৬"],
+["মুফতী শুআইব আহমাদ দা:বা:","০১৯১৪৬৫৪৩১২"],
+["মুফতী মাহমুদুল হাসান দা:বা:","০১৯১৬৩৩৩১৯৪"],
+["মুফতী তৈয়্যেবুর রহমান দা.বা.","০১৯৩৬৮১৬০৮২"],
+["মুফতী ইমরান হুসাইন","০১৭১১৮০০৯৭৮৪"],
+["মুফতী মাসউদুর রহমান দা.বা.","০১৯৩৪৭২১৪৯৩"],
+["মুফতী আব্দুল্লাহ আল মারুফ দা.বা.","০১৬০৫০১০৮৫৩"],
+["হাফেজ বশির উদ্দিন দা:বা:","০১৭৬৬২৯৩৫১৭"]
+];
+
+/* ORGANIZING COMMITTEE */
+const committee=[
+["মুফতী মাসউদ দা.বা.","০১৯৩৪৭২১৪৯৩","সভাপতি"],
+["মুফতী জহিরুল হক","০১৯১১০৯৫৭৯৩","সহ-সভাপতি"],
+["মাওলানা মাসুম বিল্লাহ","০১৯২০২৮৫৪৯৫","সহ-সভাপতি"],
+["মুফতী আব্দুল্লাহ আল মারুফ","০১৬০৫০১০৮৫৩","সাধারণ সম্পাদক"],
+["মুফতী ইসমাইল","০১৯১১৫৭৭৬৬৬","সদস্য"],
+["মুফতী আব্দুল আজিজ","০১৪০৫৫৭৮৬২৯","সহ-সাধারণ সম্পাদক"],
+["মাওলানা ইকবাল হোসেন","০১৯১২১৭৬১৩৬","সহ-সাধারণ সম্পাদক"],
+["মাওলানা সাআদ আহমাদ","০১৯৪২০৭৯৫০৭","অর্থ সম্পাদক"],
+["মাওলানা আবু বকর","০১৯১১০১৮৭৫৩","সহ-অর্থ সম্পাদক"],
+["মুফতী মোহাম্মাদুল্লাহ","০১৯৩৮৭৩৭৮৯৩","প্রচার সম্পাদক"],
+["মাওলানা মিজান","০১৯১১৮১১৮৩১","সহ-প্রচার সম্পাদক"],
+["মাওলানা তোহা","০১৯৯৪০৫০৪২৪","সহ-প্রচার সম্পাদক"],
+["মুফতী ওসমান গনি","০১৯২০৮৬৪৮৪৩","সদস্য"],
+["মুফতী আব্দুল আজিজ","০১৪০৫৫৭৮৬২৯","প্রকাশনা সম্পাদক"],
+["মুফতী বেলাল বিন সিদ্দিক","০১৩০৩৯৫৭০৩৫","প্রকাশনা সম্পাদক"],
+["মুফতি বেলাল বিন সিদ্দিক","০১৩০৩৯৫৭০৩৫","দপ্তর সম্পাদক"]
+];
+
+/* SUPPORTING MEMBERS */
+const support=[
+["মৌলভী অহিদুজ্জামান (কালিগঞ্জ হুজুর)","০১৮৮১০৬৬৬৬৬"],
+["মাওলানা আরাফাত","০১৭৫৮৪১৯"],
+["মাওলানা শফিকুর রহমান","০১৯৬৩২৩৫৮৮১"],
+["মাওলানা ওয়ালিদ","০১৪০৮৮৮১۱۰৪"],
+["মাওলানা ফয়সাল","০১৫৬৮০৫৪৬৫৭"],
+["মাওলানা যুবায়ের","০১৯৬৬০০৮৩৮৬"],
+["মাওলানা নুরুল্লাহ","০১৯০৫৪৫৬০৫০"],
+["মুফতী আব্দুল্লাহ ফাহাদ","০১৫৬৮৩২৩৫৪০"],
+["মাওলানা আমিন সরদার","০১৯৩১০৪৪০৯০"],
+["মৌলভী মাহবুবুর রহমান","০১৩১৩৮৭৭৯১২"],
+["মাওলানা আতাউল্লাহ","০১৯৩৬০২৩২১০"],
+["মাওলানা হাসিবুর রহমান","০১৩৩৮৫১৫১২৬"],
+["মাওলানা নুর আলম","০১৪০৩৩১৪৮২৯"],
+["মাওলানা মাহদী হাসান","০১৮৬৬৮৮৮৭৯০"],
+["মোঃ নিয়ামুল ইসলাম","০১৭৪০০০৭৭৩৫"],
+["মোঃ আবু জাহিদ","০১৬১১৩৭৯৭০৮"],
+["মোঃ রাকিবুল ইসলাম","০১৭৪৭৩৬২৭১১"],
+["মো: নাফিজ","০১৯৬৯০৮৬৮৭০"],
+["মো: জহির","০১৯৬২০৬৬৩৩৯"]
+];
+
+document.getElementById("shuraList").innerHTML=
+ shura.map((p,i)=>personCard((i+1)+". "+p[0],p[1],"মজলিসে শূরা সদস্য")).join("");
+
+document.getElementById("committeeList").innerHTML=
+ committee.map(p=>personCard(p[0],p[1],p[2])).join("");
+
+document.getElementById("supportList").innerHTML=
+ support.map((p,i)=>personCard((i+1)+". "+p[0],p[1],"সহযোগী সদস্য")).join("");
+
+/* FIRESTORE MEMBERS STATE & FILTERING */
+let allMembers = [];
+let selectedMemberType = "সবাই";
+
+function setMemberType(type, btn){
+ selectedMemberType = type;
+ document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+ if(btn) btn.classList.add("active");
+ applyMemberFilters();
+}
+
+function populateFilterOptions(members){
+ const batchSelect = document.getElementById("batchFilter");
+ const upazilaSelect = document.getElementById("upazilaFilter");
+ const prevBatch = batchSelect.value;
+ const prevUpazila = upazilaSelect.value;
+
+ const batches = [...new Set(members.map(m => (m.batch || "").trim()).filter(Boolean))].sort();
+ const upazilas = [...new Set(members.map(m => (m.upazila || "").trim()).filter(Boolean))].sort();
+
+ batchSelect.innerHTML = `<option value="">সকল ব্যাজ / সাল</option>` +
+  batches.map(b => `<option value="${b}">${b}</option>`).join("");
+
+ upazilaSelect.innerHTML = `<option value="">সকল উপজেলা</option>` +
+  upazilas.map(u => `<option value="${u}">${u}</option>`).join("");
+
+ if(batches.includes(prevBatch)) batchSelect.value = prevBatch;
+ if(upazilas.includes(prevUpazila)) upazilaSelect.value = prevUpazila;
+}
+
+function applyMemberFilters(){
+ const batchVal = document.getElementById("batchFilter").value.trim();
+ const upazilaVal = document.getElementById("upazilaFilter").value.trim();
+ const queryVal = document.getElementById("searchFilter").value.trim().toLowerCase();
+ const listEl = document.getElementById("firestoreMembersList");
+ const countEl = document.getElementById("memberCount");
+
+ const filtered = allMembers.filter(m => {
+  const mType = (m.type || "").trim();
+  const mBatch = (m.batch || "").trim();
+  const mUpazila = (m.upazila || "").trim();
+  const mName = (m.name || "").toLowerCase();
+  const mPhoneBn = (m.phone || "").toLowerCase();
+  const mPhoneEn = bnToEn(m.phone || "").toLowerCase();
+
+  const matchType = (selectedMemberType === "সবাই") || (mType === selectedMemberType);
+  const matchBatch = !batchVal || (mBatch === batchVal);
+  const matchUpazila = !upazilaVal || (mUpazila === upazilaVal);
+  const matchQuery = !queryVal ||
+   mName.includes(queryVal) ||
+   mPhoneBn.includes(queryVal) ||
+   mPhoneEn.includes(queryVal);
+
+  return matchType && matchBatch && matchUpazila && matchQuery;
+ });
+
+ countEl.textContent = `মোট পাওয়া গেছে: ${filtered.length} জন`;
+
+ if(!filtered.length){
+  listEl.innerHTML = `<p class="status-msg">এই শর্তে কোনো সদস্য পাওয়া যায়নি।</p>`;
+  return;
+ }
+
+ listEl.innerHTML = filtered.map((m, idx) => {
+  const tags = [
+   m.type ? `<span class="badge-tag">${m.type}</span>` : "",
+   m.batch ? `<span class="badge-tag">ব্যাজ: ${m.batch}</span>` : "",
+   m.upazila ? `<span class="badge-tag">উপজেলা: ${m.upazila}</span>` : ""
+  ].filter(Boolean).join("");
+
+  return personCard(
+   (idx + 1) + ". " + (m.name || "নাম নেই"),
+   m.phone || "",
+   m.address || "",
+   tags ? `<div style="margin:6px 0">${tags}</div>` : ""
+  );
+ }).join("");
+}
+
+window.renderFirestoreMembers = function(members){
+ allMembers = members;
+ populateFilterOptions(allMembers);
+ applyMemberFilters();
+};
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDX1LlHwduiK2LzHVatgLUkuMLza5CDkjM",
+ authDomain: "abnaye-muhammadnagar.firebaseapp.com",
+ projectId: "abnaye-muhammadnagar",
+ storageBucket: "abnaye-muhammadnagar.firebasestorage.app",
+ messagingSenderId: "706252909814",
+ appId: "1:706252909814:web:ba4ccbd13a0055a1a090d7"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const listEl = document.getElementById("firestoreMembersList");
+
+onSnapshot(collection(db, "members"), (snapshot) => {
+ const members = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+ window.renderFirestoreMembers(members);
+}, (error) => {
+ console.error("Firestore error:", error);
+ listEl.innerHTML = `<p class="status-msg">তালিকা লোড করা যায়নি। অনুগ্রহ করে Rules ও ইন্টারনেট সংযোগ যাচাই করুন।</p>`;
+});
 </script>
 
 </body>
