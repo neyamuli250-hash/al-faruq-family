@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | আল ফারুক পরিবার</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f1f5f1;color:#183b2a
+}
+header{
+ background:#145c3b;color:white;padding:20px;
+ text-align:center
+}
+.container{max-width:1000px;margin:auto;padding:15px}
+.card{
+ background:white;padding:18px;border-radius:14px;
+ margin:14px 0;box-shadow:0 3px 12px #0001
+}
+input,select,button{
+ width:100%;padding:12px;margin:7px 0;
+ border-radius:9px;border:1px solid #ccc;font-size:16px
+}
+button{
+ background:#176b45;color:white;border:0;
+ font-weight:bold;cursor:pointer
+}
+button.danger{background:#b42323}
+button.secondary{background:#64748b}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#app{display:none}
+.member{
+ border:1px solid #ddd;border-radius:12px;
+ padding:13px;margin:10px 0;background:#fff
+}
+.member h3{margin:4px 0}
+.small{font-size:13px;color:#666}
+#status{padding:8px;color:#b42323}
+@media(max-width:600px){
+ .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>আল ফারুক পরিবার</h2>
+<p>অ্যাডমিন প্যানেল</p>
+</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="login" class="card">
+<h3>🔐 অ্যাডমিন লগইন</h3>
+<input id="email" type="email" placeholder="অ্যাডমিন ইমেইল">
+<input id="password" type="password" placeholder="পাসওয়ার্ড">
+<button id="loginBtn">লগইন করুন</button>
+<div id="status"></div>
+</div>
+
+<!-- ADMIN APP -->
+<div id="app">
+
+<div class="card">
+<h3>অ্যাডমিন ড্যাশবোর্ড</h3>
+<button id="logoutBtn" class="secondary">লগআউট</button>
+</div>
+
+<div class="card">
+<h3 id="formTitle">➕ নতুন সদস্য যোগ করুন</h3>
+
+<input id="name" placeholder="সদস্যের নাম">
+<input id="phone" placeholder="মোবাইল নম্বর">
+
+<select id="type">
+<option value="আবনা">আবনা</option>
+<option value="ফুযালা">ফুযালা</option>
+</select>
+
+<input id="batch" placeholder="জামাত / সাল">
+<input id="upazila" placeholder="উপজেলা">
+<input id="address" placeholder="ঠিকানা">
+
+<button id="saveBtn">সদস্য সংরক্ষণ করুন</button>
+<button id="cancelEdit" class="secondary" style="display:none">
+সম্পাদনা বাতিল
+</button>
+
+<div id="formStatus"></div>
+</div>
+
+<div class="card">
+<h3>👥 সদস্য তালিকা</h3>
+<input id="search" placeholder="নাম বা মোবাইল দিয়ে খুঁজুন">
+
+<div class="row">
+<select id="filterType">
+<option value="">সব সদস্য</option>
+<option value="আবনা">আবনা</option>
+<option value="ফুযালা">ফুযালা</option>
+</select>
+
+<select id="filterBatch">
+<option value="">সব জামাত / সাল</option>
+</select>
+</div>
+
+<div id="count"></div>
+<div id="members"></div>
+</div>
+
+</div>
+</div>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+}
+from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ getDocs,
+ addDoc,
+ updateDoc,
+ deleteDoc,
+ doc
+}
+from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+/* এখানে তোমার index.html এর Firebase config বসাতে হবে */
+const firebaseConfig = {
+  apiKey: "AIzaSyDX1LlHwduiK2LzHVatgLUkuMLza5CDkjM",
+  authDomain: "abnaye-muhammadnagar.firebaseapp.com",
+  projectId: "abnaye-muhammadnagar",
+  storageBucket: "abnaye-muhammadnagar.firebasestorage.app",
+  messagingSenderId: "706252909814",
+  appId: "1:706252909814:web:ba4ccbd13a0055a1a090d7"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+let allMembers = [];
+let editingId = null;
+
+function escapeHTML(value=""){
+ return String(value).replace(/[&<>"']/g, char => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
+}
+
+/* LOGIN */
+$("loginBtn").onclick = async () => {
+ $("status").textContent = "লগইন হচ্ছে...";
+ try{
+  await signInWithEmailAndPassword(
+   auth,$("email").value.trim(),$("password").value
+  );
+  $("status").textContent="";
+ }catch(e){
+  $("status").textContent="লগইন ব্যর্থ। ইমেইল/পাসওয়ার্ড যাচাই করো।";
+ }
+};
+
+onAuthStateChanged(auth,user=>{
+ if(user){
+  $("login").style.display="none";
+  $("app").style.display="block";
+  loadMembers();
+ }else{
+  $("login").style.display="block";
+  $("app").style.display="none";
+ }
+});
+
+$("logoutBtn").onclick=()=>signOut(auth);
+
+/* LOAD MEMBERS */
+async function loadMembers(){
+ $("members").innerHTML="তথ্য লোড হচ্ছে...";
+ try{
+  const snap=await getDocs(collection(db,"members"));
+  allMembers=snap.docs.map(d=>({id:d.id,...d.data()}));
+  makeBatchOptions();
+  renderMembers();
+ }catch(e){
+  $("members").innerHTML="তথ্য লোড করা যায়নি। Firebase Rules পরীক্ষা করো।";
+ }
+}
+
+function makeBatchOptions(){
+ const batches=[...new Set(allMembers.map(m=>m.batch).filter(Boolean))];
+ const select=$("filterBatch");
+ select.innerHTML='<option value="">সব জামাত / সাল</option>';
+ batches.forEach(b=>{
+  const opt=document.createElement("option");
+  opt.value=b;opt.textContent=b;
+  select.appendChild(opt);
+ });
+}
+
+function renderMembers(){
+ const q=$("search").value.trim().toLowerCase();
+ const type=$("filterType").value;
+ const batch=$("filterBatch").value;
+
+ const list=allMembers.filter(m=>{
+  const text=[m.name,m.phone,m.batch,m.upazila,m.address]
+   .join(" ").toLowerCase();
+  return (!q||text.includes(q)) &&
+         (!type||m.type===type) &&
+         (!batch||m.batch===batch);
+ });
+
+ $("count").textContent="দেখানো হচ্ছে "+list.length+" জন সদস্য";
+ $("members").innerHTML="";
+
+ list.forEach(m=>{
+  const div=document.createElement("div");
+  div.className="member";
+
+  div.innerHTML=`
+   <h3>${escapeHTML(m.name||"নাম নেই")}</h3>
+   <p>ধরন: ${escapeHTML(m.type||"—")}</p>
+   <p>মোবাইল: ${escapeHTML(m.phone||"—")}</p>
+   <p>জামাত / সাল: ${escapeHTML(m.batch||"—")}</p>
+   <p>উপজেলা: ${escapeHTML(m.upazila||"—")}</p>
+   <p>ঠিকানা: ${escapeHTML(m.address||"—")}</p>
+   <button class="edit">✏️ সম্পাদনা</button>
+   <button class="delete danger">🗑️ মুছে ফেলুন</button>
+  `;
+
+  div.querySelector(".edit").onclick=()=>editMember(m);
+  div.querySelector(".delete").onclick=()=>removeMember(m);
+
+  $("members").appendChild(div);
+ });
+}
+
+/* ADD / UPDATE */
+$("saveBtn").onclick=async()=>{
+ const data={
+  name:$("name").value.trim(),
+  phone:$("phone").value.trim(),
+  type:$("type").value,
+  batch:$("batch").value.trim(),
+  upazila:$("upazila").value.trim(),
+  address:$("address").value.trim()
+ };
+
+ if(!data.name){
+  $("formStatus").textContent="সদস্যের নাম লিখুন";
+  return;
+ }
+
+ $("saveBtn").disabled=true;
+
+ try{
+  if(editingId){
+   await updateDoc(doc(db,"members",editingId),data);
+   $("formStatus").textContent="সদস্যের তথ্য পরিবর্তন হয়েছে";
+  }else{
+   await addDoc(collection(db,"members"),data);
+   $("formStatus").textContent="নতুন সদস্য যোগ হয়েছে";
+  }
+
+  resetForm();
+  await loadMembers();
+
+ }catch(e){
+  $("formStatus").textContent="সংরক্ষণ হয়নি। Firebase Rules পরীক্ষা করুন।";
+ }finally{
+  $("saveBtn").disabled=false;
+ }
+};
+
+/* EDIT */
+function editMember(m){
+ editingId=m.id;
+ $("name").value=m.name||"";
+ $("phone").value=m.phone||"";
+ $("type").value=m.type||"আবনা";
+ $("batch").value=m.batch||"";
+ $("upazila").value=m.upazila||"";
+ $("address").value=m.address||"";
+
+ $("formTitle").textContent="✏️ সদস্যের তথ্য পরিবর্তন";
+ $("saveBtn").textContent="পরিবর্তন সংরক্ষণ";
+ $("cancelEdit").style.display="block";
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* DELETE */
+async function removeMember(m){
+ if(!confirm(m.name+" — এই সদস্যকে মুছে ফেলতে চাও?"))return;
+
+ try{
+  await deleteDoc(doc(db,"members",m.id));
+  await loadMembers();
+ }catch(e){
+  alert("মুছে ফেলা যায়নি। Firebase Rules পরীক্ষা করুন।");
+ }
+}
+
+/* RESET FORM */
+function resetForm(){
+ editingId=null;
+ $("name").value="";
+ $("phone").value="";
+ $("type").value="আবনা";
+ $("batch").value="";
+ $("upazila").value="";
+ $("address").value="";
+ $("formTitle").textContent="➕ নতুন সদস্য যোগ করুন";
+ $("saveBtn").textContent="সদস্য সংরক্ষণ করুন";
+ $("cancelEdit").style.display="none";
+}
+
+$("cancelEdit").onclick=resetForm;
+
+$("search").oninput=renderMembers;
+$("filterType").onchange=renderMembers;
+$("filterBatch").onchange=renderMembers;
+
+</script>
+</body>
+</html>
