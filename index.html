@@ -82,7 +82,7 @@ textarea.input{min-height:100px;resize:vertical}
 .mem-form{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:440px;max-height:90vh;overflow:auto;color:var(--ink)}
 .mem-form label{display:block;font-size:13px;color:var(--muted);margin-top:8px}
 .mem-form .input{margin-top:3px}
-#memModal .mem-form p,#dawModal .mem-form p{color:var(--muted);margin:6px 0 0}
+#memModal .mem-form p,#dawModal .mem-form p,#comModal .mem-form p{color:var(--muted);margin:6px 0 0}
 .gal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .gal-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;position:relative}
 .gal-item img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#e5f0e6}
@@ -162,7 +162,9 @@ textarea.input{min-height:100px;resize:vertical}
 
 <section id="committee" class="page"><button class="back" onclick="history.back()">← ফিরে যান</button><h2>🤝 আবনা কমিটিবৃন্দ</h2>
 <p class="subtext">আবনা ও ফুযালা সম্মেলন ২০২৬ ইং — দায়িত্বশীলদের তালিকা</p>
-<h3 class="section-title">🕌 সম্মানিত মজলিসে শূরা সদস্যবৃন্দ</h3><div id="shuraList"></div>
+<div id="comAdmin"></div>
+<h3 class="section-title">🕌 সম্মানিত মজলিসে শূরার সদস্যবৃন্দ</h3><div id="shuraList"></div>
+<h3 class="section-title">🕌 সম্মানিত মুয়িনে মজলিসে শূরার সদস্যবৃন্দ</h3><div id="muinList"></div>
 <h3 class="section-title">📋 অনুষ্ঠান পরিচালনা কমিটি</h3><div id="committeeList"></div>
 <h3 class="section-title">🤝 সহযোগী সদস্যবৃন্দ</h3><div id="supportList"></div></section>
 
@@ -196,6 +198,12 @@ textarea.input{min-height:100px;resize:vertical}
 <button class="nav-btn" data-page="notices" onclick="openPage('notices')"><span class="nav-icon">📢</span><span>নোটিশ</span></button>
 <button class="nav-btn" data-page="contact" onclick="openPage('contact')"><span class="nav-icon">☎</span><span>যোগাযোগ</span></button>
 </nav>
+<div id="comModal" class="lightbox" hidden><div class="mem-form"><h3 id="cTitle" style="margin:0 0 6px;color:var(--green)"></h3>
+<label for="cGroup">তালিকা</label><select id="cGroup" class="input"><option value="shura">মজলিসে শূরা সদস্যবৃন্দ</option><option value="muin">মুয়িনে মজলিসে শূরা সদস্যবৃন্দ</option><option value="committee">অনুষ্ঠান পরিচালনা কমিটি</option><option value="support">সহযোগী সদস্যবৃন্দ</option></select>
+<label for="cName">নাম</label><input id="cName" class="input" maxlength="80" placeholder="নাম">
+<label for="cRole">পদবি (কমিটির জন্য, যেমন সভাপতি)</label><input id="cRole" class="input" placeholder="পদবি">
+<label for="cPhone">মোবাইল</label><input id="cPhone" class="input" type="tel" inputmode="tel" placeholder="01XXXXXXXXX">
+<div class="btn-row"><button type="button" class="btn" id="cSave">সংরক্ষণ করুন</button><button type="button" class="btn outline" id="cCancel">বাতিল</button></div><p class="subtext" id="cMsg"></p></div></div>
 <div id="dawModal" class="lightbox" hidden><div class="mem-form"><h3 id="dTitle" style="margin:0 0 6px;color:var(--green)"></h3>
 <label for="dYear">শিক্ষাবর্ষ (ইংরেজি সাল)</label><input id="dYear" class="input" list="yearList" placeholder="যেমন ২০২৭-২৮"><datalist id="yearList"></datalist>
 <label for="dHijri">হিজরি সাল</label><input id="dHijri" class="input" placeholder="যেমন ১৪৪৮-৪৯ হি.">
@@ -241,19 +249,132 @@ function showPage(id){
   if(id==='gallery')initGallery();
   if(id==='feedback')initFeedback();
   if(id==='dawra')initDawra();
+  if(id==='committee'||id==='contact')initCommittee();
 }
 function openPage(id){location.hash==='#'+id?showPage(id):(location.hash=id);}
 addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
 showPage(location.hash.slice(1));
 
 /* কমিটি */
-const shura=[['মুফতী আব্দুল হাই দা.বা.','০১৭১১৯০৬৮১৩'],['মাওলানা সাইফুদ্দীন দা.বা.','০১৯৯৬৪৬৫৬৬৬'],['মাওলানা আবু বকর','০১৫২১৭৬৭৫৪৮'],['মুফতী মিজানুর রশিদ দা.বা.','০১৯১২১১৪৯৯০'],['মাওলানা হাফীজুর রহমান দা.বা.','০১৯১১০৭৩৫৭৬'],['মুফতী শুআইব আহমাদ দা.বা.','০১৯১৪৬৫৪৩১২'],['মুফতী মাহমুদুল হাসান দা.বা.','০১৯১৬৩৩৩১৯৪'],['মুফতী তৈয়্যেবুর রহমান দা.বা.','০১৯৩৬৮১৬০৮২'],['মুফতী ইমরান হুসাইন','০১৭১১৮০০৯৭৮৪'],['মুফতী মাসউদুর রহমান দা.বা.','০১৯৩৪৭২১৪৯৩'],['মুফতী আব্দুল্লাহ আল মারুফ দা.বা.','০১৬০৫০১০৮৫৩'],['হাফেজ বশির উদ্দিন দা.বা.','০১৭৬৬২৯৩৫১৭']];
-const committee=[['মুফতী মাসউদ দা.বা.','০১৯৩৪৭২১৪৯৩','সভাপতি'],['মুফতী জহিরুল হক','০১৯১১০৯৫৭৯৩','সহ-সভাপতি'],['মাওলানা মাসুম বিল্লাহ','০১৯২০২৮৫৪৯৫','সহ-সভাপতি'],['মুফতী আব্দুল্লাহ আল মারুফ','০১৬০৫০১০৮৫৩','সাধারণ সম্পাদক'],['মুফতী আব্দুল আজিজ','০১৪০৫৫৭৮৬২৯','সহ-সাধারণ সম্পাদক ও প্রকাশনা সম্পাদক'],['মাওলানা ইকবাল হোসেন','০১৯১২১৭৬১৩৬','সহ-সাধারণ সম্পাদক'],['মাওলানা সাআদ আহমাদ','০১৯৪২০৭৯৫০৭','অর্থ সম্পাদক'],['মাওলানা আবু বকর','০১৯১১০১৮৭৫৩','সহ-অর্থ সম্পাদক'],['মুফতী মোহাম্মাদুল্লাহ','০১৯৩৮৭৩৭৮৯৩','প্রচার সম্পাদক'],['মাওলানা মিজান','০১৯১১৮১১৮৩১','সহ-প্রচার সম্পাদক'],['মাওলানা তোহা','০১৯৯৪০৫০৪২৪','সহ-প্রচার সম্পাদক'],['মুফতী বেলাল বিন সিদ্দিক','০১৩০৩৯৫৭০৩৫','প্রকাশনা সম্পাদক ও দপ্তর সম্পাদক'],['মুফতী ইসমাইল','০১৯১১৫৭৭৬৬৬','সদস্য'],['মুফতী ওসমান গনি','০১৯২০৮৬৪৮৪৩','সদস্য']];
-const support=[['মৌলভী অহিদুজ্জামান (কালিগঞ্জ হুজুর)','০১৮৮১০৬৬৬৬৬'],['মাওলানা আরাফাত','০১৭৫৮৪১৯'],['মাওলানা শফিকুর রহমান','০১৯৬৩২৩৫৮৮১'],['মাওলানা ওয়ালিদ','০১৪০৮৮৮১১০৪'],['মাওলানা ফয়সাল','০১৫৬৮০৫৪৬৫৭'],['মাওলানা যুবায়ের','০১৯৬৬০০৮৩৮৬'],['মাওলানা নুরুল্লাহ','০১৯০৫৪৫৬০৫০'],['মুফতী আব্দুল্লাহ ফাহাদ','০১৫৬৮৩২৩৫৪০'],['মাওলানা আমিন সরদার','০১৯৩১০৪৪০৯০'],['মৌলভী মাহবুবুর রহমান','০১৩১৩৮৭৭৯১২'],['মাওলানা আতাউল্লাহ','০১৯৩৬০২৩২১০'],['মাওলানা হাসিবুর রহমান','০১৩৩৮৫১৫১২৬'],['মাওলানা নুর আলম','০১৪০৩৩১৪৮২৯'],['মাওলানা মাহদী হাসান','০১৮৬৬৮৮৮৭৯০'],['মোঃ নিয়ামুল ইসলাম','০১৭৪০০০৭৭৩৫'],['মোঃ আবু জাহিদ','০১৬১১৩৭৯৭০৮'],['মোঃ রাকিবুল ইসলাম','০১৭৪৭৩৬২৭১১'],['মোঃ নাফিজ','০১৯৬৯০৮৬৮৭০'],['মোঃ জহির','০১৯৬২০৬৬৩৩৯']];
-$('shuraList').innerHTML=shura.map((p,i)=>card({title:bn(i+1)+'. '+p[0],role:'মজলিসে শূরা সদস্য',phone:p[1]})).join('');
-$('committeeList').innerHTML=committee.map(p=>card({title:p[0],role:p[2],phone:p[1]})).join('');
-$('supportList').innerHTML=support.map((p,i)=>card({title:bn(i+1)+'. '+p[0],role:'সহযোগী সদস্য',phone:p[1]})).join('');
-$('contactList').innerHTML=committee.slice(0,4).filter((p,i)=>i!==1&&i!==2).map(p=>card({title:p[0],role:p[2],phone:p[1]})).join('');
+const shura=[['মুফতী আব্দুল হাই দা.বা.','০১৯১৬৩৩৩১৯৪'],['মাওলানা সাইফুদ্দীন দা.বা.','০১৯৩৬৮১৬০৮২'],['মুফতী মিজানুর রশিদ দা.বা.','০১৯৩৪৭২১৪৯৩'],['মুফতী তৈয়্যেবুর রহমান দা.বা.','০১৯৯৬৪৬৫৬৬৬'],['মুফতী মাসউদুর রহমান দা.বা.','০১৯১২১১৪৯৯০'],['মুফতী আব্দুল্লাহ আল মারুফ দা.বা.','০১৯১১০৭৩৫৭৬']];
+const muin=[['মাওলানা আবু বকর','০১৭১৮০০৯৭৮৪'],['মাওলানা হাফিজুর রহমান দা.বা.','০১৬০৫০১০৮৫৩'],['মুফতী শুআইব আহমাদ দা.বা.','০১৭৬৬২৯৩৫১৭'],['মুফতী মাহমুদুল হাসান দা.বা.','০১৭১১৯০৬৮১৩'],['মুফতী ইমরান হোসাইন','০১৫২১৭৬৭৫৪৮'],['হাফেজ বশির উদ্দিন দা.বা.','০১৯১৪৬৫৪৩১২']];
+const committee=[['মুফতী মাসউদ দা.বা.','০১৯৩৪৭২১৪৯৩','সভাপতি'],['মুফতী জহিরুল হক','০১৯১১০৯৫৭৯৩','সহ-সভাপতি'],['মাওলানা মাসুম বিল্লাহ','০১৯২০২৮৫৪৯৫','সহ-সভাপতি'],['মুফতী আব্দুল্লাহ আল মারুফ','০১৬০৫০১০৮৫৩','সাধারণ সম্পাদক'],['মুফতী ইসমাইল','০১৯১১৫৭৭৬৬৬','সহ-সাধারণ সম্পাদক'],['মুফতী আব্দুল আজিজ','০১৪০৫৫৭৮৬২৯','সহ-সাধারণ সম্পাদক'],['মাওলানা ইকবাল হোসেন','০১৯১২১৭৬১৩৬','সহ-সাধারণ সম্পাদক'],['মাওলানা সাআদ আহমাদ','০১৯৪২০৭৯৫০৭','অর্থ সম্পাদক'],['মাওলানা আবু বকর','০১৯১১০১৮৭৫৩','সহ-অর্থ সম্পাদক'],['মুফতী ইসমাইল','০১৯১১৫৭৭৬৬৬','সহ-অর্থ সম্পাদক'],['মুফতী মোহাম্মাদুল্লাহ','০১৯৩৮৭৩৭৮৯৩','প্রচার সম্পাদক'],['মাওলানা মিজান','০১৯১১৮১১৮৩১','সহ-প্রচার সম্পাদক'],['মাওলানা তোহা','০১৯৯৪০৫০৪২৪','সহ-প্রচার সম্পাদক'],['মুফতী ওসমান গনি','০১৯২০৮৬৪৮৪৩','প্রকাশনা সম্পাদক'],['মুফতী আব্দুল আজিজ','০১৪০৫৫৭৮৬২৯','প্রকাশনা সম্পাদক'],['মুফতী বেলাল বিন সিদ্দিক','০১৩০৩৯৫৭০৩৫','প্রকাশনা সম্পাদক'],['মুফতী বেলাল বিন সিদ্দিক','০১৩০৩৯৫৭০৩৫','দপ্তর সম্পাদক']];
+const support=[['মৌলভী অহিদুজ্জামান (কালিগঞ্জ হুজুর)','০১৮৮১০৬৬৬৬৬'],['মাওলানা আরাফাত','০১৭৫৮৪১৯০৩৭'],['মাওলানা শফিকুর রহমান','০১৯৬৩২৩৫৮৮১'],['মাওলানা ওয়ালিদ','০১৪০৮৮৮১১০৪'],['মাওলানা ফয়সাল','০১৫৬৮০৫৪৬৫৭'],['মাওলানা যুবায়ের','০১৯৬৬০০৮৩৮৬'],['মাওলানা নুরুল্লাহ','০১৯০৫৪৫৬০৫০'],['মুফতী আব্দুল্লাহ ফাহাদ','০১৫৬৮৩২৩৫৪০'],['মাওলানা আমিন সরদার','০১৯৩১০৪৪০৯০'],['মৌলভী মাহবুবুর রহমান','০১৩১৩৮৭৭৯১২'],['মাওলানা আতাউল্লাহ','০১৯৩৬০২৩২১০'],['মাওলানা হাসিবুর রহমান','০১৩৩৮৫১৫১২৬'],['মাওলানা নুর আলম','০১৪০৩৩১৪৮২৯'],['মাওলানা মাহদী হাসান','০১৮৬৬৮৮৮৭৯০'],['মাওঃমোঃ নিয়ামুল ইসলাম','০১৭৪০০০৭৭৩৫'],['মাওঃমোঃ আবু জাহিদ','০১৬১১৩৭৯৭০৮'],['মাওঃমোঃ রাকিবুল ইসলাম','০১৭৪৭৩৬২৭১১']];
+const ROLE_DEF={shura:'মজলিসে শূরা সদস্য',muin:'মুয়িনে মজলিসে শূরা সদস্য',committee:'সদস্য',support:'সহযোগী সদস্য'};
+const STATIC_COMM={
+  shura:shura.map(p=>({name:p[0],phone:p[1],role:ROLE_DEF.shura})),
+  muin:muin.map(p=>({name:p[0],phone:p[1],role:ROLE_DEF.muin})),
+  committee:committee.map(p=>({name:p[0],phone:p[1],role:p[2]})),
+  support:support.map(p=>({name:p[0],phone:p[1],role:ROLE_DEF.support}))};
+let commData=STATIC_COMM,commFire=[],commInit=false,commLoaded=false,comLoginOpen=false,comEditId=null;
+function renderCommittee(){
+  const adm=!!window.IS_ADMIN;
+  const mk=(r,title)=>{
+    const h=card({title,role:r.role,phone:r.phone});
+    return (adm&&r.id)?h.replace(/<\/article>$/,`<div class="actions"><button type="button" class="adm-btn" data-cedit="${esc(r.id)}">✏️ সম্পাদনা</button><button type="button" class="adm-btn del" data-cdel="${esc(r.id)}">🗑 মুছে ফেলুন</button></div></article>`):h;
+  };
+  const sec=(el,g,numbered)=>{const l=commData[g];$(el).innerHTML=l.length?l.map((r,i)=>mk(r,numbered?bn(i+1)+'. '+r.name:r.name)).join(''):'<p class="empty">এখনো কোনো নাম যোগ করা হয়নি।</p>';};
+  sec('shuraList','shura',true);sec('muinList','muin',true);sec('committeeList','committee',false);sec('supportList','support',true);
+  const c=commData.committee;
+  let lead=c.filter(r=>r.role==='সভাপতি'||r.role==='সাধারণ সম্পাদক');if(!lead.length)lead=c.slice(0,2);
+  $('contactList').innerHTML=lead.length?lead.map(r=>card({title:r.name,role:r.role,phone:r.phone})).join(''):'<p class="empty">তথ্য যোগ করা হয়নি।</p>';
+}
+['shuraList','muinList','committeeList','supportList','contactList'].forEach(id=>{$(id).innerHTML='<p class="empty">লোড হচ্ছে...</p>';});
+setTimeout(()=>{if(!commLoaded){commData=STATIC_COMM;renderCommittee();}},6000);
+function buildCommittee(list){
+  commFire=list;commInit=list.some(r=>r.id==='_init');
+  if(!commInit)commData=STATIC_COMM;
+  else{
+    const g={shura:[],muin:[],committee:[],support:[]};
+    list.filter(r=>r.id!=='_init').forEach(r=>{(g[r.group]||g.support).push({id:r.id,name:r.name||'',phone:r.phone||'',role:r.role||'',no:Number(r.no)||0,t:r.t||0});});
+    Object.values(g).forEach(a=>a.sort((x,y)=>x.no-y.no||x.t-y.t));
+    commData=g;
+  }
+  commLoaded=true;renderCommittee();renderComAdmin();
+}
+function initCommittee(){
+  if(!window.COM||window.__comInit)return;window.__comInit=true;
+  window.COM.watch(buildCommittee,err=>{console.error('Committee error:',err);commLoaded=true;commData=STATIC_COMM;renderCommittee();});
+}
+function renderComAdmin(){
+  const box=$('comAdmin');
+  if(window.IS_ADMIN){
+    box.innerHTML=`<div class="panel"><strong>🛠 অ্যাডমিন প্যানেল</strong><div class="btn-row">${commInit?'<button type="button" class="btn" id="comAdd">➕ নতুন নাম যোগ করুন</button><button type="button" class="btn outline" id="comClear">🧹 সব নাম মুছুন</button><button type="button" class="btn gold" id="comRep">🔄 কোডের নতুন তালিকা বসান</button>':'<button type="button" class="btn gold" id="comImp">📥 বর্তমান তালিকা তুলুন</button><button type="button" class="btn" id="comNew">🆕 খালি করে নতুন শুরু</button>'}<button type="button" class="btn outline" id="comOut">লগআউট</button></div><p class="subtext" id="comMsg">${commInit?'':'সম্পাদনা চালু করতে একটি বেছে নিন: বর্তমান নামগুলো রেখে বদলাবেন, নাকি খালি করে নতুন নাম দেবেন।'}</p></div>`;
+    $('comOut').onclick=()=>window.GAL&&window.GAL.logout();
+    const msg=t=>{$('comMsg').textContent=t;};
+    if(commInit){
+      $('comAdd').onclick=()=>openComModal(null);
+      $('comRep').onclick=async()=>{
+        if(!confirm('ডাটাবেসের সব নাম মুছে কোডে দেওয়া নতুন তালিকা বসানো হবে। চালিয়ে যাবেন?'))return;
+        const rows=[];['shura','muin','committee','support'].forEach(g=>STATIC_COMM[g].forEach((r,i)=>rows.push({group:g,name:r.name,phone:r.phone,role:r.role,no:i+1})));
+        msg('প্রতিস্থাপন হচ্ছে...');
+        try{await window.COM.clearAll(commFire.filter(r=>r.id!=='_init').map(r=>r.id));await window.COM.importAll(rows);msg('✅ নতুন তালিকা বসেছে');}catch(e){console.error(e);msg('ব্যর্থ: '+(e.message||e));}
+      };
+      $('comClear').onclick=async()=>{
+        if(!confirm('তিনটি তালিকার সব নাম মুছে ফেলা হবে। নিশ্চিত?'))return;
+        try{await window.COM.clearAll(commFire.filter(r=>r.id!=='_init').map(r=>r.id));msg('✅ সব নাম মুছে গেছে');}catch(e){console.error(e);msg('ব্যর্থ: '+(e.message||e));}
+      };
+    }else{
+      $('comImp').onclick=async()=>{
+        if(!window.COM){msg('সংযোগ হচ্ছে, একটু পরে আবার চেষ্টা করুন।');return;}
+        if(!confirm('বর্তমান সব নাম ডাটাবেসে তোলা হবে। চালিয়ে যাবেন?'))return;
+        const rows=[];['shura','muin','committee','support'].forEach(g=>STATIC_COMM[g].forEach((r,i)=>rows.push({group:g,name:r.name,phone:r.phone,role:r.role,no:i+1})));
+        $('comImp').disabled=true;msg('আপলোড হচ্ছে...');
+        try{await window.COM.importAll(rows);}catch(e){console.error(e);$('comImp').disabled=false;msg('ব্যর্থ: '+(e.message||e));}
+      };
+      $('comNew').onclick=async()=>{
+        if(!window.COM){msg('সংযোগ হচ্ছে, একটু পরে আবার চেষ্টা করুন।');return;}
+        if(!confirm('আগের সব নাম বাদ দিয়ে তালিকা খালি করা হবে। চালিয়ে যাবেন?'))return;
+        try{await window.COM.startEmpty();}catch(e){console.error(e);msg('ব্যর্থ: '+(e.message||e));}
+      };
+    }
+  }else if(comLoginOpen){
+    box.innerHTML=`<div class="panel"><strong>🔐 অ্যাডমিন লগইন</strong><input id="comEmail" class="input" type="email" placeholder="ইমেইল" autocomplete="username"><input id="comPass" class="input" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password"><div class="btn-row"><button type="button" class="btn" id="comIn">লগইন</button><button type="button" class="btn outline" id="comNo">বাতিল</button></div><p class="subtext" id="comLoginMsg"></p></div>`;
+    $('comNo').onclick=()=>{comLoginOpen=false;renderComAdmin();};
+    $('comIn').onclick=async()=>{
+      if(!window.GAL){$('comLoginMsg').textContent='সংযোগ হচ্ছে, একটু পরে আবার চেষ্টা করুন।';return;}
+      try{await window.GAL.login($('comEmail').value.trim(),$('comPass').value);}
+      catch(e){$('comLoginMsg').textContent='লগইন হয়নি। ইমেইল ও পাসওয়ার্ড যাচাই করুন।';}
+    };
+  }else{
+    box.innerHTML='<p class="subtext"><button type="button" class="gal-admin-link" id="comLink">🔐 অ্যাডমিন</button></p>';
+    $('comLink').onclick=()=>{comLoginOpen=true;renderComAdmin();};
+  }
+}
+function openComModal(id){
+  comEditId=id;let r=null,grp='committee';
+  if(id){for(const g of ['shura','muin','committee','support']){const f=commData[g].find(x=>x.id===id);if(f){r=f;grp=g;}}}
+  $('cTitle').textContent=r?'✏️ সম্পাদনা':'➕ নতুন নাম যোগ';
+  $('cGroup').value=grp;$('cName').value=r?r.name:'';$('cRole').value=r?r.role:'';$('cPhone').value=r?r.phone:'';
+  $('cMsg').textContent='';$('comModal').hidden=false;
+}
+$('cCancel').onclick=()=>{$('comModal').hidden=true;};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('comModal').hidden=true;});
+$('cSave').onclick=async()=>{
+  const g=$('cGroup').value,v={group:g,name:$('cName').value.trim(),phone:$('cPhone').value.trim(),role:$('cRole').value.trim()||ROLE_DEF[g]},msg=$('cMsg');
+  if(!v.name){msg.textContent='নাম লিখুন।';return;}
+  if(!window.COM){msg.textContent='সংযোগ হচ্ছে, একটু পরে আবার চেষ্টা করুন।';return;}
+  $('cSave').disabled=true;msg.textContent='সংরক্ষণ হচ্ছে...';
+  try{
+    const maxNo=Math.max(0,...commData[g].map(x=>x.no||0))+1;
+    if(comEditId){
+      const old=['shura','muin','committee','support'].find(k=>commData[k].some(x=>x.id===comEditId));
+      const upd={...v};if(old!==g)upd.no=maxNo;
+      await window.COM.update(comEditId,upd);
+    }else await window.COM.add({...v,no:maxNo});
+    $('comModal').hidden=true;
+  }catch(e){console.error(e);msg.textContent='সংরক্ষণ হয়নি: '+(e.message||e);}
+  $('cSave').disabled=false;
+};
+$('committee').addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-cedit]');if(ed){openComModal(ed.dataset.cedit);return;}
+  const d=e.target.closest('[data-cdel]');if(!d)return;
+  const id=d.dataset.cdel;let r=null;['shura','muin','committee','support'].forEach(g=>{const f=commData[g].find(x=>x.id===id);if(f)r=f;});
+  if(!r)return;if(!confirm(`"${r.name||'এই নাম'}" কে মুছে ফেলবেন?`))return;
+  try{await window.COM.remove(id);}catch(err){console.error(err);alert('মুছতে ব্যর্থ: '+(err.message||err));}
+});
+addEventListener('adminchange',()=>{comLoginOpen=false;renderComAdmin();renderCommittee();});
+renderComAdmin();
 
 /* ইফতা সমাপনী */
 const iftaStudents=[
@@ -691,7 +812,7 @@ function initGallery(){
   window.GAL.onAuth(u=>renderGalAdmin(u));
   window.GAL.watch(list=>{galItems=list;renderGallery();},err=>{console.error(err);$('galGrid').innerHTML='<p class="empty">ছবি লোড করা যায়নি। Firestore Rules যাচাই করুন।</p>';});
 }
-addEventListener('galready',()=>{if(location.hash==='#gallery')initGallery();if(location.hash==='#feedback')initFeedback();if(location.hash==='#dawra')initDawra();});
+addEventListener('galready',()=>{if(location.hash==='#gallery')initGallery();if(location.hash==='#feedback')initFeedback();if(location.hash==='#dawra')initDawra();if(location.hash==='#committee'||location.hash==='#contact')initCommittee();});
 
 /* মতামত */
 let fbItems=[],fbAdmin=false;
@@ -755,6 +876,15 @@ window.DAW={
  update:(id,data)=>updateDoc(doc(db,'dawra',id),data),
  remove:id=>deleteDoc(doc(db,'dawra',id)),
  importAll:async rows=>{for(let i=0;i<rows.length;i+=450){const b=writeBatch(db);rows.slice(i,i+450).forEach(r=>b.set(doc(collection(db,'dawra')),{...r,createdAt:serverTimestamp()}));await b.commit();}}
+};
+window.COM={
+ watch:(ok,fail)=>onSnapshot(collection(db,'committee'),s=>ok(s.docs.map(d=>{const x=d.data();return{id:d.id,...x,t:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0};})),fail),
+ add:data=>addDoc(collection(db,'committee'),{...data,createdAt:serverTimestamp()}),
+ update:(id,data)=>updateDoc(doc(db,'committee',id),data),
+ remove:id=>deleteDoc(doc(db,'committee',id)),
+ startEmpty:()=>setDoc(doc(db,'committee','_init'),{init:true}),
+ importAll:async rows=>{const b=writeBatch(db);b.set(doc(db,'committee','_init'),{init:true});rows.forEach(r=>b.set(doc(collection(db,'committee')),{...r,createdAt:serverTimestamp()}));await b.commit();},
+ clearAll:async ids=>{for(let i=0;i<ids.length;i+=450){const b=writeBatch(db);ids.slice(i,i+450).forEach(id=>b.delete(doc(db,'committee',id)));await b.commit();}}
 };
 window.FB={
  watch:(ok,fail)=>onSnapshot(query(collection(db,'feedback'),orderBy('createdAt','desc'),limit(50)),s=>ok(s.docs.map(d=>{const x=d.data();return{id:d.id,name:x.name,message:x.message,t:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0};})),fail),
