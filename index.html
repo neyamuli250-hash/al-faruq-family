@@ -72,6 +72,18 @@ header:after{content:"";position:absolute;width:230px;height:230px;border-radius
 .nav-btn{border:0;background:transparent;color:#6c7b72;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;font-size:11px;cursor:pointer;border-radius:10px}
 .nav-btn .nav-icon{font-size:20px}.nav-btn.active{color:var(--green);background:#edf6f0;font-weight:700}
 .footer{background:var(--deep);color:#fff;text-align:center;padding:20px 14px;margin-top:26px;border-radius:20px 20px 0 0}.footer p{margin:4px;font-size:13px}
+.gal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gal-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;position:relative}
+.gal-item img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#e5f0e6}
+.gal-item p{margin:0;padding:7px 9px;font-size:13px;color:var(--ink)}
+.gal-del{position:absolute;top:6px;right:6px;border:0;background:#b3261ecc;color:#fff;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer}
+.gal-admin-link{border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer}
+.lightbox{position:fixed;inset:0;z-index:50;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:100%;max-height:78vh;border-radius:10px}
+.lightbox p{color:#fff;text-align:center;margin:10px 0 0}
+.lightbox .x{position:absolute;top:14px;right:16px;border:0;background:#fff;color:#000;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+@media(min-width:650px){.gal-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:650px){.grid,.stats{grid-template-columns:repeat(4,1fr)}.years{grid-template-columns:repeat(5,1fr)}.hero h2{font-size:28px}.container{padding:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -81,7 +93,7 @@ header:after{content:"";position:absolute;width:230px;height:230px;border-radius
 <main class="container">
 
 <section id="home" class="page active">
-<div class="hero"><div class="eyebrow">اتحاد أبناء محمد نغر </div><h2>আবনা ও ফুযালা পরিবার</h2><p>স্মৃতির বন্ধনে, ভালোবাসার মিলনে<br>একসাথে এগিয়ে চলি</p>
+<div class="hero"><div class="eyebrow">AL FARUQ FAMILY</div><h2>আবনা ও ফুযালা পরিবার</h2><p>স্মৃতির বন্ধনে, ভালোবাসার মিলনে<br>একসাথে এগিয়ে চলি</p>
 <div class="btn-row"><button class="btn gold" onclick="openPage('registration')">📝 রেজিস্ট্রেশন করুন</button><button class="btn outline" onclick="openPage('members')">👥 সদস্য তালিকা</button></div></div>
 <div class="event-box"><div class="event-date">আবনা ও ফুযালা সম্মেলন ২০২৬ ইং</div>
 <p class="subtext">📅 ১৯ ডিসেম্বর ২০২৬ ইং · 🕘 সকাল ৯টা থেকে</p>
@@ -142,7 +154,9 @@ header:after{content:"";position:absolute;width:230px;height:230px;border-radius
 <div class="notice">আবনা ও ফুযালা সম্মেলন ২০২৬ ইং<br>📅 ১৯ ডিসেম্বর ২০২৬ · ⏰ সকাল ৯টা থেকে<br>📝 রেজিস্ট্রেশনের শেষ তারিখ: ১৫ ডিসেম্বর ২০২৬</div>
 <p class="subtext">সকল গুরুত্বপূর্ণ ঘোষণা ও বিজ্ঞপ্তি এখানে প্রকাশ করা হবে।</p></section>
 
-<section id="gallery" class="page"><button class="back" onclick="history.back()">← ফিরে যান</button><h2>🖼️ ছবি ও স্মৃতিচারণ</h2><p class="empty">সম্মেলন, মাদ্রাসা ও পুরোনো স্মৃতির ছবিগুলো শীঘ্রই এখানে যুক্ত করা হবে।</p></section>
+<section id="gallery" class="page"><button class="back" onclick="history.back()">← ফিরে যান</button><h2>🖼️ ছবি ও স্মৃতিচারণ</h2><div id="galAdmin"></div>
+<div id="galGrid" class="gal-grid"><p class="empty">ছবি লোড হচ্ছে...</p></div>
+<p class="subtext"><button type="button" class="gal-admin-link" id="galAdminLink">🔐 অ্যাডমিন</button></p></section>
 
 <section id="about" class="page"><button class="back" onclick="history.back()">← ফিরে যান</button><h2>📖 আমাদের পরিচিতি</h2>
 <div class="panel"><p style="line-height:1.9;margin:0">আবনা ও ফুযালাদের পারস্পরিক সম্পর্ক, যোগাযোগ, ঐক্য ও বিভিন্ন কার্যক্রমকে সুন্দরভাবে পরিচালনার উদ্দেশ্যে এই প্ল্যাটফর্ম।</p></div></section>
@@ -152,7 +166,7 @@ header:after{content:"";position:absolute;width:230px;height:230px;border-radius
 <h3 class="section-title">প্রধান দায়িত্বশীল</h3><div id="contactList"></div></section>
 </main>
 
-<footer class="footer"><p><strong>ইত্তিহাদে আবনায়ে মুহাম্মাদনগর</strong></p><p>জামিয়া উমার বিন খাত্তাব (রা.)</p><p>মুহাম্মাদনগর, খুলনা</p><p>© Designed & Developed by Md. Neyamul Islam </p></footer>
+<footer class="footer"><p><strong>ইত্তিহাদে আবনায়ে মুহাম্মাদনগর</strong></p><p>জামিয়া উমার বিন খাত্তাব (রা.)</p><p>মুহাম্মাদনগর, খুলনা</p><p>© Al Faruq Family</p></footer>
 <nav class="bottom-nav" aria-label="প্রধান মেনু">
 <button class="nav-btn active" data-page="home" onclick="openPage('home')"><span class="nav-icon">⌂</span><span>হোম</span></button>
 <button class="nav-btn" data-page="events" onclick="openPage('events')"><span class="nav-icon">📅</span><span>সম্মেলন</span></button>
@@ -160,6 +174,7 @@ header:after{content:"";position:absolute;width:230px;height:230px;border-radius
 <button class="nav-btn" data-page="notices" onclick="openPage('notices')"><span class="nav-icon">📢</span><span>নোটিশ</span></button>
 <button class="nav-btn" data-page="contact" onclick="openPage('contact')"><span class="nav-icon">☎</span><span>যোগাযোগ</span></button>
 </nav>
+<div id="lightbox" class="lightbox" hidden><button type="button" class="x" id="lbClose" aria-label="বন্ধ করুন">✕</button><img id="lbImg" alt=""><p id="lbCap"></p></div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -187,6 +202,7 @@ function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
   window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='gallery')initGallery();
 }
 function openPage(id){location.hash==='#'+id?showPage(id):(location.hash=id);}
 addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
@@ -227,31 +243,31 @@ const dawraData=[
 {year:'২০২৬-২৭',hijri:'১৪৪৭-৪৮ হি.',students:[
 ['আব্দুল্লাহ আল মামুন','দৌলতপুর, মাদারীপুর, মাদারীপুর','০১৭৯৫-৬১৬১৮৬'],['ইকরামুল ইসলাম','পাটনি খালি, কয়রা, খুলনা','০১৯৪৮-৪৭২২৪৮'],['সাইদ আহমাদ','বড় ভেকুটিয়া, যশোর সদর, যশোর','০১৫৭০-২৪৫৪৮৯'],['নাফিজুল ইসলাম','মুহাম্মাদনগর, লবনচরা, খুলনা','০১৯৬৯-০৮৬৮৭০'],['মিনহাজ','তাজপুর, ফুলতলা, খুলনা','০১৯৯৯-১৭৪৪৩২'],['সাব্বির আহমাদ','পয়গ্রাম হাফরাস্তা, ফুলতলা, খুলনা','০১৯৩০-৯০২৩৪৭'],['জুবায়ের গাজী','মওমডাঙ্গা, খান জাহান আলী, খুলনা','০১৪০৭-১৮২০০৩'],['উসামা','ঢাকুরিয়া, ফুলতলা, খুলনা','০১৫৭০-২৮৯৯৩২'],['জহুরুল ইসলাম','বড় বয়রা, সোনাডাঙ্গা, খুলনা','০১৯৬২-০৬৬৩৩৯'],['ফয়সাল আহমাদ','বসতপুর, শার্শা, খুলনা','০১৯৭৪-৬২৩০৮২'],['সাব্বির গাজী','হোগলাবুনিয়া, মোড়েলগঞ্জ, বাগেরহাট','০১৯৪৮-১৭৭৪৭৯'],['মাজহারুল ইসলাম','টাউন নওয়াপাড়া, ফকিরহাট, বাগেরহাট','০১৯১৯-৭৫৫৮৪৭'],['আব্দুল্লাহ বিন হুমায়ূন','তিলক, রূপসা, খুলনা','০১৯২৭-৭১২৪২২'],['আজিজুল হক','গড়ুইখালী, পাইকগাছা, খুলনা','০১৮০৪-৫০৬৬৬৯'],['আব্দুর রহমান','সোনাতনকাটি, পাইকগাছা, খুলনা','০১৯৯৭-০৭৩৪২৪']]},
 {year:'২০২৫-২৬',hijri:'১৪৪৬-৪৭ হি.',students:[
-['মোঃনিয়ামুল ইসলাম','জয়সেনা, তেরখাদা, খুলনা','০১৭৪০-০০৭৭৩৫'],['তানভীর হোসেন','পিপলস পাঁচতলা কলোনী, খালিশপুর, খুলনা','০১৬২৭-০১৮৫৫৩'],['রাশেদুল ইসলাম','কাশিমাড়ী, শ্যামনগর, সাতক্ষীরা','০১৫৭৫-৮৩২৮৯০'],['আবু জাহিদ','মাছিয়াড়া, তালা, সাতক্ষীরা','০১৬১১-৩৭৯৭০৮'],['ইব্রাহিম বিন আব্দুর রাজ্জাক','বারাসাত, তেরখাদা, খুলনা','০১৯৭৩-৩৯৫৩৯৭'],['হুজায়ফা হাসান','মৌলভীপাড়া, খুলনা সদর, খুলনা','০১৯৯১-০৬৬৯০৪'],['মিনহাজুল আরেফিন','বাগমারা, রূপসা, খুলনা','০১৮১৯-৭৬৪২৮৩'],['রাকিবুল ইসলাম','পরচক্রা, কেশবপুর, যশোর','০১৭৪৭-৩৬২৭১১'],['সাব্বির আহমাদ','দঃ মোকামপুর, তেরখাদা, খুলনা','০১৮১২-৬৭৪৩৯৫'],['নাঈম খান','আট্টাকা, ফকিরহাট, বাগেরহাট','০১৮৮১-৫৬৯৮৪৫'],['জাবের হোসাইন','মোল্লার কুল, মোল্লারহাট, বাগেরহাট','০১৫৩৭-১৬১৫৮০'],['তৌহিদুল ইসলাম','উত্তর উত্তমপুর, রাজাপুর, ঝালকাঠি','০১৮৮০-৮৮৬৫১২'],['মিরাজ সৈয়দ','মুহাম্মাদনগর, লবনচরা, খুলনা','০১৮৪৯-৭০২১৬৭'],['উসামা আয়মান','লক্ষীপুর, পানশা, রাজবাড়ী','০১৭০১৬১২৭৪১'],['তেহেরান (মুশফিক)','মগরা, বাগেরহাট, বাগেরহাট','০১৭৫১-১৮৪৭৭৬'],['জুবায়ের','কাগজীপাড়া, ডুমুরিয়া, খুলনা','০১৯৭৫-৯৫৪৮৭৫'],['মো. তামিম হাসান','সোনাডাঙ্গা, খুলনা','০১৮২৩-৬৯৭৭২৮']]}];
+['ইব্রাহীম বিন আব্দুর রাজ্জাক','বারাসাত, তেরখাদা, খুলনা','০১৯৭৩-৩৯৫৩৯৭'],['তানভীর হোসেন','পিপলস পাঁচতলা কলোনী, খালিশপুর, খুলনা','০১৬২৭-০১৮৫৫৩'],['রাশেদুল ইসলাম','কাশিমাড়ী, শ্যামনগর, সাতক্ষীরা','০১৫৭৫-৮৩২৮৯০'],['আবু জাহিদ','মাছিয়াড়া, তালা, সাতক্ষীরা','০১৬১১-৩৭৯৭০৮'],['নিয়ামুল ইসলাম','জয়সেনা, তেরখাদা, খুলনা','০১৭৪০-০০৭৭৩৫'],['হুজায়ফা হাসান','মৌলভীপাড়া, খুলনা সদর, খুলনা','০১৯৯১-০৬৬৯০৪'],['মিনহাজুল আরেফিন','বাগমারা, রূপসা, খুলনা','০১৮১৯-৭৬৪২৮৩'],['রাকিবুল ইসলাম','পরচক্রা, কেশবপুর, যশোর','০১৭৪৭-৩৬২৭১১'],['সাব্বির আহমাদ','দঃ মোকামপুর, তেরখাদা, খুলনা','০১৮১২-৬৭৪৩৯৫'],['নাঈম খান','আট্টাকা, ফকিরহাট, বাগেরহাট','০১৮৮১-৫৬৯৮৪৫'],['জাবের হোসাইন','মোল্লার কুল, মোল্লারহাট, বাগেরহাট','০১৫৩৭-১৬১৫৮০'],['তৌহিদুল ইসলাম','উত্তর উত্তমপুর, রাজাপুর, ঝালকাঠি','০১৮৮০-৮৮৬৫১২'],['মিরাজ সৈয়দ','মুহাম্মাদনগর, লবনচরা, খুলনা','০১৮৪৯-৭০২১৬৭'],['উসামা আয়মান','লক্ষীপুর, পানশা, রাজবাড়ী',''],['তেহেরান (মুশফিক)','মগরা, বাগেরহাট, বাগেরহাট','০১৭৫১-১৮৪৭৭৬'],['জুবায়ের','কাগজীপাড়া, ডুমুরিয়া, খুলনা','০১৯৭৫-৯৫৪৮৭৫'],['মো. তামিম হাসান','সোনাডাঙ্গা, খুলনা','০১৮২৩-৬৯৭৭২৮']]}];
 
 /* পুরোনো শিক্ষাবর্ষের তালিকা (সাধারণ লেখা থেকে পড়া হয়; নতুন বছর যোগ করতে একই ফরম্যাটে লাইন বসান) */
-const OLD_DAWRA=`১৪৩৮-৩৯ হি. মোতাবেক ২০১৭-১৮ ইং শিক্ষাবর্ষ
-১. শিহাবুদ্দিন, ডহর শেখহাটি, নড়াইল সদর, নড়াইল। মোবাইল: ০১৩২০-৭৮৫০
-২. আব্দুল্লাহ আল মৃধা, লক্ষনপুর, শার্শা, যশোর। মোবাইল: ০১৯২৮-৪৩৪৭৯২
-৩. আল মামুন (লখপুরী), নওয়াপাড়া, ফকিরহাট, বাগেরহাট। মোবাইল: ০১৯৭১৯১০৪২৭
-৪. ফয়সাল আহমাদ, জামিল ডাঙ্গা, কালিয়া, নড়াইল। মোবাইল: ০১৮২৯৯০৪৭১৯
+const OLD_DAWRA=`১৪৩৮-৩৯ হি. মোতাবেক ২০১৭-১৭ ইং শিক্ষাবর্ষ
+১. শিহাবুদ্দিন, ডহর শেখহাটি, নড়াইল সদর, নড়াইল। মোবাইল: ০১৯৪২-৯৩৮৭৩২
+২. আব্দুল্লাহ আল মৃধা, শিকারপুর, শার্শা, যশোর। মোবাইল: ০১৯২৮-৪৩৪৭৯২
+৩. আল মামুন (লখপুরী), জানিয়া মাইট কোমড়া, ফকিরহাট, বাগেরহাট। মোবাইল: নেই
+৪. ফয়সাল আহমাদ, জামিল ডাঙ্গা, নড়াইল, খুলনা। মোবাইল: নেই
 ৫. সানাউল্লাহ, বেলতা কাশিপুর, শার্শা, যশোর। মোবাইল: ০১৮৮৫-৬২৩১৮১
-৬. সাইফুল্লাহ, বামুন্দিয়া, ডুমুরিয়া, খুলনা। মোবাইল: ০১৯৭৪-৯১৬০১১
-৭. সাইয়েদুল বাশার (ইবরাহীম), গোপিনাথ পুর, শার্শা, যশোর। মোবাইল: ০১৯৩১১২৫৪১৪
-৮. মুশতাকুল মোড়ল, কুমখালী, পাইকগাছা, খুলনা। মোবাইল: ০১৯৬৪৫৮৩৭৩৯
-৯. শাহজালাল, ঝালবাড়ী, বটিয়াঘাটা, খুলনা। মোবাইল: ০১৯০৬৩৫৩৩৬২
-১০. আব্দুর রাজ্জাক, কসবা, গাংনী, মেহেরপুর। মোবাইল: ০১৯৩৫৭৯৬৯১২
+৬. সাইফুল্লাহ, বামুন্দিয়া, ডুমুরিয়া, খুলনা। মোবাইল: ০১৯৭৪-৮১৬০১১
+৭. সাইয়েদুল বাশার (ইবরাহীম), গোপিনাথ পুর, শার্শা, যশোর। মোবাইল: নেই
+৮. মুশতাকুল মোড়ল, কুমখালী, পাইকগাছা, খুলনা। মোবাইল: নেই
+৯. শাহজালাল, ঝালবাড়ী, বটিয়াঘাটা, খুলনা। মোবাইল: নেই
+১০. আব্দুর রাজ্জাক, কসবা, গাংনী, মেহেরপুর। মোবাইল: নেই
 ১৪৩৯-৪০ হি. মোতাবেক ২০১৮-১৯ ইং শিক্ষাবর্ষ
 ১. হাবিবুর রহমান, কাটেংগা, তেরখাদা, খুলনা। মোবাইল: ০১৯০৫-২৬২৬০৯
 ২. রিয়াজুল ইসলাম, মাকড়াইল, লোহাগড়া, নড়াইল। মোবাইল: ০১৯৮৬-৯২১৩৬৯
 ৩. শফিকুল ইসলাম, কাশিয়াডাঙ্গা, শার্শা, যশোর। মোবাইল: ০১৯৬৩-২৩৫৮৮১
 ৪. আবু বকর সিদ্দিক, চর ঝাউগড়া, মোমেনশাহী, মোমেনশাহী। মোবাইল: ০১৬০২-৯৪৬০৩৫
-৫. আবিদ হাসান, ইন্দ্রা, বাঘারপাড়া, যশোর। মোবাইল: ০১৯১৩-১০৬০৩৩
+৫. আবিদ হাসান, ইন্দ্রা, বাঘারপাড়া, যশোর। মোবাইল: ০১৯১৩-০৪৪০৯০
 ৬. উসমান গনী, মুহাম্মাদনগর, লবনচরা, খুলনা। মোবাইল: ০১৯২০-৮৬৪৮৪৩
-৭. ইনামুল ইসলাম, খোকসা শেখ পাড়া, মেহেরপুর, মেহেরপুর। মোবাইল: ০১৯১১-৩৮৫৫০০
-৮. ফরহাদ ফকির (ফরহাতুল্লাহ), পূর্ব চিপা বরইখালি, মোড়েলগঞ্জ, বাগেরহাট। মোবাইল: ০১৯১১৫৭০২২৮
-৯. জুবায়ের আহমাদ নুরুন্নবী, ভোজপাতিয়া, রামপাল, বাগেরহাট। মোবাইল: ০১৯৬৬-০০৮৩৮৬
-১০. সাদিকুর রহমান, ঠেকরা রহিমপুর, কালিগঞ্জ, সাতক্ষীরা। মোবাইল: ০১৯০৫-৪৩৭৯৫০
+৭. ইনআমুল হাসান, খোকসা শেখ পাড়া, মেহেরপুর, মেহেরপুর। মোবাইল: ০১৯৯৪-৯৯৬৩৮৮
+৮. ফরহাদ ফকির (ফরহাতুল্লাহ), পূর্ব চিপা বরইখালি, মোড়েলগঞ্জ, বাগেরহাট। মোবাইল: ০১৯১১-৫৭০২২৪
+৯. জুবায়ের আহমাদ, ভোজপাতিয়া, রামপাল, বাগেরহাট। মোবাইল: ০১৯৬৬-০০৮৩৮৬
+১০. নূরুননবী সাদিকুর রহমান, ঠেকরা রহিমপুর, কালিগঞ্জ, সাতক্ষীরা। মোবাইল: ০১৯০৫-৪৩৭৯৫০
 ১১. আরমান হুসাইন, হাজীগ্রাম, দিঘলিয়া, খুলনা। মোবাইল: ০১৮৯২-৯২২৬০৯
 ১২. নুর আলম (নূরুল্লাহ), মোকামপুর, তেরখাদা, খুলনা। মোবাইল: ০১৯০৫-৪৫৬০৫০
 ১৩. আবু দাউদ খান, বানিয়াখালী, শরণখোলা, বাগেরহাট। মোবাইল: ০১৯৭৫-০২১৩১৪
@@ -262,11 +278,11 @@ const OLD_DAWRA=`১৪৩৮-৩৯ হি. মোতাবেক ২০১৭-
 ১৪৪০-৪১ হি. মোতাবেক ২০১৯-২০ ইং শিক্ষাবর্ষ
 ১. জিয়াহুল হুদা, B-72 (নতুন উপশহর), সদর, যশোর। মোবাইল: ০১৯১৫-১৩৫৬০৭
 ২. ইউসুফ, নিরালা, সোনাডাঙ্গা, খুলনা। মোবাইল: ০১৯৯৯-৭৭৮৬০৫
-৩. সাইফুল ইসলাম, একড়া, কলারোয়া, সাতক্ষীরা। মোবাইল: +২০১০১৭৮৩৯৭৮৯
+৩. সাইফুল ইসলাম, একড়া, কলারোয়া, সাতক্ষীরা। মোবাইল: নেই
 ৪. মাহমুদুল্লাহ, চরকোশলা, তেরখাদা, খুলনা। মোবাইল: ০১৯৭৯-৮০১৮৭৮
 ৫. আব্দুল মুহিত, চন্দনশ্রী, রূপসা, খুলনা। মোবাইল: ০১৪০৪-২৮১২১১
 ৬. মাসুম বিল্লাহ, কাঠিপাড়া, চিতলমারী, বাগেরহাট। মোবাইল: ০১৩০৩-৩৪৯৮৭৯
-৭. বাকির শেখ, গবিন্দপুর, মাদারীপুর, মাদারীপুর। মোবাইল: ০১৫৭৭-১১৩০৯৭
+৭. বাকির শেখ, গবিন্দপুর, মাদারীপুর, মাদারীপুর। মোবাইল: নেই
 ৮. হাবিবুল্লাহ খান, খরিয়াটি, আশাশুনি, সাতক্ষীরা। মোবাইল: ০১৩১০-৪৫৬৬০০
 ৯. আব্দুস সালাম, ঘোপ নওয়াপাড়া, কোতোয়ালী, যশোর। মোবাইল: ০১৩৪২-৬৯৯৮১৮
 ১০. আনোয়ারুল ইসলাম, ভেকুটিয়া, সদর যশোর, যশোর। মোবাইল: ০১৪০৪-২৮১২১৫
@@ -284,14 +300,14 @@ const OLD_DAWRA=`১৪৩৮-৩৯ হি. মোতাবেক ২০১৭-
 ৫. মুইযযুদ্দীন শার্শা, গোড়পাড়া, শার্শা, যশোর। মোবাইল: ০১৯২৩-০৫৮০৮৮
 ৬. তামিম হোসেন, মুহাম্মাদনগর, লবনচরা, খুলনা। মোবাইল: ০১৯৯২-৯৩৬৩০৫
 ৭. আলী হাসান, পরচক্রা, কেশবপুর, যশোর। মোবাইল: ০১৯৩৮-১০৮৫৫০
-৮. আলী হুসাইন, পরচক্রা, কেশবপুর, যশোর। মোবাইল: ০১৯৩৮-১০৮৫৫০
+৮. আলী হুসাইন, পরচক্রা, কেশবপুর, যশোর। মোবাইল: ০১৫৬১-১১২১৫
 ৯. আবু বকর, দক্ষিণ মলুয়া, পাইকগাছা, খুলনা। মোবাইল: ০১৯২২-৩১৯০৩৫
 ১০. দিদারুল ইসলাম, পিড়োলী বাজার, নড়াইল, নড়াইল। মোবাইল: ০১৭৬৭-৪৯৭৮৮৮
 ১১. যুবায়ের হোসেন, ছোনাউটা, কাঠালিয়া, ঝালকাঠী। মোবাইল: ০১৫৭১-৪২৬৬৭২
 ১২. ফয়সাল শেখ, বয়রা, হরিণটানা, খুলনা। মোবাইল: ০১৫৭১-৪৭০৭২০
 ১৪৪২-৪৩ হি. মোতাবেক ২০২১-২২ শিক্ষাবর্ষ
 ১. আব্দুল্লাহ সাজিদ, গোবরচাকা, সোনাডাঙ্গা, খুলনা। মোবাইল: ০১৩০৯-৬৬৫৪০১
-২. মাহিদ হাসান মিরাজ, গোবরচাকা, সোনাডাঙ্গা, খুলনা। মোবাইল: +২০১৫৫৬৮৭১৬৭২
+২. মাহিদ হাসান মিরাজ, গোবরচাকা, সোনাডাঙ্গা, খুলনা। মোবাইল: ০১৯১১-৬৯২৮৯০ / ২০১৫৫৬৮৭১৬৭২
 ৩. আনোয়ারুল ইসলাম, জোয়ার, রূপসা, খুলনা। মোবাইল: ০১৯৬৪-৩৮৩২৫৫
 ৪. আবু বকর সিদ্দিক, বাউন্ডারী, শার্শা, যশোর। মোবাইল: ০১৯৯৫-৭২৬৩১৬
 ৫. মাহমুদ হাসান, আমদাবাদ, রূপসা, খুলনা। মোবাইল: ০১৯৩১-৬০০৪৫২
@@ -301,15 +317,15 @@ const OLD_DAWRA=`১৪৩৮-৩৯ হি. মোতাবেক ২০১৭-
 ৯. হুসাইন আহমাদ, গুটুদিয়া, ডুমুরিয়া, খুলনা। মোবাইল: ০১৯৯৮-০৮০৭৭৬
 ১০. নুরুল্লাহ, কামারগাতী, কচুয়া, বাগেরহাট। মোবাইল: ০১৯০৫-৪৫৬০৫০
 ১১. আলী আসগার, হাজারীগঞ্জ, চরফ্যাশন, ভোলা। মোবাইল: ০১৭৪২-৭১৮০১৩
-১২. মুঈনুল ইসলাম, আশাশুনী, সাতক্ষীরা। মোবাইল: ০১৮২৯-৭৮৮২৮২
+১২. মুঈনুল ইসলাম, আশাশুনী, সাতক্ষীরা। মোবাইল: ০১৮১২-০৬৯৯৭২
 ১৪৪৩-৪৪ হি. মোতাবেক ২০২২-২৩ ইং শিক্ষাবর্ষ
 ১. হাসিবুর রহমান, পরচক্রা, কেশবপুর, যশোর। মোবাইল: ০১৩৩৮-৫৯৫৯২৬
 ২. খালিদ সাইফুল্লাহ, জিড়ানতলা, মোল্লারহাট, বাগেরহাট। মোবাইল: ০১৯৯১-৮১৩৮২৩
-৩. আতাউল্লাহ, ছোট বাহিরদিয়া, ফকিরহাট, বাগেরহাট। মোবাইল: ০১৯৩৬-০২৩২১০
-৪. আবিদ হাসান, কাঁটাবুনিয়া, পাইকগাছা, খুলনা। মোবাইল: ০১৯৫৩-৪৮৩৭৪৬
+৩. আতাউল্লাহ, ছোট বাহিরদিয়া, ফকিরহাট, বাগেরহাট। মোবাইল: ০১৯১২-২৬৫২৯৮
+৪. আবিদ হাসান, কাঁটাবুনিয়া, পাইকগাছা, খুলনা। মোবাইল: ০১৯১৬-৫৯৮৯০৪
 ৫. আব্দুর রহমান, দরগাপাড়া, লবনচরা, খুলনা। মোবাইল: ০১৯৮৫-৩০৫৩৪৩
-৬. কেফায়াতুল্লাহ, জামরিল ডাঙ্গা, কালিয়া, নড়াইল। মোবাইল: ০১৯৪৭৪১১৫৭৭
-৭. আব্দুল্লাহ জাহাঙ্গীর, গ্রামতলা, অভয়নগর, যশোর। মোবাইল: ০১৯৫৫-৮৬৫০৯৪
+৬. কেফায়াতুল্লাহ, জামরিল ডাঙ্গা, কালিয়া, নড়াইল। মোবাইল: ০১৭৩২-৩৪৪০৫৫
+৭. আব্দুল্লাহ জাহাঙ্গীর, গ্রামতলা, অভয়নগর, যশোর। মোবাইল: ০১৯৫৫-৬৬৫০১৯
 ৮. আব্দুল্লাহ ফাহাদ, গাওঘরা, বটিয়াঘাটা, খুলনা। মোবাইল: ০১৫৬৮-৮২৩৫৪০
 ৯. মেহেদী হাসান, একতারপুর, অভয়নগর, যশোর। মোবাইল: ০১৯৬৯-০৭২৪৬৭
 ১০. শাহেদ হাসান, মুহাম্মাদনগর, লবণচরা, খুলনা। মোবাইল: ০১৯৫৯-৪৭৫৪১৯
@@ -414,6 +430,69 @@ window.renderFirestoreMembers=function(members){
   applyMemberFilters();$('memberStat').textContent=bn(members.length);
 };
 
+/* গ্যালারি (Firestore + অ্যাডমিন লগইন) */
+let galAdmin=false,galItems=[],galLoginOpen=false;
+function renderGallery(){
+  const g=$('galGrid');
+  g.innerHTML=galItems.length?galItems.map(x=>`<div class="gal-item" data-id="${esc(x.id)}"><img loading="lazy" src="${esc(x.thumb)}" alt="">${x.caption?`<p>${esc(x.caption)}</p>`:''}${galAdmin?`<button type="button" class="gal-del" data-del="${esc(x.id)}">🗑 মুছুন</button>`:''}</div>`).join(''):'<p class="empty">এখনো কোনো ছবি যোগ করা হয়নি।</p>';
+}
+async function shrink(file,max,q){
+  const url=URL.createObjectURL(file);
+  const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
+  const sc=Math.min(1,max/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  let out=c.toDataURL('image/jpeg',q);
+  while(out.length>900000&&q>0.3){q-=0.1;out=c.toDataURL('image/jpeg',q);}
+  return out;
+}
+function renderGalAdmin(user){
+  galAdmin=!!user;const box=$('galAdmin');
+  if(user){
+    box.innerHTML=`<div class="panel"><strong>📤 নতুন ছবি যোগ করুন</strong><input id="galFiles" class="input" type="file" accept="image/*" multiple><input id="galCap" class="input" placeholder="ছবির বিবরণ (ঐচ্ছিক)"><div class="btn-row"><button type="button" class="btn" id="galUp">আপলোড করুন</button><button type="button" class="btn outline" id="galOut">লগআউট</button></div><p class="subtext" id="galMsg"></p></div>`;
+    $('galOut').onclick=()=>window.GAL.logout();
+    $('galUp').onclick=async()=>{
+      const files=[...$('galFiles').files],cap=$('galCap').value.trim(),msg=$('galMsg');
+      if(!files.length){msg.textContent='আগে ছবি বাছাই করুন।';return;}
+      $('galUp').disabled=true;let ok=0;
+      for(let i=0;i<files.length;i++){
+        msg.textContent=`আপলোড হচ্ছে... (${bn(i+1)}/${bn(files.length)})`;
+        try{const thumb=await shrink(files[i],420,.7),full=await shrink(files[i],1100,.75);await window.GAL.add(thumb,full,cap);ok++;}
+        catch(e){console.error(e);msg.textContent='একটি ছবি আপলোড হয়নি: '+(e.message||e);}
+      }
+      msg.textContent=`${bn(ok)}টি ছবি যোগ হয়েছে ✅`;$('galFiles').value='';$('galCap').value='';$('galUp').disabled=false;
+    };
+  }else if(galLoginOpen){
+    box.innerHTML=`<div class="panel"><strong>🔐 অ্যাডমিন লগইন</strong><input id="galEmail" class="input" type="email" placeholder="ইমেইল" autocomplete="username"><input id="galPass" class="input" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password"><div class="btn-row"><button type="button" class="btn" id="galIn">লগইন</button></div><p class="subtext" id="galMsg"></p></div>`;
+    $('galIn').onclick=async()=>{
+      try{await window.GAL.login($('galEmail').value.trim(),$('galPass').value);galLoginOpen=false;}
+      catch(e){$('galMsg').textContent='লগইন হয়নি। ইমেইল ও পাসওয়ার্ড যাচাই করুন।';}
+    };
+  }else box.innerHTML='';
+  renderGallery();
+}
+$('galAdminLink').onclick=()=>{galLoginOpen=!galLoginOpen;renderGalAdmin(galAdmin?{}:null);};
+async function openLightbox(g){
+  const im=$('lbImg');im.dataset.id=g.id;im.src=g.thumb;$('lbCap').textContent=g.caption||'';$('lightbox').hidden=false;
+  try{const f=await window.GAL.full(g.id);if(f&&!$('lightbox').hidden&&im.dataset.id===g.id)im.src=f;}catch(e){console.error(e);}
+}
+const closeLb=()=>{$('lightbox').hidden=true;$('lbImg').removeAttribute('src');};
+$('lbClose').onclick=closeLb;
+$('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLb();});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+$('galGrid').addEventListener('click',async e=>{
+  const d=e.target.closest('[data-del]');
+  if(d){if(confirm('ছবিটি মুছে ফেলবেন?')){try{await window.GAL.remove(d.dataset.del);}catch(err){alert('মুছতে ব্যর্থ: '+(err.message||err));}}return;}
+  const it=e.target.closest('.gal-item');if(!it)return;
+  const g=galItems.find(x=>x.id===it.dataset.id);if(g)openLightbox(g);
+});
+function initGallery(){
+  if(!window.GAL||window.__galInit)return;window.__galInit=true;
+  window.GAL.onAuth(u=>renderGalAdmin(u));
+  window.GAL.watch(list=>{galItems=list;renderGallery();},err=>{console.error(err);$('galGrid').innerHTML='<p class="empty">ছবি লোড করা যায়নি। Firestore Rules যাচাই করুন।</p>';});
+}
+addEventListener('galready',()=>{if(location.hash==='#gallery')initGallery();});
+
 /* কাউন্টডাউন */
 const target=new Date('2026-12-19T09:00:00+06:00').getTime();
 function updateCountdown(){
@@ -426,9 +505,20 @@ const timer=setInterval(updateCountdown,1000);updateCountdown();
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getFirestore, collection, onSnapshot, doc, setDoc, getDoc, deleteDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyDX1LlHwduiK2LzHVatgLUkuMLza5CDkjM",authDomain:"abnaye-muhammadnagar.firebaseapp.com",projectId:"abnaye-muhammadnagar",storageBucket:"abnaye-muhammadnagar.firebasestorage.app",messagingSenderId:"706252909814",appId:"1:706252909814:web:ba4ccbd13a0055a1a090d7"};
-const db=getFirestore(initializeApp(firebaseConfig));
+const app=initializeApp(firebaseConfig);const db=getFirestore(app);const auth=getAuth(app);
+window.GAL={
+ watch:(ok,fail)=>onSnapshot(query(collection(db,'gallery'),orderBy('createdAt','desc'),limit(60)),s=>ok(s.docs.map(d=>({id:d.id,...d.data()}))),fail),
+ add:async(thumb,full,caption)=>{const ref=doc(collection(db,'gallery'));await setDoc(doc(db,'galleryFull',ref.id),{img:full});await setDoc(ref,{thumb,caption,createdAt:serverTimestamp()});},
+ full:async id=>{const s=await getDoc(doc(db,'galleryFull',id));return s.exists()?s.data().img:null;},
+ remove:async id=>{await deleteDoc(doc(db,'gallery',id));await deleteDoc(doc(db,'galleryFull',id));},
+ login:(e,p)=>signInWithEmailAndPassword(auth,e,p),
+ logout:()=>signOut(auth),
+ onAuth:cb=>onAuthStateChanged(auth,cb)
+};
+window.dispatchEvent(new Event('galready'));
 onSnapshot(collection(db,'members'),
   snap=>window.renderFirestoreMembers(snap.docs.map(d=>({id:d.id,...d.data()}))),
   err=>{console.error('Firestore error:',err);document.getElementById('membersList').innerHTML='<p class="empty">তালিকা লোড করা যায়নি। ইন্টারনেট সংযোগ ও Firestore Rules যাচাই করুন।</p>';document.getElementById('memberStat').textContent='—';});
