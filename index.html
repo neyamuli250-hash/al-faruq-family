@@ -78,6 +78,11 @@ header:after{content:"";position:absolute;width:230px;height:230px;border-radius
 .fb-item p{margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
 .fb-del{border:0;background:#b3261e;color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;margin-top:8px}
 textarea.input{min-height:100px;resize:vertical}
+.adm-btn{border:0;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;color:#fff;background:#0a6942;cursor:pointer}.adm-btn.del{background:#b3261e}
+.mem-form{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:440px;max-height:90vh;overflow:auto;color:var(--ink)}
+.mem-form label{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+.mem-form .input{margin-top:3px}
+#memModal .mem-form p{color:var(--muted);margin:6px 0 0}
 .gal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .gal-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;position:relative}
 .gal-item img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#e5f0e6}
@@ -140,6 +145,7 @@ textarea.input{min-height:100px;resize:vertical}
 <div class="event-box"><p class="subtext">শেষ তারিখ: ১৫ ডিসেম্বর ২০২৬</p><div class="btn-row"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc_svaR0HH2WaNdCZCWt8801ECynkK2DhIPqc8nixNQulSRZA/viewform?usp=sharing&amp;ouid=115497088679886151809" target="_blank" rel="noopener">📝 নিবন্ধন ফরম পূরণ করুন</a></div></div></section>
 
 <section id="members" class="page"><button class="back" onclick="history.back()">← ফিরে যান</button><h2>👥 আবনা ও ফুযালা তালিকা</h2>
+<div id="memAdmin"></div>
 <div class="filter-box"><div class="type-tabs" id="typeTabs"><button type="button" class="tab-btn active" data-type="সবাই">সবাই</button><button type="button" class="tab-btn" data-type="আবনা">আবনা</button><button type="button" class="tab-btn" data-type="ফুযালা">ফুযালা</button></div>
 <div class="filter-row"><select id="batchFilter" class="input"><option value="">সকল ব্যাজ / সাল</option></select><input type="search" id="memberNoFilter" class="input" inputmode="numeric" placeholder="সদস্য নং"></div>
 <input type="search" id="searchFilter" class="input" placeholder="নাম বা ফোন দিয়ে খুঁজুন..."></div>
@@ -189,6 +195,13 @@ textarea.input{min-height:100px;resize:vertical}
 <button class="nav-btn" data-page="notices" onclick="openPage('notices')"><span class="nav-icon">📢</span><span>নোটিশ</span></button>
 <button class="nav-btn" data-page="contact" onclick="openPage('contact')"><span class="nav-icon">☎</span><span>যোগাযোগ</span></button>
 </nav>
+<div id="memModal" class="lightbox" hidden><div class="mem-form"><h3 id="memTitle" style="margin:0 0 6px;color:var(--green)"></h3>
+<label for="mType">ধরন</label><select id="mType" class="input"><option>আবনা</option><option>ফুযালা</option></select>
+<label for="mName">নাম</label><input id="mName" class="input" maxlength="80" placeholder="সদস্যের নাম">
+<label for="mPhone">মোবাইল</label><input id="mPhone" class="input" type="tel" inputmode="tel" placeholder="01XXXXXXXXX">
+<label for="mBatch">জামাত / সাল</label><input id="mBatch" class="input" list="batchList" placeholder="যেমন ২০২৪"><datalist id="batchList"></datalist>
+<label for="mAddr">ঠিকানা</label><input id="mAddr" class="input" placeholder="গ্রাম, উপজেলা, জেলা">
+<div class="btn-row"><button type="button" class="btn" id="mSave">সংরক্ষণ করুন</button><button type="button" class="btn outline" id="mCancel">বাতিল</button></div><p class="subtext" id="mMsg"></p></div></div>
 <div id="lightbox" class="lightbox" hidden><button type="button" class="x" id="lbClose" aria-label="বন্ধ করুন">✕</button><img id="lbImg" alt=""><p id="lbCap"></p></div>
 
 <script>
@@ -408,11 +421,14 @@ mf.batch.addEventListener('change',applyMemberFilters);mf.no.addEventListener('i
 const uniq=k=>[...new Set(allMembers.map(m=>(m[k]||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'bn'));
 function fillSelect(el,label,vals){const prev=el.value;el.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(vals.includes(prev))el.value=prev;}
 function applyMemberFilters(){
-  const b=mf.batch.value,n=parseInt(toEn(mf.no.value).trim(),10),q=norm(mf.q.value.trim());
+  const b=mf.batch.value,n=parseInt(toEn(mf.no.value).trim(),10),q=norm(mf.q.value.trim()),adm=!!window.IS_ADMIN;
   const list=allMembers.filter(m=>(memberType==='সবাই'||(m.type||'').trim()===memberType)&&(!b||(m.batch||'').trim()===b)&&(!mf.no.value.trim()||m.seq===n)&&(!q||norm((m.name||'')+' '+(m.phone||'')).includes(q)));
   $('memberCount').hidden=false;$('memberCount').textContent=`মোট পাওয়া গেছে: ${bn(list.length)} জন`;
-  $('membersList').innerHTML=list.length?list.map(m=>card({title:bn(m.seq)+'. '+(m.name||'নাম পাওয়া যায়নি'),role:m.address||'',phone:m.phone||'',
-    tags:`<div>${[m.type&&esc(m.type),m.batch&&'ব্যাজ: '+esc(m.batch)].filter(Boolean).map(t=>`<span class="badge-tag">${t}</span>`).join('')}</div>`})).join(''):'<p class="empty">এই শর্তে কোনো সদস্য পাওয়া যায়নি।</p>';
+  $('membersList').innerHTML=list.length?list.map(m=>{
+    const h=card({title:bn(m.seq)+'. '+(m.name||'নাম পাওয়া যায়নি'),role:m.address||'',phone:m.phone||'',
+      tags:`<div>${[m.type&&esc(m.type),m.batch&&'ব্যাজ: '+esc(m.batch)].filter(Boolean).map(t=>`<span class="badge-tag">${t}</span>`).join('')}</div>`});
+    return adm?h.replace(/<\/article>$/,`<div class="actions"><button type="button" class="adm-btn" data-edit="${esc(m.id)}">✏️ সম্পাদনা</button><button type="button" class="adm-btn del" data-mdel="${esc(m.id)}">🗑 মুছে ফেলুন</button></div></article>`):h;
+  }).join(''):'<p class="empty">এই শর্তে কোনো সদস্য পাওয়া যায়নি।</p>';
 }
 const FK={
  name:['name','fullname','membername','studentname','username','নাম','নামঃ','আপনারনাম','পূর্ণনাম'],
@@ -435,7 +451,7 @@ const toNum=v=>v==null?NaN:parseFloat(toEn(v));
 function toTime(v){if(v==null)return NaN;if(typeof v.toMillis==='function')return v.toMillis();if(typeof v==='object'&&'seconds' in v)return v.seconds*1000;if(typeof v==='number')return v;return Date.parse(v);}
 window.renderFirestoreMembers=function(members){
   if(members.length)console.log('Firestore member fields:',Object.keys(members[0]));
-  members=members.map((m,i)=>({...m,_i:i,_no:toNum(rawPick(m,NOKEYS)),_t:toTime(rawPick(m,TIMEKEYS)),name:pick(m,'name'),phone:pick(m,'phone'),address:pick(m,'address'),type:pick(m,'type'),batch:pick(m,'batch')}));
+  members=members.map((m,i)=>({...m,_keys:Object.keys(m),_i:i,_no:toNum(rawPick(m,NOKEYS)),_t:toTime(rawPick(m,TIMEKEYS)),name:pick(m,'name'),phone:pick(m,'phone'),address:pick(m,'address'),type:pick(m,'type'),batch:pick(m,'batch')}));
   const allNo=members.length>0&&members.every(m=>!isNaN(m._no));
   const allT=members.length>0&&members.every(m=>!isNaN(m._t));
   if(allNo)members.sort((a,b)=>a._no-b._no||a._i-b._i);
@@ -445,6 +461,74 @@ window.renderFirestoreMembers=function(members){
   fillSelect(mf.batch,'সকল ব্যাজ / সাল',uniq('batch'));
   applyMemberFilters();$('memberStat').textContent=bn(members.length);
 };
+
+/* সদস্য অ্যাডমিন: যোগ / সম্পাদনা / মুছে ফেলা */
+let memLoginOpen=false,memEditId=null;
+const DEFKEY={name:'name',phone:'phone',address:'address',type:'type',batch:'batch',no:'memberNo'};
+function findKey(m,field){
+  const list=(field==='no'?NOKEYS:FK[field]).map(keyNorm);
+  for(const k of (m._keys||[])){if(k!=='id'&&list.includes(keyNorm(k)))return k;}
+  if(field==='name'){for(const k of (m._keys||[])){const n=keyNorm(k);if((n.includes('name')||n.includes('নাম'))&&!/father|পিতা|বাবা|mother|মাতা/.test(n))return k;}}
+  return DEFKEY[field];
+}
+function renderMemAdmin(){
+  const box=$('memAdmin');
+  if(window.IS_ADMIN){
+    box.innerHTML=`<div class="panel"><strong>🛠 অ্যাডমিন প্যানেল</strong><div class="btn-row"><button type="button" class="btn" id="memAdd">➕ নতুন সদস্য যোগ করুন</button><button type="button" class="btn outline" id="memOut">লগআউট</button></div></div>`;
+    $('memAdd').onclick=()=>openMemModal(null);$('memOut').onclick=()=>window.GAL&&window.GAL.logout();
+  }else if(memLoginOpen){
+    box.innerHTML=`<div class="panel"><strong>🔐 অ্যাডমিন লগইন</strong><input id="memEmail" class="input" type="email" placeholder="ইমেইল" autocomplete="username"><input id="memPass" class="input" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password"><div class="btn-row"><button type="button" class="btn" id="memIn">লগইন</button><button type="button" class="btn outline" id="memNo">বাতিল</button></div><p class="subtext" id="memLoginMsg"></p></div>`;
+    $('memNo').onclick=()=>{memLoginOpen=false;renderMemAdmin();};
+    $('memIn').onclick=async()=>{
+      if(!window.GAL){$('memLoginMsg').textContent='সংযোগ হচ্ছে, একটু পরে আবার চেষ্টা করুন।';return;}
+      try{await window.GAL.login($('memEmail').value.trim(),$('memPass').value);}
+      catch(e){$('memLoginMsg').textContent='লগইন হয়নি। ইমেইল ও পাসওয়ার্ড যাচাই করুন।';}
+    };
+  }else{
+    box.innerHTML='<p class="subtext"><button type="button" class="gal-admin-link" id="memLink">🔐 অ্যাডমিন</button></p>';
+    $('memLink').onclick=()=>{memLoginOpen=true;renderMemAdmin();};
+  }
+}
+function openMemModal(id){
+  memEditId=id;const m=id?allMembers.find(x=>x.id===id):null;
+  $('memTitle').textContent=m?'✏️ সদস্য সম্পাদনা':'➕ নতুন সদস্য যোগ';
+  $('mType').value=m&&['আবনা','ফুযালা'].includes(m.type)?m.type:(memberType==='ফুযালা'?'ফুযালা':'আবনা');
+  $('mName').value=m?m.name:'';$('mPhone').value=m?m.phone:'';$('mBatch').value=m?m.batch:'';$('mAddr').value=m?m.address:'';
+  $('batchList').innerHTML=uniq('batch').map(v=>`<option value="${esc(v)}">`).join('');
+  $('mMsg').textContent='';$('memModal').hidden=false;
+}
+$('mCancel').onclick=()=>{$('memModal').hidden=true;};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('memModal').hidden=true;});
+$('mSave').onclick=async()=>{
+  const v={type:$('mType').value,name:$('mName').value.trim(),phone:$('mPhone').value.trim(),batch:$('mBatch').value.trim(),address:$('mAddr').value.trim()},msg=$('mMsg');
+  if(!v.name){msg.textContent='সদস্যের নাম লিখুন।';return;}
+  if(!window.MEM){msg.textContent='সংযোগ হচ্ছে, একটু পরে আবার চেষ্টা করুন।';return;}
+  $('mSave').disabled=true;msg.textContent='সংরক্ষণ হচ্ছে...';
+  try{
+    if(memEditId){
+      const m=allMembers.find(x=>x.id===memEditId),upd={};
+      ['name','phone','address','type','batch'].forEach(f=>{upd[findKey(m,f)]=v[f];});
+      await window.MEM.update(memEditId,upd);
+    }else{
+      await window.MEM.add({...v,memberNo:allMembers.length+1});
+    }
+    $('memModal').hidden=true;
+  }catch(e){console.error(e);msg.textContent='সংরক্ষণ হয়নি: '+(e.message||e);}
+  $('mSave').disabled=false;
+};
+$('membersList').addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-edit]');if(ed){openMemModal(ed.dataset.edit);return;}
+  const d=e.target.closest('[data-mdel]');if(!d)return;
+  const m=allMembers.find(x=>x.id===d.dataset.mdel);if(!m)return;
+  if(!confirm(`"${m.name||'এই সদস্য'}" কে মুছে ফেলবেন?`))return;
+  try{
+    await window.MEM.remove(m.id);
+    const ops=[];allMembers.filter(x=>x.id!==m.id).forEach((x,i)=>{if(x._no!==i+1)ops.push({id:x.id,key:findKey(x,'no'),no:i+1});});
+    if(ops.length)await window.MEM.renumber(ops);
+  }catch(err){console.error(err);alert('মুছতে ব্যর্থ: '+(err.message||err));}
+});
+addEventListener('adminchange',()=>{memLoginOpen=false;renderMemAdmin();if(allMembers.length)applyMemberFilters();});
+renderMemAdmin();
 
 /* গ্যালারি (Firestore + অ্যাডমিন লগইন) */
 let galAdmin=false,galItems=[],galLoginOpen=false;
@@ -546,7 +630,7 @@ const timer=setInterval(updateCountdown,1000);updateCountdown();
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getFirestore, collection, onSnapshot, addDoc, doc, setDoc, getDoc, deleteDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getFirestore, collection, onSnapshot, addDoc, updateDoc, writeBatch, doc, setDoc, getDoc, deleteDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyDX1LlHwduiK2LzHVatgLUkuMLza5CDkjM",authDomain:"abnaye-muhammadnagar.firebaseapp.com",projectId:"abnaye-muhammadnagar",storageBucket:"abnaye-muhammadnagar.firebasestorage.app",messagingSenderId:"706252909814",appId:"1:706252909814:web:ba4ccbd13a0055a1a090d7"};
 const app=initializeApp(firebaseConfig);const db=getFirestore(app);const auth=getAuth(app);
@@ -558,6 +642,12 @@ window.GAL={
  login:(e,p)=>signInWithEmailAndPassword(auth,e,p),
  logout:()=>signOut(auth),
  onAuth:cb=>onAuthStateChanged(auth,cb)
+};
+window.MEM={
+ add:data=>addDoc(collection(db,'members'),{...data,createdAt:serverTimestamp()}),
+ update:(id,data)=>updateDoc(doc(db,'members',id),data),
+ remove:id=>deleteDoc(doc(db,'members',id)),
+ renumber:async ops=>{for(let i=0;i<ops.length;i+=400){const b=writeBatch(db);ops.slice(i,i+400).forEach(o=>b.update(doc(db,'members',o.id),{[o.key]:o.no}));await b.commit();}}
 };
 window.FB={
  watch:(ok,fail)=>onSnapshot(query(collection(db,'feedback'),orderBy('createdAt','desc'),limit(50)),s=>ok(s.docs.map(d=>{const x=d.data();return{id:d.id,name:x.name,message:x.message,t:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0};})),fail),
