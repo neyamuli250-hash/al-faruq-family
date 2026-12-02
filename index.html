@@ -72,6 +72,12 @@ header:after{content:"";position:absolute;width:230px;height:230px;border-radius
 .nav-btn{border:0;background:transparent;color:#6c7b72;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;font-size:11px;cursor:pointer;border-radius:10px}
 .nav-btn .nav-icon{font-size:20px}.nav-btn.active{color:var(--green);background:#edf6f0;font-weight:700}
 .footer{background:var(--deep);color:#fff;text-align:center;padding:20px 14px;margin-top:26px;border-radius:20px 20px 0 0}.footer p{margin:4px;font-size:13px}
+.map{width:100%;height:280px;border:0;border-radius:12px;background:#e5f0e6}
+.fb-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:var(--shadow)}
+.fb-item strong{color:var(--green)}.fb-item small{color:var(--muted);margin-left:6px}
+.fb-item p{margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
+.fb-del{border:0;background:#b3261e;color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;margin-top:8px}
+textarea.input{min-height:100px;resize:vertical}
 .gal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .gal-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;position:relative}
 .gal-item img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#e5f0e6}
@@ -104,15 +110,17 @@ header:after{content:"";position:absolute;width:230px;height:230px;border-radius
 <div class="menu-label">প্রয়োজনীয় বিভাগ</div>
 <div class="grid">
 <button class="card" onclick="openPage('events')"><span class="icon">📅</span><h3>অনুষ্ঠান ও সম্মেলন</h3></button>
+<button class="card" onclick="openPage('committee')"><span class="icon">🤝</span><h3>আবনা কমিটিবৃন্দ</h3></button>
 <button class="card" onclick="openPage('registration')"><span class="icon">📝</span><h3>অনলাইন রেজিস্ট্রেশন</h3></button>
 <button class="card" onclick="openPage('members')"><span class="icon">👥</span><h3>আবনা ও ফুযালা তালিকা</h3></button>
 <button class="card" onclick="openPage('dawra')"><span class="icon">🎓</span><h3>দাওরা ফারেগীন</h3></button>
 <button class="card" onclick="openPage('ifta')"><span class="icon">📜</span><h3>ইফতা সমাপনী তালিকা</h3></button>
-<button class="card" onclick="openPage('committee')"><span class="icon">🤝</span><h3>আবনা কমিটিবৃন্দ</h3></button>
 <button class="card" onclick="openPage('notices')"><span class="icon">📢</span><h3>নোটিশ</h3></button>
 <button class="card" onclick="openPage('gallery')"><span class="icon">🖼️</span><h3>ছবি ও স্মৃতিচারণ</h3></button>
 <button class="card" onclick="openPage('about')"><span class="icon">📖</span><h3>আমাদের পরিচিতি</h3></button>
 <button class="card" onclick="openPage('contact')"><span class="icon">☎️</span><h3>যোগাযোগ</h3></button>
+<button class="card" onclick="openPage('feedback')"><span class="icon">💬</span><h3>মতামত ও পরামর্শ</h3></button>
+<button class="card" onclick="openPage('contact')"><span class="icon">📍</span><h3>অবস্থান (ম্যাপ)</h3></button>
 </div>
 <div class="notice"><strong>📢 বিশেষ ঘোষণা</strong><br>অনুষ্ঠানের ফরম রেজিস্ট্রেশনের শেষ তারিখ ১৫ ডিসেম্বর ২০২৬। অতএব সকলকে রেজিস্ট্রেশন করে এই মহৎ অনুষ্ঠানে অংশগ্রহণের আহ্বান জানানো হচ্ছে।</div>
 <div class="notice"><strong>✨ বিশেষ আকর্ষণ</strong><br>বিগত ১০ বছরের ফারেগীন ছাত্রদের পাগড়ী প্রদান করা হবে।</div>
@@ -124,7 +132,8 @@ header:after{content:"";position:absolute;width:230px;height:230px;border-radius
 <p style="text-align:center;line-height:1.9">আবনা ও ফুযালাদের মিলন, স্মৃতিচারণ, পারস্পরিক সম্পর্ক ও ভ্রাতৃত্বের বন্ধন সুদৃঢ় করার উদ্দেশ্যে এই সম্মেলনের আয়োজন।</p>
 <div class="notice"><strong>বিশেষ আকর্ষণ</strong><br>বিগত ১০ বছরের ফারেগীন ছাত্রদের পাগড়ী প্রদান করা হবে।</div>
 <p class="subtext">📍 জামিয়া উমার বিন খাত্তাব (রা.)<br>মুহাম্মাদনগর, গল্লামারী, খুলনা</p>
-<div class="btn-row"><button class="btn" onclick="openPage('registration')">রেজিস্ট্রেশন করুন</button></div></div></section>
+<div class="btn-row"><button class="btn" onclick="openPage('registration')">রেজিস্ট্রেশন করুন</button></div></div>
+<div class="panel"><iframe class="map" src="https://www.google.com/maps?q=%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%89%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%A8%20%E0%A6%96%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AC%20%28%E0%A6%B0%E0%A6%BE.%29%2C%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%2C%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Google Map"></iframe><div class="btn-row"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%89%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%A8%20%E0%A6%96%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AC%20%28%E0%A6%B0%E0%A6%BE.%29%2C%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%2C%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE" target="_blank" rel="noopener">📍 Google Maps-এ খুলুন</a></div></div></section>
 
 <section id="registration" class="page"><button class="back" onclick="history.back()">← ফিরে যান</button><h2>📝 অনলাইন রেজিস্ট্রেশন</h2>
 <p class="subtext">আবনা ও ফুযালা সম্মেলন ২০২৬ ইং-এ অংশগ্রহণের জন্য নিচের বাটনে চাপ দিয়ে রেজিস্ট্রেশন সম্পন্ন করুন।</p>
@@ -163,10 +172,16 @@ header:after{content:"";position:absolute;width:230px;height:230px;border-radius
 
 <section id="contact" class="page"><button class="back" onclick="history.back()">← ফিরে যান</button><h2>☎️ যোগাযোগ</h2>
 <div class="panel"><p class="subtext" style="margin:0">📍 জামিয়া উমার বিন খাত্তাব (রা.)<br>মুহাম্মাদনগর, গল্লামারী, খুলনা</p></div>
+<div class="panel"><iframe class="map" src="https://www.google.com/maps?q=%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%89%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%A8%20%E0%A6%96%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AC%20%28%E0%A6%B0%E0%A6%BE.%29%2C%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%2C%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Google Map"></iframe><div class="btn-row"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%89%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%A8%20%E0%A6%96%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AC%20%28%E0%A6%B0%E0%A6%BE.%29%2C%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%2C%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE" target="_blank" rel="noopener">📍 Google Maps-এ খুলুন</a></div></div>
 <h3 class="section-title">প্রধান দায়িত্বশীল</h3><div id="contactList"></div></section>
+<section id="feedback" class="page"><button class="back" onclick="history.back()">← ফিরে যান</button><h2>💬 মতামত ও পরামর্শ</h2>
+<p class="subtext">আপনার মতামত, পরামর্শ বা দোয়ার কথা এখানে লিখুন। সবাই দেখতে পারবে।</p>
+<div class="panel"><input id="fbName" class="input" maxlength="60" placeholder="আপনার নাম (ঐচ্ছিক)"><textarea id="fbMsg" class="input" maxlength="500" placeholder="আপনার মতামত লিখুন (সর্বোচ্চ ৫০০ অক্ষর)"></textarea>
+<div class="btn-row"><button type="button" class="btn" id="fbSend">✉️ মতামত পাঠান</button></div><p class="subtext" id="fbStatus"></p></div>
+<div id="fbList"><p class="empty">মতামত লোড হচ্ছে...</p></div></section>
 </main>
 
-<footer class="footer"><p><strong>সৌজন্যেঃ দারুল ইফতা</strong></p><p>জামিয়া উমার বিন খাত্তাব (রা.)</p><p>মুহাম্মাদনগর, খুলনা</p><p>© ​Designed & Developed by Md. Neyamul Islam</p></footer>
+<footer class="footer"><p><strong>সৌজন্যেঃ দারুল ইফতা</strong></p><p>জামিয়া উমার বিন খাত্তাব (রা.)</p><p>মুহাম্মাদনগর, খুলনা</p><p>© Designed &amp; Developed by Md. Neyamul Islam</p></footer>
 <nav class="bottom-nav" aria-label="প্রধান মেনু">
 <button class="nav-btn active" data-page="home" onclick="openPage('home')"><span class="nav-icon">⌂</span><span>হোম</span></button>
 <button class="nav-btn" data-page="events" onclick="openPage('events')"><span class="nav-icon">📅</span><span>সম্মেলন</span></button>
@@ -203,6 +218,7 @@ function showPage(id){
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
   window.scrollTo({top:0,behavior:'smooth'});
   if(id==='gallery')initGallery();
+  if(id==='feedback')initFeedback();
 }
 function openPage(id){location.hash==='#'+id?showPage(id):(location.hash=id);}
 addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
@@ -243,7 +259,7 @@ const dawraData=[
 {year:'২০২৬-২৭',hijri:'১৪৪৭-৪৮ হি.',students:[
 ['আব্দুল্লাহ আল মামুন','দৌলতপুর, মাদারীপুর, মাদারীপুর','০১৭৯৫-৬১৬১৮৬'],['ইকরামুল ইসলাম','পাটনি খালি, কয়রা, খুলনা','০১৯৪৮-৪৭২২৪৮'],['সাইদ আহমাদ','বড় ভেকুটিয়া, যশোর সদর, যশোর','০১৫৭০-২৪৫৪৮৯'],['নাফিজুল ইসলাম','মুহাম্মাদনগর, লবনচরা, খুলনা','০১৯৬৯-০৮৬৮৭০'],['মিনহাজ','তাজপুর, ফুলতলা, খুলনা','০১৯৯৯-১৭৪৪৩২'],['সাব্বির আহমাদ','পয়গ্রাম হাফরাস্তা, ফুলতলা, খুলনা','০১৯৩০-৯০২৩৪৭'],['জুবায়ের গাজী','মওমডাঙ্গা, খান জাহান আলী, খুলনা','০১৪০৭-১৮২০০৩'],['উসামা','ঢাকুরিয়া, ফুলতলা, খুলনা','০১৫৭০-২৮৯৯৩২'],['জহুরুল ইসলাম','বড় বয়রা, সোনাডাঙ্গা, খুলনা','০১৯৬২-০৬৬৩৩৯'],['ফয়সাল আহমাদ','বসতপুর, শার্শা, খুলনা','০১৯৭৪-৬২৩০৮২'],['সাব্বির গাজী','হোগলাবুনিয়া, মোড়েলগঞ্জ, বাগেরহাট','০১৯৪৮-১৭৭৪৭৯'],['মাজহারুল ইসলাম','টাউন নওয়াপাড়া, ফকিরহাট, বাগেরহাট','০১৯১৯-৭৫৫৮৪৭'],['আব্দুল্লাহ বিন হুমায়ূন','তিলক, রূপসা, খুলনা','০১৯২৭-৭১২৪২২'],['আজিজুল হক','গড়ুইখালী, পাইকগাছা, খুলনা','০১৮০৪-৫০৬৬৬৯'],['আব্দুর রহমান','সোনাতনকাটি, পাইকগাছা, খুলনা','০১৯৯৭-০৭৩৪২৪']]},
 {year:'২০২৫-২৬',hijri:'১৪৪৬-৪৭ হি.',students:[
-['মোঃনিয়ামুল ইসলাম','জয়সেনা, তেরখাদা, খুলনা','০১৭৪০০০৭৭৩৫'],['তানভীর হোসেন','পিপলস পাঁচতলা কলোনী, খালিশপুর, খুলনা','০১৬২৭-০১৮৫৫৩'],['রাশেদুল ইসলাম','কাশিমাড়ী, শ্যামনগর, সাতক্ষীরা','০১৫৭৫-৮৩২৮৯০'],['আবু জাহিদ','মাছিয়াড়া, তালা, সাতক্ষীরা','০১৬১১-৩৭৯৭০৮'],['ইব্রাহিম বিন আব্দুর রাজ্জাক','বারাসাত, তেরখাদা, খুলনা','০১৯৭৩-৩৯৫৩৯৭'],['হুজায়ফা হাসান','মৌলভীপাড়া, খুলনা সদর, খুলনা','০১৯৯১-০৬৬৯০৪'],['মিনহাজুল আরেফিন','বাগমারা, রূপসা, খুলনা','০১৮১৯-৭৬৪২৮৩'],['রাকিবুল ইসলাম','পরচক্রা, কেশবপুর, যশোর','০১৭৪৭-৩৬২৭১১'],['সাব্বির আহমাদ','দঃ মোকামপুর, তেরখাদা, খুলনা','০১৮১২-৬৭৪৩৯৫'],['নাঈম খান','আট্টাকা, ফকিরহাট, বাগেরহাট','০১৮৮১-৫৬৯৮৪৫'],['জাবের হোসাইন','মোল্লার কুল, মোল্লারহাট, বাগেরহাট','০১৫৩৭-১৬১৫৮০'],['তৌহিদুল ইসলাম','উত্তর উত্তমপুর, রাজাপুর, ঝালকাঠি','০১৮৮০-৮৮৬৫১২'],['মিরাজ সৈয়দ','মুহাম্মাদনগর, লবনচরা, খুলনা','০১৮৪৯-৭০২১৬৭'],['উসামা আয়মান','লক্ষীপুর, পানশা, রাজবাড়ী','০১৭০১-৬১২৭৪১'],['তেহেরান (মুশফিক)','মগরা, বাগেরহাট, বাগেরহাট','০১৭৫১-১৮৪৭৭৬'],['জুবায়ের','কাগজীপাড়া, ডুমুরিয়া, খুলনা','০১৯৭৫-৯৫৪৮৭৫'],['মো. তামিম হাসান','সোনাডাঙ্গা, খুলনা','০১৮২৩-৬৯৭৭২৮']]}];
+['মোঃনিয়ামুল ইসলাম','জয়সেনা, তেরখাদা, খুলনা','০১৭৪০০০৭৭৩৫'],['তানভীর হোসেন','পিপলস পাঁচতলা কলোনী, খালিশপুর, খুলনা','০১৬২৭-০১৮৫৫৩'],['রাশেদুল ইসলাম','কাশিমাড়ী, শ্যামনগর, সাতক্ষীরা','০১৫৭৫-৮৩২৮৯০'],['আবু জাহিদ','মাছিয়াড়া, তালা, সাতক্ষীরা','০১৬১১-৩৭৯৭০৮'],['ইব্রাহিম বিন আব্দুর রাজ্জাক','বারাসাত, তেরখাদা, খুলনা','০১৯৭৩-৩৯৫৩৯৭'],['হুজায়ফা হাসান','মৌলভীপাড়া, খুলনা সদর, খুলনা','০১৯৯১-০৬৬৯০৪'],['মিনহাজুল আরেফিন','বাগমারা, রূপসা, খুলনা','০১৮১৯-৭৬৪২৮৩'],['রাকিবুল ইসলাম','পরচক্রা, কেশবপুর, যশোর','০১৭৪৭-৩৬২৭১১'],['সাব্বির আহমাদ','দঃ মোকামপুর, তেরখাদা, খুলনা','০১৮১২-৬৭৪৩৯৫'],['নাঈম খান','আট্টাকা, ফকিরহাট, বাগেরহাট','০১৮৮১-৫৬৯৮৪৫'],['জাবের হোসাইন','মোল্লার কুল, মোল্লারহাট, বাগেরহাট','০১৫৩৭-১৬১৫৮০'],['তৌহিদুল ইসলাম','উত্তর উত্তমপুর, রাজাপুর, ঝালকাঠি','০১৮৮০-৮৮৬৫১২'],['মিরাজ সৈয়দ','মুহাম্মাদনগর, লবনচরা, খুলনা','০১৮৪৯-৭০২১৬৭'],['উসামা আয়মান','লক্ষীপুর, পানশা, রাজবাড়ী','০১৭০১-৬১২৭৪১'],['তেহেরান (মুশফিক)','মগরা, বাগেরহাট, বাগেরহাট','০১৭৫১-১৮৪৭৭৬'],['জুবায়ের','কাগজীপাড়া, ডুমুরিয়া, খুলনা','০১৯৭৫-৯৫৪৮৭৫'],['মো. তামিম হাসান','সোনাডাঙ্গা, খুলনা','০১৮২৩-৬৯৭৭২৮']]}];
 
 /* পুরোনো শিক্ষাবর্ষের তালিকা (সাধারণ লেখা থেকে পড়া হয়; নতুন বছর যোগ করতে একই ফরম্যাটে লাইন বসান) */
 const OLD_DAWRA=`১৪৩৮-৩৯ হি. মোতাবেক ২০১৭-১৭ ইং শিক্ষাবর্ষ
@@ -491,7 +507,32 @@ function initGallery(){
   window.GAL.onAuth(u=>renderGalAdmin(u));
   window.GAL.watch(list=>{galItems=list;renderGallery();},err=>{console.error(err);$('galGrid').innerHTML='<p class="empty">ছবি লোড করা যায়নি। Firestore Rules যাচাই করুন।</p>';});
 }
-addEventListener('galready',()=>{if(location.hash==='#gallery')initGallery();});
+addEventListener('galready',()=>{if(location.hash==='#gallery')initGallery();if(location.hash==='#feedback')initFeedback();});
+
+/* মতামত */
+let fbItems=[],fbAdmin=false;
+function renderFeedback(){
+  $('fbList').innerHTML=fbItems.length?fbItems.map(x=>`<div class="fb-item"><strong>${esc(x.name||'নামহীন')}</strong>${x.t?`<small>${new Date(x.t).toLocaleDateString('bn-BD')}</small>`:''}<p>${esc(x.message)}</p>${fbAdmin?`<button type="button" class="fb-del" data-del="${esc(x.id)}">🗑 মুছুন</button>`:''}</div>`).join(''):'<p class="empty">এখনো কোনো মতামত আসেনি। প্রথম মতামতটি আপনিই দিন।</p>';
+}
+$('fbList').addEventListener('click',async e=>{
+  const d=e.target.closest('[data-del]');if(!d)return;
+  if(confirm('মতামতটি মুছে ফেলবেন?')){try{await window.FB.remove(d.dataset.del);}catch(err){alert('মুছতে ব্যর্থ: '+(err.message||err));}}
+});
+$('fbSend').onclick=async()=>{
+  const st=$('fbStatus'),msg=$('fbMsg').value.trim(),name=$('fbName').value.trim()||'নামহীন';
+  if(!window.FB){st.textContent='সংযোগ হচ্ছে, একটু পরে আবার চেষ্টা করুন।';return;}
+  if(!msg){st.textContent='আগে মতামত লিখুন।';return;}
+  try{const last=+localStorage.getItem('fbLast')||0;if(Date.now()-last<60000){st.textContent='একটু পরে আবার পাঠান (১ মিনিট অপেক্ষা করুন)।';return;}}catch(e){}
+  $('fbSend').disabled=true;st.textContent='পাঠানো হচ্ছে...';
+  try{await window.FB.add(name,msg);$('fbMsg').value='';st.textContent='জাযাকুমুল্লাহ! আপনার মতামত যুক্ত হয়েছে ✅';try{localStorage.setItem('fbLast',Date.now());}catch(e){}}
+  catch(e){console.error(e);st.textContent='পাঠানো যায়নি। Firestore Rules যাচাই করুন।';}
+  $('fbSend').disabled=false;
+};
+function initFeedback(){
+  if(!window.FB||window.__fbInit)return;window.__fbInit=true;
+  window.FB.watch(list=>{fbItems=list;renderFeedback();},err=>{console.error(err);$('fbList').innerHTML='<p class="empty">মতামত লোড করা যায়নি। Firestore Rules যাচাই করুন।</p>';});
+}
+addEventListener('adminchange',()=>{fbAdmin=!!window.IS_ADMIN;renderFeedback();});
 
 /* কাউন্টডাউন */
 const target=new Date('2026-12-19T09:00:00+06:00').getTime();
@@ -505,7 +546,7 @@ const timer=setInterval(updateCountdown,1000);updateCountdown();
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getFirestore, collection, onSnapshot, doc, setDoc, getDoc, deleteDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getFirestore, collection, onSnapshot, addDoc, doc, setDoc, getDoc, deleteDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyDX1LlHwduiK2LzHVatgLUkuMLza5CDkjM",authDomain:"abnaye-muhammadnagar.firebaseapp.com",projectId:"abnaye-muhammadnagar",storageBucket:"abnaye-muhammadnagar.firebasestorage.app",messagingSenderId:"706252909814",appId:"1:706252909814:web:ba4ccbd13a0055a1a090d7"};
 const app=initializeApp(firebaseConfig);const db=getFirestore(app);const auth=getAuth(app);
@@ -518,6 +559,12 @@ window.GAL={
  logout:()=>signOut(auth),
  onAuth:cb=>onAuthStateChanged(auth,cb)
 };
+window.FB={
+ watch:(ok,fail)=>onSnapshot(query(collection(db,'feedback'),orderBy('createdAt','desc'),limit(50)),s=>ok(s.docs.map(d=>{const x=d.data();return{id:d.id,name:x.name,message:x.message,t:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0};})),fail),
+ add:(name,message)=>addDoc(collection(db,'feedback'),{name,message,createdAt:serverTimestamp()}),
+ remove:id=>deleteDoc(doc(db,'feedback',id))
+};
+onAuthStateChanged(auth,u=>{window.IS_ADMIN=!!u;window.dispatchEvent(new Event('adminchange'));});
 window.dispatchEvent(new Event('galready'));
 onSnapshot(collection(db,'members'),
   snap=>window.renderFirestoreMembers(snap.docs.map(d=>({id:d.id,...d.data()}))),
