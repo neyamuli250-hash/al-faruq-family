@@ -29,6 +29,7 @@ button{
  background:#176b45;color:white;border:0;
  font-weight:bold;cursor:pointer
 }
+button:disabled{opacity:.6;cursor:not-allowed}
 button.danger{background:#b42323}
 button.secondary{background:#64748b}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -39,7 +40,7 @@ button.secondary{background:#64748b}
 }
 .member h3{margin:4px 0}
 .small{font-size:13px;color:#666}
-#status{padding:8px;color:#b42323}
+#status,#formStatus{padding:8px;color:#b42323}
 @media(max-width:600px){
  .row{grid-template-columns:1fr}
 }
@@ -55,7 +56,6 @@ button.secondary{background:#64748b}
 
 <div class="container">
 
-<!-- LOGIN -->
 <div id="login" class="card">
 <h3>🔐 অ্যাডমিন লগইন</h3>
 <input id="email" type="email" placeholder="অ্যাডমিন ইমেইল">
@@ -64,11 +64,11 @@ button.secondary{background:#64748b}
 <div id="status"></div>
 </div>
 
-<!-- ADMIN APP -->
 <div id="app">
 
 <div class="card">
 <h3>অ্যাডমিন ড্যাশবোর্ড</h3>
+<p>সদস্য নম্বর স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে।</p>
 <button id="logoutBtn" class="secondary">লগআউট</button>
 </div>
 
@@ -97,7 +97,7 @@ button.secondary{background:#64748b}
 
 <div class="card">
 <h3>👥 সদস্য তালিকা</h3>
-<input id="search" placeholder="নাম বা মোবাইল দিয়ে খুঁজুন">
+<input id="search" placeholder="সদস্য নম্বর, নাম বা মোবাইল দিয়ে খুঁজুন">
 
 <div class="row">
 <select id="filterType">
@@ -135,21 +135,24 @@ import {
  getFirestore,
  collection,
  getDocs,
- addDoc,
  updateDoc,
  deleteDoc,
- doc
+ doc,
+ getDoc,
+ setDoc,
+ writeBatch,
+ runTransaction,
+ serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-/* এখানে তোমার index.html এর Firebase config বসাতে হবে */
 const firebaseConfig = {
-  apiKey: "AIzaSyDX1LlHwduiK2LzHVatgLUkuMLza5CDkjM",
-  authDomain: "abnaye-muhammadnagar.firebaseapp.com",
-  projectId: "abnaye-muhammadnagar",
-  storageBucket: "abnaye-muhammadnagar.firebasestorage.app",
-  messagingSenderId: "706252909814",
-  appId: "1:706252909814:web:ba4ccbd13a0055a1a090d7"
+ apiKey: "AIzaSyDX1LlHwduiK2LzHVatgLUkuMLza5CDkjM",
+ authDomain: "abnaye-muhammadnagar.firebaseapp.com",
+ projectId: "abnaye-muhammadnagar",
+ storageBucket: "abnaye-muhammadnagar.firebasestorage.app",
+ messagingSenderId: "706252909814",
+ appId: "1:706252909814:web:ba4ccbd13a0055a1a090d7"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -161,6 +164,8 @@ const $ = id => document.getElementById(id);
 let allMembers = [];
 let editingId = null;
 
+const counterRef = doc(db,"settings","memberCounter");
+
 function escapeHTML(value=""){
  return String(value).replace(/[&<>"']/g, char => ({
   "&":"&amp;",
@@ -169,6 +174,11 @@ function escapeHTML(value=""){
   '"':"&quot;",
   "'":"&#39;"
  }[char]));
+}
+
+function validMemberNo(value){
+ const n=Number(value);
+ return Number.isInteger(n)&&n>0;
 }
 
 /* LOGIN */
@@ -184,11 +194,11 @@ $("loginBtn").onclick = async () => {
  }
 };
 
-onAuthStateChanged(auth,user=>{
+onAuthStateChanged(auth,async user=>{
  if(user){
   $("login").style.display="none";
   $("app").style.display="block";
-  loadMembers();
+  await loadMembers();
  }else{
   $("login").style.display="block";
   $("app").style.display="none";
@@ -197,38 +207,114 @@ onAuthStateChanged(auth,user=>{
 
 $("logoutBtn").onclick=()=>signOut(auth);
 
+/* OLD MEMBERS: ONE-TIME NUMBER ASSIGNMENT */
+async function assignMissingMemberNumbers(){
+
+ const counterSnap=await getDoc(counterRef);
+ const savedCounter=counterSnap.exists()
+  ? Number(counterSnap.data().lastNumber||0)
+  : 0;
+
+ const numbered=allMembers
+  .filter(m=>validMemberNo(m.memberNo));
+
+ let next=Math.max(
+  savedCounter,
+  0,
+  ...numbered.map(m=>Number(m.memberNo))
+ );
+
+ // যাদের নম্বর নেই তাদের ডকুমেন্ট আইডি অনুযায়ী সাজানো
+ const missing=allMembers
+  .filter(m=>!validMemberNo(m.memberNo))
+  .sort((a,b)=>a.id.localeCompare(b.id));
+
+ const updates=[];
+
+ for(const m of missing){
+  next++;
+  m.memberNo=next;
+  updates.push(m);
+ }
+
+ // Firestore batch-এ সর্বোচ্চ 450টি আপডেট
+ for(let i=0;i<updates.length;i+=450){
+  const batch=writeBatch(db);
+  updates.slice(i,i+450).forEach(m=>{
+   batch.update(doc(db,"members",m.id),{
+    memberNo:m.memberNo
+   });
+  });
+  await batch.commit();
+ }
+
+ // সর্বশেষ নম্বর কাউন্টার ডকুমেন্টে রাখা
+ await setDoc(counterRef,{
+  lastNumber:next
+ },{merge:true});
+
+}
+
 /* LOAD MEMBERS */
 async function loadMembers(){
  $("members").innerHTML="তথ্য লোড হচ্ছে...";
+ $("formStatus").textContent="";
+
  try{
   const snap=await getDocs(collection(db,"members"));
-  allMembers=snap.docs.map(d=>({id:d.id,...d.data()}));
+
+  allMembers=snap.docs.map(d=>({
+   id:d.id,
+   ...d.data()
+  }));
+
+  await assignMissingMemberNumbers();
+
+  allMembers.sort((a,b)=>
+   Number(a.memberNo)-Number(b.memberNo)
+  );
+
   makeBatchOptions();
   renderMembers();
+
  }catch(e){
-  $("members").innerHTML="তথ্য লোড করা যায়নি। Firebase Rules পরীক্ষা করো।";
+  console.error(e);
+  $("members").innerHTML=
+   "তথ্য লোড বা সদস্য নম্বর তৈরি করা যায়নি। Firebase Rules পরীক্ষা করুন।";
  }
 }
 
 function makeBatchOptions(){
- const batches=[...new Set(allMembers.map(m=>m.batch).filter(Boolean))];
+ const batches=[...new Set(
+  allMembers.map(m=>m.batch).filter(Boolean)
+ )];
+
  const select=$("filterBatch");
+ const oldValue=select.value;
+
  select.innerHTML='<option value="">সব জামাত / সাল</option>';
+
  batches.forEach(b=>{
   const opt=document.createElement("option");
-  opt.value=b;opt.textContent=b;
+  opt.value=b;
+  opt.textContent=b;
   select.appendChild(opt);
  });
+
+ select.value=oldValue;
 }
 
+/* SHOW MEMBERS */
 function renderMembers(){
  const q=$("search").value.trim().toLowerCase();
  const type=$("filterType").value;
  const batch=$("filterBatch").value;
 
  const list=allMembers.filter(m=>{
-  const text=[m.name,m.phone,m.batch,m.upazila,m.address]
-   .join(" ").toLowerCase();
+  const text=[
+   m.memberNo,m.name,m.phone,m.batch,m.upazila,m.address
+  ].join(" ").toLowerCase();
+
   return (!q||text.includes(q)) &&
          (!type||m.type===type) &&
          (!batch||m.batch===batch);
@@ -242,6 +328,7 @@ function renderMembers(){
   div.className="member";
 
   div.innerHTML=`
+   <h3>সদস্য নং: ${escapeHTML(m.memberNo)}</h3>
    <h3>${escapeHTML(m.name||"নাম নেই")}</h3>
    <p>ধরন: ${escapeHTML(m.type||"—")}</p>
    <p>মোবাইল: ${escapeHTML(m.phone||"—")}</p>
@@ -261,6 +348,7 @@ function renderMembers(){
 
 /* ADD / UPDATE */
 $("saveBtn").onclick=async()=>{
+
  const data={
   name:$("name").value.trim(),
   phone:$("phone").value.trim(),
@@ -276,21 +364,59 @@ $("saveBtn").onclick=async()=>{
  }
 
  $("saveBtn").disabled=true;
+ $("formStatus").textContent="সংরক্ষণ হচ্ছে...";
 
  try{
+
   if(editingId){
+
+   // সম্পাদনার সময় memberNo পরিবর্তন হবে না
    await updateDoc(doc(db,"members",editingId),data);
+
    $("formStatus").textContent="সদস্যের তথ্য পরিবর্তন হয়েছে";
+
   }else{
-   await addDoc(collection(db,"members"),data);
-   $("formStatus").textContent="নতুন সদস্য যোগ হয়েছে";
+
+   // নতুন সদস্যের জন্য নিরাপদভাবে পরবর্তী নম্বর তৈরি
+   const newMemberRef=doc(collection(db,"members"));
+
+   await runTransaction(db,async transaction=>{
+
+    const counterSnap=await transaction.get(counterRef);
+
+    if(!counterSnap.exists()){
+     throw new Error("সদস্য নম্বর কাউন্টার পাওয়া যায়নি।");
+    }
+
+    const lastNumber=Number(
+     counterSnap.data().lastNumber||0
+    );
+
+    const nextNumber=lastNumber+1;
+
+    transaction.set(counterRef,{
+     lastNumber:nextNumber
+    },{merge:true});
+
+    transaction.set(newMemberRef,{
+     ...data,
+     memberNo:nextNumber,
+     createdAt:serverTimestamp()
+    });
+
+   });
+
+   $("formStatus").textContent="নতুন সদস্য যোগ হয়েছে।";
+
   }
 
   resetForm();
   await loadMembers();
 
  }catch(e){
-  $("formStatus").textContent="সংরক্ষণ হয়নি। Firebase Rules পরীক্ষা করুন।";
+  console.error(e);
+  $("formStatus").textContent=
+   "সংরক্ষণ হয়নি। Firebase Rules এবং কাউন্টার সেটিং পরীক্ষা করুন।";
  }finally{
   $("saveBtn").disabled=false;
  }
@@ -299,6 +425,7 @@ $("saveBtn").onclick=async()=>{
 /* EDIT */
 function editMember(m){
  editingId=m.id;
+
  $("name").value=m.name||"";
  $("phone").value=m.phone||"";
  $("type").value=m.type||"আবনা";
@@ -306,7 +433,9 @@ function editMember(m){
  $("upazila").value=m.upazila||"";
  $("address").value=m.address||"";
 
- $("formTitle").textContent="✏️ সদস্যের তথ্য পরিবর্তন";
+ $("formTitle").textContent=
+  "✏️ সদস্য নং "+m.memberNo+" — তথ্য পরিবর্তন";
+
  $("saveBtn").textContent="পরিবর্তন সংরক্ষণ";
  $("cancelEdit").style.display="block";
 
@@ -315,17 +444,21 @@ function editMember(m){
 
 /* DELETE */
 async function removeMember(m){
- if(!confirm(m.name+" — এই সদস্যকে মুছে ফেলতে চাও?"))return;
+ if(!confirm(
+  "সদস্য নং "+m.memberNo+" — "+m.name+
+  " — এই সদস্যকে মুছে ফেলতে চাও?"
+ ))return;
 
  try{
   await deleteDoc(doc(db,"members",m.id));
   await loadMembers();
  }catch(e){
+  console.error(e);
   alert("মুছে ফেলা যায়নি। Firebase Rules পরীক্ষা করুন।");
  }
 }
 
-/* RESET FORM */
+/* RESET */
 function resetForm(){
  editingId=null;
  $("name").value="";
@@ -337,6 +470,7 @@ function resetForm(){
  $("formTitle").textContent="➕ নতুন সদস্য যোগ করুন";
  $("saveBtn").textContent="সদস্য সংরক্ষণ করুন";
  $("cancelEdit").style.display="none";
+ $("formStatus").textContent="";
 }
 
 $("cancelEdit").onclick=resetForm;
