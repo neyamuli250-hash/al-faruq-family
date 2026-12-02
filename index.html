@@ -82,7 +82,7 @@ textarea.input{min-height:100px;resize:vertical}
 .mem-form{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:440px;max-height:90vh;overflow:auto;color:var(--ink)}
 .mem-form label{display:block;font-size:13px;color:var(--muted);margin-top:8px}
 .mem-form .input{margin-top:3px}
-#memModal .mem-form p{color:var(--muted);margin:6px 0 0}
+#memModal .mem-form p,#dawModal .mem-form p{color:var(--muted);margin:6px 0 0}
 .gal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .gal-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;position:relative}
 .gal-item img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#e5f0e6}
@@ -153,6 +153,7 @@ textarea.input{min-height:100px;resize:vertical}
 
 <section id="dawra" class="page"><button class="back" onclick="history.back()">← ফিরে যান</button>
 <div class="list-head"><h2>🎓 দাওরা ফারেগীন ছাত্রদের তালিকা</h2><p>শিক্ষাবর্ষ অনুযায়ী ফারেগীন ছাত্রদের তথ্য</p></div>
+<div id="dawAdmin"></div>
 <input id="dawraSearch" class="input" type="search" placeholder="নাম, ঠিকানা বা মোবাইল দিয়ে খুঁজুন..."><div id="dawraYears" class="years"></div><div id="dawraList"></div></section>
 
 <section id="ifta" class="page"><button class="back" onclick="history.back()">← ফিরে যান</button>
@@ -195,6 +196,13 @@ textarea.input{min-height:100px;resize:vertical}
 <button class="nav-btn" data-page="notices" onclick="openPage('notices')"><span class="nav-icon">📢</span><span>নোটিশ</span></button>
 <button class="nav-btn" data-page="contact" onclick="openPage('contact')"><span class="nav-icon">☎</span><span>যোগাযোগ</span></button>
 </nav>
+<div id="dawModal" class="lightbox" hidden><div class="mem-form"><h3 id="dTitle" style="margin:0 0 6px;color:var(--green)"></h3>
+<label for="dYear">শিক্ষাবর্ষ (ইংরেজি সাল)</label><input id="dYear" class="input" list="yearList" placeholder="যেমন ২০২৭-২৮"><datalist id="yearList"></datalist>
+<label for="dHijri">হিজরি সাল</label><input id="dHijri" class="input" placeholder="যেমন ১৪৪৮-৪৯ হি.">
+<label for="dName">নাম</label><input id="dName" class="input" maxlength="80" placeholder="ছাত্রের নাম">
+<label for="dAddr">ঠিকানা</label><input id="dAddr" class="input" placeholder="গ্রাম, থানা, জেলা">
+<label for="dPhone">মোবাইল</label><input id="dPhone" class="input" type="tel" inputmode="tel" placeholder="01XXXXXXXXX">
+<div class="btn-row"><button type="button" class="btn" id="dSave">সংরক্ষণ করুন</button><button type="button" class="btn outline" id="dCancel">বাতিল</button></div><p class="subtext" id="dMsg"></p></div></div>
 <div id="memModal" class="lightbox" hidden><div class="mem-form"><h3 id="memTitle" style="margin:0 0 6px;color:var(--green)"></h3>
 <label for="mType">ধরন</label><select id="mType" class="input"><option>আবনা</option><option>ফুযালা</option></select>
 <label for="mName">নাম</label><input id="mName" class="input" maxlength="80" placeholder="সদস্যের নাম">
@@ -232,6 +240,7 @@ function showPage(id){
   window.scrollTo({top:0,behavior:'smooth'});
   if(id==='gallery')initGallery();
   if(id==='feedback')initFeedback();
+  if(id==='dawra')initDawra();
 }
 function openPage(id){location.hash==='#'+id?showPage(id):(location.hash=id);}
 addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
@@ -268,7 +277,7 @@ $('iftaSearch').addEventListener('input',renderIfta);renderIfta();
 
 /* দাওরা ফারেগীন (নতুন বছর আগে) */
 const E=[];
-const dawraData=[
+let dawraData=[
 {year:'২০২৬-২৭',hijri:'১৪৪৭-৪৮ হি.',students:[
 ['আব্দুল্লাহ আল মামুন','দৌলতপুর, মাদারীপুর, মাদারীপুর','০১৭৯৫-৬১৬১৮৬'],['ইকরামুল ইসলাম','পাটনি খালি, কয়রা, খুলনা','০১৯৪৮-৪৭২২৪৮'],['সাইদ আহমাদ','বড় ভেকুটিয়া, যশোর সদর, যশোর','০১৫৭০-২৪৫৪৮৯'],['নাফিজুল ইসলাম','মুহাম্মাদনগর, লবনচরা, খুলনা','০১৯৬৯-০৮৬৮৭০'],['মিনহাজ','তাজপুর, ফুলতলা, খুলনা','০১৯৯৯-১৭৪৪৩২'],['সাব্বির আহমাদ','পয়গ্রাম হাফরাস্তা, ফুলতলা, খুলনা','০১৯৩০-৯০২৩৪৭'],['জুবায়ের গাজী','মওমডাঙ্গা, খান জাহান আলী, খুলনা','০১৪০৭-১৮২০০৩'],['উসামা','ঢাকুরিয়া, ফুলতলা, খুলনা','০১৫৭০-২৮৯৯৩২'],['জহুরুল ইসলাম','বড় বয়রা, সোনাডাঙ্গা, খুলনা','০১৯৬২-০৬৬৩৩৯'],['ফয়সাল আহমাদ','বসতপুর, শার্শা, খুলনা','০১৯৭৪-৬২৩০৮২'],['সাব্বির গাজী','হোগলাবুনিয়া, মোড়েলগঞ্জ, বাগেরহাট','০১৯৪৮-১৭৭৪৭৯'],['মাজহারুল ইসলাম','টাউন নওয়াপাড়া, ফকিরহাট, বাগেরহাট','০১৯১৯-৭৫৫৮৪৭'],['আব্দুল্লাহ বিন হুমায়ূন','তিলক, রূপসা, খুলনা','০১৯২৭-৭১২৪২২'],['আজিজুল হক','গড়ুইখালী, পাইকগাছা, খুলনা','০১৮০৪-৫০৬৬৬৯'],['আব্দুর রহমান','সোনাতনকাটি, পাইকগাছা, খুলনা','০১৯৯৭-০৭৩৪২৪']]},
 {year:'২০২৫-২৬',hijri:'১৪৪৬-৪৭ হি.',students:[
@@ -406,12 +415,103 @@ function renderDawraYears(){$('dawraYears').innerHTML=dawraData.map(y=>`<button 
 $('dawraYears').addEventListener('click',e=>{const b=e.target.closest('.year-btn');if(!b)return;dawraYear=b.dataset.year;renderDawraYears();renderDawra();});
 function renderDawra(){
   const y=dawraData.find(x=>x.year===dawraYear),q=norm($('dawraSearch').value.trim());
-  const found=y.students.filter(s=>norm(s.join(' ')).includes(q));
-  $('dawraList').innerHTML=`<div class="summary">📚 শিক্ষাবর্ষ: ${y.year} ইং · ${y.hijri}<br>👥 মোট ${bn(y.students.length)} জন${q?` · পাওয়া গেছে ${bn(found.length)} জন`:''}</div>`+
+  if(!y){$('dawraList').innerHTML='<div class="empty">কোনো শিক্ষাবর্ষের তথ্য নেই।</div>';return;}
+  const found=y.students.filter(s=>norm(s.join(' ')).includes(q)),adm=!!window.IS_ADMIN;
+  $('dawraList').innerHTML=`<div class="summary">📚 শিক্ষাবর্ষ: ${esc(y.year)} ইং · ${esc(y.hijri)}<br>👥 মোট ${bn(y.students.length)} জন${q?` · পাওয়া গেছে ${bn(found.length)} জন`:''}</div>`+
   (!y.students.length?'<div class="empty">এই শিক্ষাবর্ষের ছাত্রদের তথ্য এখনো যোগ করা হয়নি।</div>':!found.length?'<div class="empty">অনুসন্ধানে কোনো ছাত্র পাওয়া যায়নি।</div>':
-  found.map((s,i)=>card({title:bn(i+1)+'. '+s[0],lines:[ln('📍',s[1])],phone:s[2]})).join(''));
+  found.map((s,i)=>{
+    const h=card({title:bn(i+1)+'. '+s[0],lines:[ln('📍',s[1])],phone:s[2]});
+    return (adm&&s.id)?h.replace(/<\/article>$/,`<div class="actions"><button type="button" class="adm-btn" data-dedit="${esc(s.id)}">✏️ সম্পাদনা</button><button type="button" class="adm-btn del" data-ddel="${esc(s.id)}">🗑 মুছে ফেলুন</button></div></article>`):h;
+  }).join(''));
 }
 $('dawraSearch').addEventListener('input',renderDawra);renderDawraYears();renderDawra();
+
+/* দাওরা অ্যাডমিন (Firestore 'dawra'; ডাটাবেস খালি থাকলে কোডের তালিকা দেখায়) */
+const STATIC_DAWRA=dawraData.map(y=>({...y,students:y.students.slice()}));
+let dawFire=[],dawLoginOpen=false,dawEditId=null;
+const yearKey=y=>parseInt((toEn(y).match(/\d{4}/)||[0])[0],10);
+function buildDawra(list){
+  dawFire=list;
+  if(!list.length){dawraData=STATIC_DAWRA;}
+  else{
+    const map=new Map();
+    list.forEach(r=>{
+      const yr=String(r.year||'').trim()||'অজানা';
+      if(!map.has(yr))map.set(yr,{year:yr,hijri:'',students:[]});
+      const g=map.get(yr);if(!g.hijri&&r.hijri)g.hijri=r.hijri;
+      const st=[r.name||'',r.address||'',r.phone||''];st.id=r.id;st.no=Number(r.no)||0;st.t=r.t||0;g.students.push(st);
+    });
+    const yrs=[...map.values()];
+    yrs.forEach(g=>g.students.sort((a,b)=>a.no-b.no||a.t-b.t));
+    yrs.sort((a,b)=>yearKey(b.year)-yearKey(a.year));
+    dawraData=yrs;
+  }
+  if(!dawraData.some(y=>y.year===dawraYear))dawraYear=dawraData[0]?dawraData[0].year:'';
+  renderDawraYears();renderDawra();renderDawAdmin();
+}
+function initDawra(){
+  if(!window.DAW||window.__dawInit)return;window.__dawInit=true;
+  window.DAW.watch(buildDawra,err=>console.error('Dawra error:',err));
+}
+function renderDawAdmin(){
+  const box=$('dawAdmin');
+  if(window.IS_ADMIN){
+    const empty=!dawFire.length;
+    box.innerHTML=`<div class="panel"><strong>🛠 অ্যাডমিন প্যানেল</strong><div class="btn-row">${empty?'<button type="button" class="btn gold" id="dawImp">📥 বর্তমান তালিকা ডাটাবেসে তুলুন (একবার)</button>':'<button type="button" class="btn" id="dawAdd">➕ নতুন ছাত্র যোগ করুন</button>'}<button type="button" class="btn outline" id="dawOut">লগআউট</button></div><p class="subtext" id="dawMsg">${empty?'সম্পাদনা চালু করতে আগে একবার "ডাটাবেসে তুলুন" চাপুন।':''}</p></div>`;
+    $('dawOut').onclick=()=>window.GAL&&window.GAL.logout();
+    if(empty)$('dawImp').onclick=async()=>{
+      if(!window.DAW){$('dawMsg').textContent='সংযোগ হচ্ছে, একটু পরে আবার চেষ্টা করুন।';return;}
+      if(!confirm('বর্তমান সব শিক্ষাবর্ষের তালিকা ডাটাবেসে তোলা হবে। এটা শুধু একবারই করবেন। চালিয়ে যাবেন?'))return;
+      const rows=[];STATIC_DAWRA.forEach(y=>y.students.forEach((s,i)=>rows.push({year:y.year,hijri:y.hijri,name:s[0],address:s[1],phone:s[2],no:i+1})));
+      $('dawImp').disabled=true;$('dawMsg').textContent='আপলোড হচ্ছে...';
+      try{await window.DAW.importAll(rows);$('dawMsg').textContent='✅ সম্পন্ন হয়েছে';}
+      catch(e){console.error(e);$('dawImp').disabled=false;$('dawMsg').textContent='ব্যর্থ: '+(e.message||e);}
+    };
+    else $('dawAdd').onclick=()=>openDawModal(null);
+  }else if(dawLoginOpen){
+    box.innerHTML=`<div class="panel"><strong>🔐 অ্যাডমিন লগইন</strong><input id="dawEmail" class="input" type="email" placeholder="ইমেইল" autocomplete="username"><input id="dawPass" class="input" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password"><div class="btn-row"><button type="button" class="btn" id="dawIn">লগইন</button><button type="button" class="btn outline" id="dawNo">বাতিল</button></div><p class="subtext" id="dawLoginMsg"></p></div>`;
+    $('dawNo').onclick=()=>{dawLoginOpen=false;renderDawAdmin();};
+    $('dawIn').onclick=async()=>{
+      if(!window.GAL){$('dawLoginMsg').textContent='সংযোগ হচ্ছে, একটু পরে আবার চেষ্টা করুন।';return;}
+      try{await window.GAL.login($('dawEmail').value.trim(),$('dawPass').value);}
+      catch(e){$('dawLoginMsg').textContent='লগইন হয়নি। ইমেইল ও পাসওয়ার্ড যাচাই করুন।';}
+    };
+  }else{
+    box.innerHTML='<p class="subtext"><button type="button" class="gal-admin-link" id="dawLink">🔐 অ্যাডমিন</button></p>';
+    $('dawLink').onclick=()=>{dawLoginOpen=true;renderDawAdmin();};
+  }
+}
+function openDawModal(id){
+  dawEditId=id;const r=id?dawFire.find(x=>x.id===id):null,cur=dawraData.find(y=>y.year===dawraYear);
+  $('dTitle').textContent=r?'✏️ ছাত্র সম্পাদনা':'➕ নতুন ছাত্র যোগ';
+  $('dYear').value=r?(r.year||''):(cur?cur.year:'');$('dHijri').value=r?(r.hijri||''):(cur?cur.hijri:'');
+  $('dName').value=r?(r.name||''):'';$('dAddr').value=r?(r.address||''):'';$('dPhone').value=r?(r.phone||''):'';
+  $('yearList').innerHTML=dawraData.map(y=>`<option value="${esc(y.year)}">`).join('');
+  $('dMsg').textContent='';$('dawModal').hidden=false;
+}
+$('dCancel').onclick=()=>{$('dawModal').hidden=true;};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('dawModal').hidden=true;});
+$('dSave').onclick=async()=>{
+  const v={year:$('dYear').value.trim(),hijri:$('dHijri').value.trim(),name:$('dName').value.trim(),address:$('dAddr').value.trim(),phone:$('dPhone').value.trim()},msg=$('dMsg');
+  if(!v.year||!v.name){msg.textContent='শিক্ষাবর্ষ ও নাম লিখুন।';return;}
+  if(!window.DAW){msg.textContent='সংযোগ হচ্ছে, একটু পরে আবার চেষ্টা করুন।';return;}
+  $('dSave').disabled=true;msg.textContent='সংরক্ষণ হচ্ছে...';
+  try{
+    if(dawEditId)await window.DAW.update(dawEditId,v);
+    else{const same=dawraData.find(y=>y.year===v.year);const no=same?Math.max(0,...same.students.map(x=>x.no||0))+1:1;await window.DAW.add({...v,no});}
+    dawraYear=v.year;$('dawModal').hidden=true;
+  }catch(e){console.error(e);msg.textContent='সংরক্ষণ হয়নি: '+(e.message||e);}
+  $('dSave').disabled=false;
+};
+$('dawraList').addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-dedit]');if(ed){openDawModal(ed.dataset.dedit);return;}
+  const d=e.target.closest('[data-ddel]');if(!d)return;
+  const r=dawFire.find(x=>x.id===d.dataset.ddel);if(!r)return;
+  if(!confirm(`"${r.name||'এই ছাত্র'}" কে মুছে ফেলবেন?`))return;
+  try{await window.DAW.remove(r.id);}catch(err){console.error(err);alert('মুছতে ব্যর্থ: '+(err.message||err));}
+});
+addEventListener('adminchange',()=>{dawLoginOpen=false;renderDawAdmin();renderDawra();});
+renderDawAdmin();
 
 /* সদস্য তালিকা (Firestore) */
 let allMembers=[],memberType='সবাই';
@@ -591,7 +691,7 @@ function initGallery(){
   window.GAL.onAuth(u=>renderGalAdmin(u));
   window.GAL.watch(list=>{galItems=list;renderGallery();},err=>{console.error(err);$('galGrid').innerHTML='<p class="empty">ছবি লোড করা যায়নি। Firestore Rules যাচাই করুন।</p>';});
 }
-addEventListener('galready',()=>{if(location.hash==='#gallery')initGallery();if(location.hash==='#feedback')initFeedback();});
+addEventListener('galready',()=>{if(location.hash==='#gallery')initGallery();if(location.hash==='#feedback')initFeedback();if(location.hash==='#dawra')initDawra();});
 
 /* মতামত */
 let fbItems=[],fbAdmin=false;
@@ -648,6 +748,13 @@ window.MEM={
  update:(id,data)=>updateDoc(doc(db,'members',id),data),
  remove:id=>deleteDoc(doc(db,'members',id)),
  renumber:async ops=>{for(let i=0;i<ops.length;i+=400){const b=writeBatch(db);ops.slice(i,i+400).forEach(o=>b.update(doc(db,'members',o.id),{[o.key]:o.no}));await b.commit();}}
+};
+window.DAW={
+ watch:(ok,fail)=>onSnapshot(collection(db,'dawra'),s=>ok(s.docs.map(d=>{const x=d.data();return{id:d.id,...x,t:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0};})),fail),
+ add:data=>addDoc(collection(db,'dawra'),{...data,createdAt:serverTimestamp()}),
+ update:(id,data)=>updateDoc(doc(db,'dawra',id),data),
+ remove:id=>deleteDoc(doc(db,'dawra',id)),
+ importAll:async rows=>{for(let i=0;i<rows.length;i+=450){const b=writeBatch(db);rows.slice(i,i+450).forEach(r=>b.set(doc(collection(db,'dawra')),{...r,createdAt:serverTimestamp()}));await b.commit();}}
 };
 window.FB={
  watch:(ok,fail)=>onSnapshot(query(collection(db,'feedback'),orderBy('createdAt','desc'),limit(50)),s=>ok(s.docs.map(d=>{const x=d.data();return{id:d.id,name:x.name,message:x.message,t:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0};})),fail),
