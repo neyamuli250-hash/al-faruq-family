@@ -728,4 +728,174 @@ $('mSave').onclick=async()=>{
   try{
     if(memEditId){
       const m=allMembers.find(x=>x.id===memEditId),upd={};
-      ['name','phone','address','type','batch'].forEach(f=>{upd[findKey(m,f)]=v[f];}
+      ['name','phone','address','type','batch'].forEach(f=>{upd[findKey(m,f)]=v[f];});
+      await window.MEM.update(memEditId,upd);
+    }else{
+      await window.MEM.add({...v,memberNo:allMembers.length+1});
+    }
+    $('memModal').hidden=true;
+  }catch(e){console.error(e);msg.textContent='সংরক্ষণ হয়নি: '+(e.message||e);}
+  $('mSave').disabled=false;
+};
+$('membersList').addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-edit]');if(ed){openMemModal(ed.dataset.edit);return;}
+  const d=e.target.closest('[data-mdel]');if(!d)return;
+  const m=allMembers.find(x=>x.id===d.dataset.mdel);if(!m)return;
+  if(!confirm(`"${m.name||'এই সদস্য'}" কে মুছে ফেলবেন?`))return;
+  try{
+    await window.MEM.remove(m.id);
+    const ops=[];allMembers.filter(x=>x.id!==m.id).forEach((x,i)=>{if(x._no!==i+1)ops.push({id:x.id,key:findKey(x,'no'),no:i+1});});
+    if(ops.length)await window.MEM.renumber(ops);
+  }catch(err){console.error(err);alert('মুছতে ব্যর্থ: '+(err.message||err));}
+});
+addEventListener('adminchange',()=>{memLoginOpen=false;renderMemAdmin();if(allMembers.length)applyMemberFilters();});
+renderMemAdmin();
+
+/* গ্যালারি (Firestore + অ্যাডমিন লগইন) */
+let galAdmin=false,galItems=[],galLoginOpen=false;
+function renderGallery(){
+  const g=$('galGrid');
+  g.innerHTML=galItems.length?galItems.map(x=>`<div class="gal-item" data-id="${esc(x.id)}"><img loading="lazy" src="${esc(x.thumb)}" alt="">${x.caption?`<p>${esc(x.caption)}</p>`:''}${galAdmin?`<button type="button" class="gal-del" data-del="${esc(x.id)}">🗑 মুছুন</button>`:''}</div>`).join(''):'<p class="empty">এখনো কোনো ছবি যোগ করা হয়নি।</p>';
+}
+async function shrink(file,max,q){
+  const url=URL.createObjectURL(file);
+  const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
+  const sc=Math.min(1,max/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  let out=c.toDataURL('image/jpeg',q);
+  while(out.length>900000&&q>0.3){q-=0.1;out=c.toDataURL('image/jpeg',q);}
+  return out;
+}
+function renderGalAdmin(user){
+  galAdmin=!!user;const box=$('galAdmin');
+  if(user){
+    box.innerHTML=`<div class="panel"><strong>📤 নতুন ছবি যোগ করুন</strong><input id="galFiles" class="input" type="file" accept="image/*" multiple><input id="galCap" class="input" placeholder="ছবির বিবরণ (ঐচ্ছিক)"><div class="btn-row"><button type="button" class="btn" id="galUp">আপলোড করুন</button><button type="button" class="btn outline" id="galOut">লগআউট</button></div><p class="subtext" id="galMsg"></p></div>`;
+    $('galOut').onclick=()=>window.GAL.logout();
+    $('galUp').onclick=async()=>{
+      const files=[...$('galFiles').files],cap=$('galCap').value.trim(),msg=$('galMsg');
+      if(!files.length){msg.textContent='আগে ছবি বাছাই করুন।';return;}
+      $('galUp').disabled=true;let ok=0;
+      for(let i=0;i<files.length;i++){
+        msg.textContent=`আপলোড হচ্ছে... (${bn(i+1)}/${bn(files.length)})`;
+        try{const thumb=await shrink(files[i],420,.7),full=await shrink(files[i],1100,.75);await window.GAL.add(thumb,full,cap);ok++;}
+        catch(e){console.error(e);msg.textContent='একটি ছবি আপলোড হয়নি: '+(e.message||e);}
+      }
+      msg.textContent=`${bn(ok)}টি ছবি যোগ হয়েছে ✅`;$('galFiles').value='';$('galCap').value='';$('galUp').disabled=false;
+    };
+  }else if(galLoginOpen){
+    box.innerHTML=`<div class="panel"><strong>🔐 অ্যাডমিন লগইন</strong><input id="galEmail" class="input" type="email" placeholder="ইমেইল" autocomplete="username"><input id="galPass" class="input" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password"><div class="btn-row"><button type="button" class="btn" id="galIn">লগইন</button></div><p class="subtext" id="galMsg"></p></div>`;
+    $('galIn').onclick=async()=>{
+      try{await window.GAL.login($('galEmail').value.trim(),$('galPass').value);galLoginOpen=false;}
+      catch(e){$('galMsg').textContent='লগইন হয়নি। ইমেইল ও পাসওয়ার্ড যাচাই করুন।';}
+    };
+  }else box.innerHTML='';
+  renderGallery();
+}
+$('galAdminLink').onclick=()=>{galLoginOpen=!galLoginOpen;renderGalAdmin(galAdmin?{}:null);};
+async function openLightbox(g){
+  const im=$('lbImg');im.dataset.id=g.id;im.src=g.thumb;$('lbCap').textContent=g.caption||'';$('lightbox').hidden=false;
+  try{const f=await window.GAL.full(g.id);if(f&&!$('lightbox').hidden&&im.dataset.id===g.id)im.src=f;}catch(e){console.error(e);}
+}
+const closeLb=()=>{$('lightbox').hidden=true;$('lbImg').removeAttribute('src');};
+$('lbClose').onclick=closeLb;
+$('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLb();});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+$('galGrid').addEventListener('click',async e=>{
+  const d=e.target.closest('[data-del]');
+  if(d){if(confirm('ছবিটি মুছে ফেলবেন?')){try{await window.GAL.remove(d.dataset.del);}catch(err){alert('মুছতে ব্যর্থ: '+(err.message||err));}}return;}
+  const it=e.target.closest('.gal-item');if(!it)return;
+  const g=galItems.find(x=>x.id===it.dataset.id);if(g)openLightbox(g);
+});
+function initGallery(){
+  if(!window.GAL||window.__galInit)return;window.__galInit=true;
+  window.GAL.onAuth(u=>renderGalAdmin(u));
+  window.GAL.watch(list=>{galItems=list;renderGallery();},err=>{console.error(err);$('galGrid').innerHTML='<p class="empty">ছবি লোড করা যায়নি। Firestore Rules যাচাই করুন।</p>';});
+}
+addEventListener('galready',()=>{if(location.hash==='#gallery')initGallery();if(location.hash==='#feedback')initFeedback();if(location.hash==='#dawra')initDawra();if(location.hash==='#committee'||location.hash==='#contact')initCommittee();});
+
+/* মতামত */
+let fbItems=[],fbAdmin=false;
+function renderFeedback(){
+  $('fbList').innerHTML=fbItems.length?fbItems.map(x=>`<div class="fb-item"><strong>${esc(x.name||'নামহীন')}</strong>${x.t?`<small>${new Date(x.t).toLocaleDateString('bn-BD')}</small>`:''}<p>${esc(x.message)}</p>${fbAdmin?`<button type="button" class="fb-del" data-del="${esc(x.id)}">🗑 মুছুন</button>`:''}</div>`).join(''):'<p class="empty">এখনো কোনো মতামত আসেনি। প্রথম মতামতটি আপনিই দিন।</p>';
+}
+$('fbList').addEventListener('click',async e=>{
+  const d=e.target.closest('[data-del]');if(!d)return;
+  if(confirm('মতামতটি মুছে ফেলবেন?')){try{await window.FB.remove(d.dataset.del);}catch(err){alert('মুছতে ব্যর্থ: '+(err.message||err));}}
+});
+$('fbSend').onclick=async()=>{
+  const st=$('fbStatus'),msg=$('fbMsg').value.trim(),name=$('fbName').value.trim()||'নামহীন';
+  if(!window.FB){st.textContent='সংযোগ হচ্ছে, একটু পরে আবার চেষ্টা করুন।';return;}
+  if(!msg){st.textContent='আগে মতামত লিখুন।';return;}
+  try{const last=+localStorage.getItem('fbLast')||0;if(Date.now()-last<60000){st.textContent='একটু পরে আবার পাঠান (১ মিনিট অপেক্ষা করুন)।';return;}}catch(e){}
+  $('fbSend').disabled=true;st.textContent='পাঠানো হচ্ছে...';
+  try{await window.FB.add(name,msg);$('fbMsg').value='';st.textContent='জাযাকুমুল্লাহ! আপনার মতামত যুক্ত হয়েছে ✅';try{localStorage.setItem('fbLast',Date.now());}catch(e){}}
+  catch(e){console.error(e);st.textContent='পাঠানো যায়নি। Firestore Rules যাচাই করুন।';}
+  $('fbSend').disabled=false;
+};
+function initFeedback(){
+  if(!window.FB||window.__fbInit)return;window.__fbInit=true;
+  window.FB.watch(list=>{fbItems=list;renderFeedback();},err=>{console.error(err);$('fbList').innerHTML='<p class="empty">মতামত লোড করা যায়নি। Firestore Rules যাচাই করুন।</p>';});
+}
+addEventListener('adminchange',()=>{fbAdmin=!!window.IS_ADMIN;renderFeedback();});
+
+/* কাউন্টডাউন */
+const target=new Date('2026-12-19T09:00:00+06:00').getTime();
+function updateCountdown(){
+  const diff=target-Date.now();
+  if(diff<=0){$('countdown').style.display='none';$('countdownMessage').textContent='আলহামদুলিল্লাহ! সম্মেলনের নির্ধারিত সময় শুরু হয়েছে।';clearInterval(timer);return;}
+  $('days').textContent=bn(Math.floor(diff/864e5));$('hours').textContent=bn(Math.floor(diff%864e5/36e5));
+  $('minutes').textContent=bn(Math.floor(diff%36e5/6e4));$('seconds').textContent=bn(Math.floor(diff%6e4/1e3));
+}
+const timer=setInterval(updateCountdown,1000);updateCountdown();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getFirestore, collection, onSnapshot, addDoc, updateDoc, writeBatch, doc, setDoc, getDoc, deleteDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+const firebaseConfig={apiKey:"AIzaSyDX1LlHwduiK2LzHVatgLUkuMLza5CDkjM",authDomain:"abnaye-muhammadnagar.firebaseapp.com",projectId:"abnaye-muhammadnagar",storageBucket:"abnaye-muhammadnagar.firebasestorage.app",messagingSenderId:"706252909814",appId:"1:706252909814:web:ba4ccbd13a0055a1a090d7"};
+const app=initializeApp(firebaseConfig);const db=getFirestore(app);const auth=getAuth(app);
+window.GAL={
+ watch:(ok,fail)=>onSnapshot(query(collection(db,'gallery'),orderBy('createdAt','desc'),limit(60)),s=>ok(s.docs.map(d=>({id:d.id,...d.data()}))),fail),
+ add:async(thumb,full,caption)=>{const ref=doc(collection(db,'gallery'));await setDoc(doc(db,'galleryFull',ref.id),{img:full});await setDoc(ref,{thumb,caption,createdAt:serverTimestamp()});},
+ full:async id=>{const s=await getDoc(doc(db,'galleryFull',id));return s.exists()?s.data().img:null;},
+ remove:async id=>{await deleteDoc(doc(db,'gallery',id));await deleteDoc(doc(db,'galleryFull',id));},
+ login:(e,p)=>signInWithEmailAndPassword(auth,e,p),
+ logout:()=>signOut(auth),
+ onAuth:cb=>onAuthStateChanged(auth,cb)
+};
+window.MEM={
+ add:data=>addDoc(collection(db,'members'),{...data,createdAt:serverTimestamp()}),
+ update:(id,data)=>updateDoc(doc(db,'members',id),data),
+ remove:id=>deleteDoc(doc(db,'members',id)),
+ renumber:async ops=>{for(let i=0;i<ops.length;i+=400){const b=writeBatch(db);ops.slice(i,i+400).forEach(o=>b.update(doc(db,'members',o.id),{[o.key]:o.no}));await b.commit();}}
+};
+window.DAW={
+ watch:(ok,fail)=>onSnapshot(collection(db,'dawra'),s=>ok(s.docs.map(d=>{const x=d.data();return{id:d.id,...x,t:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0};})),fail),
+ add:data=>addDoc(collection(db,'dawra'),{...data,createdAt:serverTimestamp()}),
+ update:(id,data)=>updateDoc(doc(db,'dawra',id),data),
+ remove:id=>deleteDoc(doc(db,'dawra',id)),
+ importAll:async rows=>{for(let i=0;i<rows.length;i+=450){const b=writeBatch(db);rows.slice(i,i+450).forEach(r=>b.set(doc(collection(db,'dawra')),{...r,createdAt:serverTimestamp()}));await b.commit();}}
+};
+window.COM={
+ watch:(ok,fail)=>onSnapshot(collection(db,'committee'),s=>ok(s.docs.map(d=>{const x=d.data();return{id:d.id,...x,t:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0};})),fail),
+ add:data=>addDoc(collection(db,'committee'),{...data,createdAt:serverTimestamp()}),
+ update:(id,data)=>updateDoc(doc(db,'committee',id),data),
+ remove:id=>deleteDoc(doc(db,'committee',id)),
+ startEmpty:()=>setDoc(doc(db,'committee','_init'),{init:true}),
+ importAll:async rows=>{const b=writeBatch(db);b.set(doc(db,'committee','_init'),{init:true});rows.forEach(r=>b.set(doc(collection(db,'committee')),{...r,createdAt:serverTimestamp()}));await b.commit();},
+ clearAll:async ids=>{for(let i=0;i<ids.length;i+=450){const b=writeBatch(db);ids.slice(i,i+450).forEach(id=>b.delete(doc(db,'committee',id)));await b.commit();}}
+};
+window.FB={
+ watch:(ok,fail)=>onSnapshot(query(collection(db,'feedback'),orderBy('createdAt','desc'),limit(50)),s=>ok(s.docs.map(d=>{const x=d.data();return{id:d.id,name:x.name,message:x.message,t:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0};})),fail),
+ add:(name,message)=>addDoc(collection(db,'feedback'),{name,message,createdAt:serverTimestamp()}),
+ remove:id=>deleteDoc(doc(db,'feedback',id))
+};
+onAuthStateChanged(auth,u=>{window.IS_ADMIN=!!u;window.dispatchEvent(new Event('adminchange'));});
+window.dispatchEvent(new Event('galready'));
+onSnapshot(collection(db,'members'),
+  snap=>window.renderFirestoreMembers(snap.docs.map(d=>({id:d.id,...d.data()}))),
+  err=>{console.error('Firestore error:',err);document.getElementById('membersList').innerHTML='<p class="empty">তালিকা লোড করা যায়নি। ইন্টারনেট সংযোগ ও Firestore Rules যাচাই করুন।</p>';document.getElementById('memberStat').textContent='—';});
+</script>
+</body>
+</html>
