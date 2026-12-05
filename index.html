@@ -7,23 +7,52 @@
 <title>ইত্তিহাদে আবনায়ে মুহাম্মাদনগর</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--green:#075c3a;--deep:#063d29;--mid:#0b7a4b;--gold:#e5c66d;--cream:#f4f7f1;--ink:#183d2b;--muted:#64766b;--line:#dce9df;--soft:#e9f4eb;--shadow:0 6px 20px #063d2912}
 body{margin:0;font-family:"Hind Siliguri","Noto Sans Bengali",Arial,sans-serif;background:var(--cream);color:var(--ink);padding-bottom:84px;line-height:1.6}
 h2{margin:6px 0 12px;font-size:21px;color:var(--deep)}
 button{font-family:inherit}
-header{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--deep),#08794b);color:#fff;padding:26px 18px 30px;text-align:center;border-radius:0 0 30px 30px;box-shadow:0 8px 25px #063d2930}
-header:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-85px;top:-100px;border:1px solid #ffffff18;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff06}
-.brand-icon{font-size:40px}header h1{margin:4px 0 0;font-size:23px;line-height:1.4}header p{margin:6px 0 0;color:#f0dfa5;font-size:14px;letter-spacing:.5px}
+header.site-head{position:relative;overflow:hidden;text-align:center;color:#fff;padding:20px 16px 18px;background:radial-gradient(120% 90% at 50% 0%,#0f6b45 0%,#074a30 45%,#04281b 100%)}
+header.site-head:before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20viewBox%3D%270%200%2080%2080%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e5c66d%27%20stroke-opacity%3D%27.17%27%20stroke-width%3D%271%27%3E%3Cpath%20d%3D%27M40%204L48%2022L66%2014L58%2032L76%2040L58%2048L66%2066L48%2058L40%2076L32%2058L14%2066L22%2048L4%2040L22%2032L14%2014L32%2022Z%27/%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%2740%27%20r%3D%279%27/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px;pointer-events:none}
+header.site-head>*{position:relative}
+.bismillah{font-family:"Aref Ruqaa","Amiri",serif;font-size:28px;line-height:1.7;color:#f0d98d;text-shadow:0 2px 10px #0008}
+.logo{width:96px;height:96px;margin:2px auto 4px;display:block;filter:drop-shadow(0 0 12px #e5c66d77);animation:glow 3.5s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 8px #e5c66d55)}50%{filter:drop-shadow(0 0 18px #f3df9caa)}}
+.site-head h1{margin:2px 0 0;font-size:30px;line-height:1.35;font-weight:700;text-shadow:0 2px 12px #0009}
+.site-head .sub{margin:4px 0 0;color:#f4ecd0;font-size:15px}
+.site-head .motto{margin:2px 0 12px;color:#e5c66d;font-size:12px;letter-spacing:1px}
+.lang{display:inline-flex;gap:2px;padding:4px;border:1px solid #e5c66d88;border-radius:999px;background:#0006}
+.lang button{border:0;background:transparent;color:#f4ecd0;padding:8px 22px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer}
+.lang button.active{background:linear-gradient(135deg,#c9a24a,#f3df9c);color:#3c3216;box-shadow:0 2px 10px #e5c66d55}
+.top-tabs{position:sticky;top:0;z-index:30;display:flex;overflow-x:auto;background:#05301f;border-top:1px solid #e5c66d44;border-bottom:1px solid #e5c66d88;scrollbar-width:none;box-shadow:0 6px 16px #0003}
+.top-tabs::-webkit-scrollbar{display:none}
+.top-tab{flex:0 0 auto;border:0;background:transparent;color:#d6e6dc;padding:13px 16px;font-size:15px;font-weight:500;cursor:pointer;position:relative;white-space:nowrap}
+.top-tab.active{color:#fff;font-weight:700}
+.top-tab.active:after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#c9a24a,#f3df9c)}
 .container{max-width:900px;margin:auto;padding:14px}
 .page{display:none}.page.active{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
-.hero{margin:4px 0 16px;padding:26px 18px;border-radius:22px;color:#fff;text-align:center;background:linear-gradient(135deg,#0a633e,#118556);box-shadow:var(--shadow);position:relative;overflow:hidden}
-.hero:before{content:"✦";position:absolute;left:10px;top:0;color:#ffffff22;font-size:80px}
-.hero h2{color:var(--gold);font-size:24px;margin:2px 0 8px}.hero p{margin:0;color:#f4fff7;line-height:1.9}
-.eyebrow{color:#e7d58e;font-size:12px;letter-spacing:2px}
+.hero{margin:0 0 16px;padding:22px 18px 24px;border-radius:22px;color:#fff;text-align:start;position:relative;overflow:hidden;background:radial-gradient(130% 100% at 70% 0%,#10724a 0%,#08502f 50%,#052f1e 100%);box-shadow:0 10px 28px #063d2940;border:1px solid #e5c66d55}
+.hero:before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20viewBox%3D%270%200%2080%2080%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e5c66d%27%20stroke-opacity%3D%27.17%27%20stroke-width%3D%271%27%3E%3Cpath%20d%3D%27M40%204L48%2022L66%2014L58%2032L76%2040L58%2048L66%2066L48%2058L40%2076L32%2058L14%2066L22%2048L4%2040L22%2032L14%2014L32%2022Z%27/%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%2740%27%20r%3D%279%27/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px;pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff26 50%,transparent 65%);background-size:250% 100%;animation:shine 7s linear infinite;pointer-events:none}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+.hero>*{position:relative;z-index:1}
+.calli{font-family:"Aref Ruqaa","Amiri",serif;font-size:32px;line-height:1.7;color:#f0d98d;text-align:end;text-shadow:0 2px 10px #0008}
+.eyebrow{color:#e7d58e;font-size:13px;letter-spacing:0;margin-bottom:4px}
+.hero h2{font-size:34px;line-height:1.3;margin:6px 0 10px;background:linear-gradient(180deg,#fff 30%,#f3e3a7);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.hero p{margin:0 0 4px;color:#e9f6ee;line-height:1.9;font-size:16px}
+.hero .btn-row{justify-content:flex-start}
+.hero .btn.outline{background:#ffffff12;border:1px solid #e5c66d99;color:#fff}
+.btn.gold{box-shadow:0 4px 14px #e5c66d55}
+[dir=rtl] body{font-family:"Noto Naskh Arabic","Hind Siliguri",Arial,sans-serif}
+.person h3{unicode-bidi:plaintext}
+[dir=rtl] .gal-del{right:auto;left:6px}
+[dir=rtl] .lightbox .x{right:auto;left:16px}
+[dir=rtl] .fb-item small{margin-left:0;margin-right:6px}
+[dir=rtl] .notice{border-left:1px solid #d4e6d7;border-right:4px solid var(--mid)}
+@media(prefers-reduced-motion:reduce){.logo,.hero:after{animation:none!important}}
 .panel,.event-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
 .event-date{font-size:20px;color:var(--green);font-weight:700;text-align:center}
 .subtext{text-align:center;color:var(--muted);margin:6px 0}
@@ -100,13 +129,14 @@ textarea.input{min-height:100px;resize:vertical}
 </style>
 </head>
 <body>
-<header><div class="brand-icon">🕌</div><h1>ইত্তিহাদে আবনায়ে মুহাম্মাদনগর</h1><p>ঐক্য • স্মৃতি • ইলম • ভ্রাতৃত্ব</p></header>
+<header class="site-head"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeab0"/><stop offset="1" stop-color="#c9a24a"/></linearGradient><mask id="cm"><rect width="120" height="120" fill="#fff"/><circle cx="65" cy="30" r="7.5" fill="#000"/></mask></defs><path d="M22 112V60C22 38 44 22 60 6C76 22 98 38 98 60V112" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/><path d="M29 112V62C29 44 47 31 60 16C73 31 91 44 91 62V112" fill="none" stroke="url(#lg)" stroke-width="1.2" opacity=".6"/><circle cx="60" cy="31" r="8.5" fill="url(#lg)" mask="url(#cm)"/><path d="M72 22l1.1 3 3.2.1-2.5 2 .9 3.1-2.7-1.8-2.7 1.8.9-3.1-2.5-2 3.2-.1z" fill="url(#lg)"/><path d="M45 80C45 64 52 55 60 55S75 64 75 80z" fill="url(#lg)"/><path d="M60 55v-7" stroke="url(#lg)" stroke-width="2"/><circle cx="60" cy="46" r="1.6" fill="url(#lg)"/><rect x="33" y="62" width="6" height="18" fill="url(#lg)"/><path d="M33 62l3-9 3 9z" fill="url(#lg)"/><rect x="81" y="62" width="6" height="18" fill="url(#lg)"/><path d="M81 62l3-9 3 9z" fill="url(#lg)"/><rect x="30" y="80" width="60" height="7" rx="1.5" fill="url(#lg)"/><path d="M60 96C50 90 38 90 27 94V108C38 104 50 104 60 110Z" fill="url(#lg)"/><path d="M60 96C70 90 82 90 93 94V108C82 104 70 104 60 110Z" fill="url(#lg)" opacity=".85"/><path d="M60 96V110" stroke="#063d29" stroke-width="1.5"/></svg><h1>ইত্তিহাদে আবনায়ে মুহাম্মাদনগর</h1><p class="sub">জামিয়া উমার বিন খাত্তাব (রা.), খুলনা</p><p class="motto">ঐক্য • স্মৃতি • ইলম • ভ্রাতৃত্ব</p><div class="lang" role="group"><button type="button" data-lang="bn" class="active">বাংলা</button><button type="button" data-lang="ar">العربية</button></div></header>
+<nav class="top-tabs" id="topTabs"><button type="button" class="top-tab active" data-page="home" onclick="openPage('home')">হোম</button><button type="button" class="top-tab" data-page="events" onclick="openPage('events')">সম্মেলন</button><button type="button" class="top-tab" data-page="registration" onclick="openPage('registration')">রেজিস্ট্রেশন</button><button type="button" class="top-tab" data-page="members" onclick="openPage('members')">সদস্য</button><button type="button" class="top-tab" data-page="committee" onclick="openPage('committee')">কমিটি</button><button type="button" class="top-tab" data-page="dawra" onclick="openPage('dawra')">দাওরা</button><button type="button" class="top-tab" data-page="ifta" onclick="openPage('ifta')">ইফতা</button><button type="button" class="top-tab" data-page="notices" onclick="openPage('notices')">নোটিশ</button><button type="button" class="top-tab" data-page="gallery" onclick="openPage('gallery')">গ্যালারি</button><button type="button" class="top-tab" data-page="feedback" onclick="openPage('feedback')">মতামত</button><button type="button" class="top-tab" data-page="contact" onclick="openPage('contact')">যোগাযোগ</button></nav>
 <main class="container">
 
 <section id="home" class="page active">
-<div class="hero"><div class="eyebrow"> ❖ اِتِّــحَــادُ أَبْــنَــاءِ مُــحَــمَّــد نَــغَــر ❖ </div><h2>আবনা ও ফুযালা পরিবার</h2><p>স্মৃতির বন্ধনে, ভালোবাসার মিলনে<br>একসাথে এগিয়ে চলি</p>
-<div class="btn-row"><button class="btn gold" onclick="openPage('registration')">📝 রেজিস্ট্রেশন করুন</button><button class="btn outline" onclick="openPage('members')">👥 সদস্য তালিকা</button></div></div>
-<div class="event-box"><div class="event-date">আবনা ও ফুযালা সম্মেলন ২০২৬ ইং</div>
+<div class="hero"><div class="calli">مُلْتَقَى الْأَبْنَاءِ وَالْفُضَلَاءِ</div><div class="eyebrow"> ❖ اِتِّــحَــادُ أَبْــنَــاءِ مُــحَــمَّــد نَــغَــر ❖ </div><h2>আবনা ও ফুযালা সম্মেলন ২০২৬ ইং</h2><p>স্মৃতির বন্ধনে, ভালোবাসার মিলনে<br>একসাথে এগিয়ে চলি</p>
+<div class="btn-row"><button class="btn gold" onclick="openPage('registration')">📝 রেজিস্ট্রেশন করুন</button><button class="btn outline" onclick="openPage('members')">👥 সদস্য তালিকা</button><a class="btn outline" href="https://www.google.com/maps/search/?api=1&amp;query=%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%89%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%A8%20%E0%A6%96%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AC%20%28%E0%A6%B0%E0%A6%BE.%29%2C%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%2C%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE" target="_blank" rel="noopener">📍 Google Maps</a></div></div>
+<div class="event-box"><div class="event-date">সম্মেলনের তারিখ ও সময়</div>
 <p class="subtext">📅 ১৯ ডিসেম্বর ২০২৬ ইং · 🕘 সকাল ৯টা থেকে</p>
 <div class="countdown" id="countdown"><div class="time-box"><strong id="days">--</strong><span>দিন</span></div><div class="time-box"><strong id="hours">--</strong><span>ঘণ্টা</span></div><div class="time-box"><strong id="minutes">--</strong><span>মিনিট</span></div><div class="time-box"><strong id="seconds">--</strong><span>সেকেন্ড</span></div></div>
 <p class="subtext" id="countdownMessage">সম্মেলনের অপেক্ষায়...</p>
@@ -222,7 +252,8 @@ textarea.input{min-height:100px;resize:vertical}
 
 <script>
 const $=id=>document.getElementById(id);
-const bn=n=>Number(n).toLocaleString('bn-BD');
+let LANG='bn';
+const bn=n=>Number(n).toLocaleString(LANG==='ar'?'ar-EG':'bn-BD');
 const toEn=s=>String(s??'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>(String(s)+' '+toEn(s)).toLowerCase();
@@ -244,7 +275,8 @@ const pageIds=[...document.querySelectorAll('.page')].map(p=>p.id);
 function showPage(id){
   if(!pageIds.includes(id))id='home';
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  document.querySelectorAll('.nav-btn,.top-tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  const at=document.querySelector('.top-tab.active');if(at&&at.scrollIntoView)at.scrollIntoView({inline:'center',block:'nearest'});
   window.scrollTo({top:0,behavior:'smooth'});
   if(id==='gallery')initGallery();
   if(id==='feedback')initFeedback();
@@ -817,7 +849,7 @@ addEventListener('galready',()=>{if(location.hash==='#gallery')initGallery();if(
 /* মতামত */
 let fbItems=[],fbAdmin=false;
 function renderFeedback(){
-  $('fbList').innerHTML=fbItems.length?fbItems.map(x=>`<div class="fb-item"><strong>${esc(x.name||'নামহীন')}</strong>${x.t?`<small>${new Date(x.t).toLocaleDateString('bn-BD')}</small>`:''}<p>${esc(x.message)}</p>${fbAdmin?`<button type="button" class="fb-del" data-del="${esc(x.id)}">🗑 মুছুন</button>`:''}</div>`).join(''):'<p class="empty">এখনো কোনো মতামত আসেনি। প্রথম মতামতটি আপনিই দিন।</p>';
+  $('fbList').innerHTML=fbItems.length?fbItems.map(x=>`<div class="fb-item"><strong>${esc(x.name||'নামহীন')}</strong>${x.t?`<small>${new Date(x.t).toLocaleDateString(LANG==='ar'?'ar-EG':'bn-BD')}</small>`:''}<p>${esc(x.message)}</p>${fbAdmin?`<button type="button" class="fb-del" data-del="${esc(x.id)}">🗑 মুছুন</button>`:''}</div>`).join(''):'<p class="empty">এখনো কোনো মতামত আসেনি। প্রথম মতামতটি আপনিই দিন।</p>';
 }
 $('fbList').addEventListener('click',async e=>{
   const d=e.target.closest('[data-del]');if(!d)return;
@@ -848,6 +880,97 @@ function updateCountdown(){
   $('minutes').textContent=bn(Math.floor(diff%36e5/6e4));$('seconds').textContent=bn(Math.floor(diff%6e4/1e3));
 }
 const timer=setInterval(updateCountdown,1000);updateCountdown();
+
+/* ভাষা: বাংলা / আরবি */
+const AR={"ইত্তিহাদে আবনায়ে মুহাম্মাদনগর": "اتحاد أبناء محمد نغر", "জামিয়া উমার বিন খাত্তাব (রা.), খুলনা": "جامعة عمر بن الخطاب رضي الله عنه، خولنا", "ঐক্য • স্মৃতি • ইলম • ভ্রাতৃত্ব": "الوحدة • الذكريات • العلم • الأخوّة", "আবনা ও ফুযালা পরিবার": "أسرة الأبناء والفضلاء", "স্মৃতির বন্ধনে, ভালোবাসার মিলনে": "برباط الذكريات ولقاء المحبة", "একসাথে এগিয়ে চলি": "نمضي معًا إلى الأمام", "রেজিস্ট্রেশন করুন": "سجّل الآن", "সদস্য তালিকা": "قائمة الأعضاء", "আবনা ও ফুযালা সম্মেলন ২০২৬ ইং": "ملتقى الأبناء والفضلاء ٢٠٢٦م", "সম্মেলনের তারিখ ও সময়": "موعد الملتقى وتوقيته", "১৯ ডিসেম্বর ২০২৬ ইং · 🕘 সকাল ৯টা থেকে": "١٩ ديسمبر ٢٠٢٦م · 🕘 من الساعة ٩ صباحًا", "দিন": "يوم", "ঘণ্টা": "ساعة", "মিনিট": "دقيقة", "সেকেন্ড": "ثانية", "সম্মেলনের অপেক্ষায়": "في انتظار الملتقى", "অনুষ্ঠানের বিস্তারিত": "تفاصيل الحفل", "তালিকাভুক্ত সদস্য": "الأعضاء المسجّلون", "সম্মেলন বর্ষ": "عام الملتقى", "প্রয়োজনীয় বিভাগ": "الأقسام الرئيسية", "অনুষ্ঠান ও সম্মেলন": "الحفل والملتقى", "আবনা কমিটিবৃন্দ": "لجنة الأبناء", "অনলাইন রেজিস্ট্রেশন": "التسجيل عبر الإنترنت", "আবনা ও ফুযালা তালিকা": "قائمة الأبناء والفضلاء", "দাওরা ফারেগীন": "خريجو دورة الحديث", "ইফতা সমাপনী তালিকা": "قائمة المنهين لقسم الإفتاء", "নোটিশ": "الإعلانات", "ছবি ও স্মৃতিচারণ": "الصور والذكريات", "আমাদের পরিচিতি": "من نحن", "যোগাযোগ": "تواصل معنا", "মতামত ও পরামর্শ": "الآراء والمقترحات", "অবস্থান (ম্যাপ)": "الموقع (الخريطة)", "বিশেষ ঘোষণা": "إعلان خاص", "অনুষ্ঠানের ফরম রেজিস্ট্রেশনের শেষ তারিখ ১৫ ডিসেম্বর ২০২৬। অতএব সকলকে রেজিস্ট্রেশন করে এই মহৎ অনুষ্ঠানে অংশগ্রহণের আহ্বান জানানো হচ্ছে।": "آخر موعد لتسجيل استمارة الحفل هو ١٥ ديسمبر ٢٠٢٦م. لذا ندعو الجميع إلى التسجيل والمشاركة في هذا الحفل الكريم.", "বিশেষ আকর্ষণ": "فقرة مميزة", "বিগত ১০ বছরের ফারেগীন ছাত্রদের পাগড়ী প্রদান করা হবে।": "سيتم إهداء العمائم لخريجي السنوات العشر الماضية.", "ফিরে যান": "رجوع", "১৯ ডিসেম্বর ২০২৬": "١٩ ديسمبر ٢٠٢٦م", "সকাল ৯টা থেকে অনুষ্ঠান শুরু হবে": "يبدأ الحفل من الساعة ٩ صباحًا", "আবনা ও ফুযালাদের মিলন, স্মৃতিচারণ, পারস্পরিক সম্পর্ক ও ভ্রাতৃত্বের বন্ধন সুদৃঢ় করার উদ্দেশ্যে এই সম্মেলনের আয়োজন।": "يُقام هذا الملتقى لجمع الأبناء والفضلاء، واستذكار الأيام الماضية، وتوثيق أواصر العلاقة والأخوّة بينهم.", "জামিয়া উমার বিন খাত্তাব (রা.)": "جامعة عمر بن الخطاب رضي الله عنه", "মুহাম্মাদনগর, গল্লামারী, খুলনা": "محمدنغر، غلّاماري، خولنا", "মুহাম্মাদনগর, খুলনা": "محمدنغر، خولنا", "Google Maps-এ খুলুন": "افتح في خرائط Google", "আবনা ও ফুযালা সম্মেলন ২০২৬ ইং-এ অংশগ্রহণের জন্য নিচের বাটনে চাপ দিয়ে রেজিস্ট্রেশন সম্পন্ন করুন।": "للمشاركة في ملتقى الأبناء والفضلاء ٢٠٢٦م، اضغط على الزر أدناه لإتمام التسجيل.", "শেষ তারিখ: ১৫ ডিসেম্বর ২০২৬": "آخر موعد: ١٥ ديسمبر ٢٠٢٦م", "নিবন্ধন ফরম পূরণ করুন": "املأ استمارة التسجيل", "সবাই": "الجميع", "আবনা": "الأبناء", "ফুযালা": "الفضلاء", "সকল ব্যাজ / সাল": "كل الدفعات / السنوات", "সদস্য নং": "رقم العضو", "নাম বা ফোন দিয়ে খুঁজুন...": "ابحث بالاسم أو الهاتف...", "তালিকা লোড হচ্ছে...": "جارٍ تحميل القائمة...", "দাওরা ফারেগীন ছাত্রদের তালিকা": "قائمة خريجي دورة الحديث", "শিক্ষাবর্ষ অনুযায়ী ফারেগীন ছাত্রদের তথ্য": "بيانات الخريجين حسب العام الدراسي", "নাম, ঠিকানা বা মোবাইল দিয়ে খুঁজুন...": "ابحث بالاسم أو العنوان أو الهاتف...", "২০২৭ ঈসায়ী সনে ইফতা সমাপনী ছাত্রদের তালিকা": "قائمة طلاب الإفتاء المنهين لعام ٢٠٢٧م", "ইফতা সমাপনী ছাত্রদের পরিচিতি": "تعريف بطلاب قسم الإفتاء المنهين", "নাম, পিতা বা ঠিকানা দিয়ে খুঁজুন...": "ابحث بالاسم أو اسم الأب أو العنوان...", "আবনা ও ফুযালা সম্মেলন ২০২৬ ইং — দায়িত্বশীলদের তালিকা": "ملتقى الأبناء والفضلاء ٢٠٢٦م — قائمة المسؤولين", "সম্মানিত মজলিসে শূরার সদস্যবৃন্দ": "أعضاء مجلس الشورى المحترمون", "সম্মানিত মুয়িনে মজলিসে শূরার সদস্যবৃন্দ": "أعضاء معاوني مجلس الشورى المحترمون", "অনুষ্ঠান পরিচালনা কমিটি": "لجنة إدارة الحفل", "সহযোগী সদস্যবৃন্দ": "الأعضاء المساندون", "১৯ ডিসেম্বর ২০২৬ · ⏰ সকাল ৯টা থেকে": "١٩ ديسمبر ٢٠٢٦م · ⏰ من الساعة ٩ صباحًا", "রেজিস্ট্রেশনের শেষ তারিখ: ১৫ ডিসেম্বর ২০২৬": "آخر موعد للتسجيل: ١٥ ديسمبر ٢٠٢٦م", "সকল গুরুত্বপূর্ণ ঘোষণা ও বিজ্ঞপ্তি এখানে প্রকাশ করা হবে।": "ستُنشر هنا جميع الإعلانات والإشعارات المهمة.", "ছবি লোড হচ্ছে...": "جارٍ تحميل الصور...", "আবনা ও ফুযালাদের পারস্পরিক সম্পর্ক, যোগাযোগ, ঐক্য ও বিভিন্ন কার্যক্রমকে সুন্দরভাবে পরিচালনার উদ্দেশ্যে এই প্ল্যাটফর্ম।": "هذه المنصة لتنظيم العلاقات والتواصل والوحدة وسائر الأنشطة بين الأبناء والفضلاء على أحسن وجه.", "প্রধান দায়িত্বশীল": "المسؤولون الرئيسيون", "আপনার মতামত, পরামর্শ বা দোয়ার কথা এখানে লিখুন। সবাই দেখতে পারবে।": "اكتب رأيك أو اقتراحك أو دعاءك هنا، وسيراه الجميع.", "আপনার নাম (ঐচ্ছিক)": "اسمك (اختياري)", "আপনার মতামত লিখুন (সর্বোচ্চ ৫০০ অক্ষর)": "اكتب رأيك (٥٠٠ حرف كحد أقصى)", "মতামত পাঠান": "أرسل رأيك", "মতামত লোড হচ্ছে...": "جارٍ تحميل الآراء...", "সৌজন্যেঃ দারুল ইফতা": "مقدَّم من: دار الإفتاء", "প্রধান মেনু": "القائمة الرئيسية", "হোম": "الرئيسية", "সম্মেলন": "الملتقى", "সদস্য": "الأعضاء", "রেজিস্ট্রেশন": "التسجيل", "কমিটি": "اللجنة", "দাওরা": "الدورة", "ইফতা": "الإفتاء", "গ্যালারি": "المعرض", "মতামত": "الآراء", "নাম দেওয়া হয়নি": "لم يُذكر الاسم", "নম্বরটি যাচাই করুন": "تحقق من الرقم", "মোবাইল নম্বর দেওয়া নেই": "رقم الهاتف غير متوفر", "ফোন করুন": "اتصال", "নামহীন": "مجهول", "এই শর্তে কোনো সদস্য পাওয়া যায়নি।": "لا يوجد أعضاء بهذه الشروط.", "কোনো ছাত্র পাওয়া যায়নি।": "لم يُعثر على أي طالب.", "এই শিক্ষাবর্ষের ছাত্রদের তথ্য এখনো যোগ করা হয়নি।": "لم تُضَف بيانات طلاب هذا العام بعد.", "অনুসন্ধানে কোনো ছাত্র পাওয়া যায়নি।": "لا يوجد طلاب مطابقون للبحث.", "কোনো শিক্ষাবর্ষের তথ্য নেই।": "لا توجد بيانات لأي عام دراسي.", "এখনো কোনো নাম যোগ করা হয়নি।": "لم تُضَف أسماء بعد.", "তথ্য যোগ করা হয়নি।": "لم تُضَف بيانات.", "লোড হচ্ছে...": "جارٍ التحميل...", "এখনো কোনো ছবি যোগ করা হয়নি।": "لم تُضَف صور بعد.", "এখনো কোনো মতামত আসেনি। প্রথম মতামতটি আপনিই দিন।": "لا توجد آراء بعد. كن أول من يكتب رأيه.", "আলহামদুলিল্লাহ! সম্মেলনের নির্ধারিত সময় শুরু হয়েছে।": "الحمد لله! لقد بدأ الموعد المحدد للملتقى."};
+const AR_ROLE={"সভাপতি": "الرئيس", "সহ-সভাপতি": "نائب الرئيس", "সাধারণ সম্পাদক": "الأمين العام", "সহ-সাধারণ সম্পাদক": "نائب الأمين العام", "অর্থ সম্পাদক": "أمين الصندوق", "সহ-অর্থ সম্পাদক": "نائب أمين الصندوق", "প্রচার সম্পাদক": "أمين الإعلام", "সহ-প্রচার সম্পাদক": "نائب أمين الإعلام", "প্রকাশনা সম্পাদক": "أمين النشر", "দপ্তর সম্পাদক": "أمين المكتب", "সদস্য": "عضو", "মজলিসে শূরা সদস্য": "عضو مجلس الشورى", "মুয়িনে মজলিসে শূরা সদস্য": "عضو معاوني مجلس الشورى", "সহযোগী সদস্য": "عضو مساند"};
+const AR_PAT=[
+ [/^মোট পাওয়া গেছে: (.+) জন$/,m=>'العدد: '+m[1]],
+ [/^\S*\s*শিক্ষাবর্ষ: (.+?) ঈসায়ী · \S*\s*মোট (.+?) জন(?: · পাওয়া গেছে (.+?) জন)?$/,m=>'📚 العام الدراسي: '+m[1]+'م · 👥 المجموع: '+m[2]+(m[3]?' · وُجد: '+m[3]:'')],
+ [/^\S*\s*শিক্ষাবর্ষ: (.+?) ইং · (.*)$/,m=>'📚 العام الدراسي: '+m[1]+'م · '+m[2].replace('হি.','هـ')],
+ [/^\S*\s*মোট (.+?) জন(?: · পাওয়া গেছে (.+?) জন)?$/,m=>'👥 المجموع: '+m[1]+(m[2]?' · وُجد: '+m[2]:'')],
+ [/^\S*\s*পিতা: ([\s\S]*)$/,m=>'👤 الأب: '+m[1]],
+ [/^\S*\s*গ্রাম\/এলাকা: ([\s\S]*)$/,m=>'📍 القرية/المنطقة: '+m[1]],
+ [/^\S*\s*পোস্ট: ([\s\S]*)$/,m=>'🏤 البريد: '+m[1]],
+ [/^\S*\s*থানা: ([\s\S]*)$/,m=>'🏘️ المركز: '+m[1]],
+ [/^\S*\s*জেলা: ([\s\S]*)$/,m=>'🗺️ المحافظة: '+m[1]],
+ [/^ব্যাজ: ([\s\S]*)$/,m=>'الدفعة: '+m[1]]
+];
+const AD='٠١٢٣٤٥٦٧٨٩',BD='০১২৩৪৫৬৭৮৯';
+const digAr=t=>t.replace(/[০-৯]/g,d=>AD[BD.indexOf(d)]);
+const NOTR='#memAdmin,#dawAdmin,#comAdmin,#galAdmin,#memModal,#dawModal,#comModal';
+const BN_TITLE=document.title,AR_TITLE='اتحاد أبناء محمد نغر';
+const trDone=new WeakMap();
+function trAr(raw,isRole){
+  const m=raw.match(/^(\s*)([\s\S]*?)(\s*)$/),lead=m[1],t=m[2],trail=m[3];
+  if(!t)return null;
+  let out=null;
+  if(isRole&&AR_ROLE[t])out=AR_ROLE[t];
+  else if(AR[t])out=AR[t];
+  else{
+    for(const [re,fn] of AR_PAT){const mm=t.match(re);if(mm){out=fn(mm);break;}}
+    if(out==null){
+      const c=t.match(/^([^\p{L}\p{N}\p{M}]*)([\s\S]*?)([^\p{L}\p{N}\p{M}]*)$/u);
+      if(c&&c[2]){const k=(isRole&&AR_ROLE[c[2]])||AR[c[2]];if(k)out=c[1]+k+c[3];}
+    }
+  }
+  return out==null?null:lead+out+trail;
+}
+function trNode(n){
+  const par=n.parentElement;if(!par||par.closest(NOTR))return;
+  const d=trDone.get(n);if(d&&n.nodeValue===d.out)return;
+  const orig=n.nodeValue,r=trAr(orig,par.classList.contains('role'));
+  const out=digAr(r==null?orig:r).replace('←','→');
+  if(out!==orig){trDone.set(n,{orig,out});n.nodeValue=out;}
+}
+function trAttrs(el){
+  if(el.closest&&el.closest(NOTR))return;
+  ['placeholder','aria-label'].forEach(a=>{
+    const v=el.getAttribute(a);if(!v)return;
+    if(!el._o){el._o={};el._t={};}
+    if(el._t[a]===v)return;
+    const r=trAr(v,false)||v;el._o[a]=v;el._t[a]=r;el.setAttribute(a,r);
+  });
+}
+function textNodes(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
+  const a=[];let n;while((n=w.nextNode()))a.push(n);return a;
+}
+function translateTree(root){
+  if(root.nodeType===3){trNode(root);return;}
+  if(root.nodeType!==1)return;
+  textNodes(root).forEach(trNode);
+  if(root.matches&&root.matches('[placeholder],[aria-label]'))trAttrs(root);
+  root.querySelectorAll('[placeholder],[aria-label]').forEach(trAttrs);
+}
+function restoreTree(){
+  textNodes(document.body).forEach(n=>{const d=trDone.get(n);if(d&&n.nodeValue===d.out)n.nodeValue=d.orig;trDone.delete(n);});
+  document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{
+    if(el._o){Object.keys(el._o).forEach(a=>{if(el.getAttribute(a)===el._t[a])el.setAttribute(a,el._o[a]);});el._o=null;el._t=null;}
+  });
+}
+const OBS={childList:true,subtree:true,characterData:true};
+const obs=new MutationObserver(ms=>{
+  obs.disconnect();
+  ms.forEach(m=>{if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(n=>translateTree(n));});
+  obs.observe(document.body,OBS);
+});
+function rerender(){
+  try{renderIfta();renderDawraYears();renderDawra();renderCommittee();renderGallery();renderFeedback();if(allMembers.length)applyMemberFilters();updateCountdown();}catch(e){console.error(e);}
+}
+function setLang(l){
+  LANG=l;try{localStorage.setItem('lang',l);}catch(e){}
+  const ar=l==='ar';
+  document.documentElement.lang=ar?'ar':'bn';document.documentElement.dir=ar?'rtl':'ltr';
+  document.title=ar?AR_TITLE:BN_TITLE;
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+  obs.disconnect();
+  if(!ar)restoreTree();
+  rerender();
+  if(ar){translateTree(document.body);obs.observe(document.body,OBS);}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+try{if(localStorage.getItem('lang')==='ar')setLang('ar');}catch(e){}
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
