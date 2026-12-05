@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#064b30">
+<link rel="manifest" href="./manifest.json">
 <title>ইত্তিহাদে আবনায়ে মুহাম্মাদনগর</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1019,6 +1020,14 @@ window.dispatchEvent(new Event('galready'));
 onSnapshot(collection(db,'members'),
   snap=>window.renderFirestoreMembers(snap.docs.map(d=>({id:d.id,...d.data()}))),
   err=>{console.error('Firestore error:',err);document.getElementById('membersList').innerHTML='<p class="empty">তালিকা লোড করা যায়নি। ইন্টারনেট সংযোগ ও Firestore Rules যাচাই করুন।</p>';document.getElementById('memberStat').textContent='—';});
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.log("Service Worker Error:", error));
+  });
+}
 </script>
 </body>
 </html>
