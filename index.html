@@ -128,66 +128,6 @@ textarea.input{min-height:100px;resize:vertical}
 @media(min-width:650px){.grid,.stats{grid-template-columns:repeat(4,1fr)}.years{grid-template-columns:repeat(5,1fr)}.hero h2{font-size:28px}.container{padding:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<style>
-#installAppBtn {
-  display: block;
-  width: 90%;
-  max-width: 360px;
-  margin: 20px auto;
-  padding: 15px;
-  border: 2px solid #d6b45c;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #064b30, #087348);
-  color: #fff;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0,0,0,.18);
-}
-#installAppBtn:active {
-  transform: scale(.98);
-}
-</style>
-
-<button id="installAppBtn">
-  ⬇ অ্যাপ ইনস্টল করুন
-</button>
-
-<script>
-let installPrompt = null;
-
-const installBtn = document.getElementById("installAppBtn");
-
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
-  installPrompt = event;
-});
-
-installBtn.addEventListener("click", async () => {
-  if (installPrompt) {
-    installPrompt.prompt();
-
-    const result = await installPrompt.userChoice;
-
-    if (result.outcome === "accepted") {
-      installBtn.style.display = "none";
-    }
-
-    installPrompt = null;
-  } else if (window.matchMedia("(display-mode: standalone)").matches) {
-    alert("অ্যাপটি ইতিমধ্যে ইনস্টল করা আছে।");
-  } else {
-    alert(
-      "অ্যাপ ইনস্টল করতে Chrome-এর তিন ডট মেনুতে যান। তারপর Install app অথবা Add to Home screen চাপুন।"
-    );
-  }
-});
-
-window.addEventListener("appinstalled", () => {
-  installBtn.style.display = "none";
-});
-</script>
-
 </head>
 <body>
 <header class="site-head"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeab0"/><stop offset="1" stop-color="#c9a24a"/></linearGradient><mask id="cm"><rect width="120" height="120" fill="#fff"/><circle cx="65" cy="30" r="7.5" fill="#000"/></mask></defs><path d="M22 112V60C22 38 44 22 60 6C76 22 98 38 98 60V112" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/><path d="M29 112V62C29 44 47 31 60 16C73 31 91 44 91 62V112" fill="none" stroke="url(#lg)" stroke-width="1.2" opacity=".6"/><circle cx="60" cy="31" r="8.5" fill="url(#lg)" mask="url(#cm)"/><path d="M72 22l1.1 3 3.2.1-2.5 2 .9 3.1-2.7-1.8-2.7 1.8.9-3.1-2.5-2 3.2-.1z" fill="url(#lg)"/><path d="M45 80C45 64 52 55 60 55S75 64 75 80z" fill="url(#lg)"/><path d="M60 55v-7" stroke="url(#lg)" stroke-width="2"/><circle cx="60" cy="46" r="1.6" fill="url(#lg)"/><rect x="33" y="62" width="6" height="18" fill="url(#lg)"/><path d="M33 62l3-9 3 9z" fill="url(#lg)"/><rect x="81" y="62" width="6" height="18" fill="url(#lg)"/><path d="M81 62l3-9 3 9z" fill="url(#lg)"/><rect x="30" y="80" width="60" height="7" rx="1.5" fill="url(#lg)"/><path d="M60 96C50 90 38 90 27 94V108C38 104 50 104 60 110Z" fill="url(#lg)"/><path d="M60 96C70 90 82 90 93 94V108C82 104 70 104 60 110Z" fill="url(#lg)" opacity=".85"/><path d="M60 96V110" stroke="#063d29" stroke-width="1.5"/></svg><h1>ইত্তিহাদে আবনায়ে মুহাম্মাদনগর</h1><p class="sub">জামিয়া উমার বিন খাত্তাব (রা.), খুলনা</p><p class="motto">ঐক্য • স্মৃতি • ইলম • ভ্রাতৃত্ব</p><div class="lang" role="group"><button type="button" data-lang="bn" class="active">বাংলা</button><button type="button" data-lang="ar">العربية</button></div></header>
