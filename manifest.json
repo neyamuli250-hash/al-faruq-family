@@ -1,0 +1,12 @@
+
+{
+  "name": "ইত্তিহাদে আবনায়ে মুহাম্মাদনগর",
+  "short_name": "ইত্তিহাদ",
+  "description": "আবনায়ে মুহাম্মাদনগরের তথ্য ও কার্যক্রম",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#064b30"
+}
