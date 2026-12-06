@@ -127,6 +127,9 @@ textarea.input{min-height:100px;resize:vertical}
 @media(min-width:650px){.gal-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:650px){.grid,.stats{grid-template-columns:repeat(4,1fr)}.years{grid-template-columns:repeat(5,1fr)}.hero h2{font-size:28px}.container{padding:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.reg-rules ol{margin:10px 0 0;padding-inline-start:22px}
+.reg-rules li{margin-bottom:8px;line-height:1.9}
+.reg-form{width:100%;height:1600px;border:0;border-radius:12px;background:#fff}
 </style>
 </head>
 <body>
@@ -171,10 +174,25 @@ textarea.input{min-height:100px;resize:vertical}
 <div class="btn-row"><button class="btn" onclick="openPage('registration')">রেজিস্ট্রেশন করুন</button></div></div>
 <div class="panel"><iframe class="map" src="https://www.google.com/maps?q=%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%89%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%A8%20%E0%A6%96%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AC%20%28%E0%A6%B0%E0%A6%BE.%29%2C%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%2C%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Google Map"></iframe><div class="btn-row"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%89%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%A8%20%E0%A6%96%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AC%20%28%E0%A6%B0%E0%A6%BE.%29%2C%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%80%2C%20%E0%A6%96%E0%A7%81%E0%A6%B2%E0%A6%A8%E0%A6%BE" target="_blank" rel="noopener">📍 Google Maps-এ খুলুন</a></div></div></section>
 
-<section id="registration" class="page"><button class="back" onclick="history.back()">← ফিরে যান</button><h2>📝 অনলাইন রেজিস্ট্রেশন</h2>
-<p class="subtext">আবনা ও ফুযালা সম্মেলন ২০২৬ ইং-এ অংশগ্রহণের জন্য নিচের বাটনে চাপ দিয়ে রেজিস্ট্রেশন সম্পন্ন করুন।</p>
-<div class="event-box"><p class="subtext">শেষ তারিখ: ১৫ ডিসেম্বর ২০২৬</p><div class="btn-row"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc_svaR0HH2WaNdCZCWt8801ECynkK2DhIPqc8nixNQulSRZA/viewform?usp=sharing&amp;ouid=115497088679886151809" target="_blank" rel="noopener">📝 নিবন্ধন ফরম পূরণ করুন</a></div></div></section>
+<section id="registration" class="page"><button class="back" onclick="history.back()">← ফিরে যান</button>
+<h2>📝 আবনা ও ফুযালা সম্মেলন ২০২৬ ইং — রেজিস্ট্রেশন ফরম</h2>
+<p class="subtext" style="text-align:start">📍 জামিয়া উমার বিন খাত্তাব (রা.), মুহাম্মাদনগর মাদ্রাসা, খুলনা<br>⏰ নিবন্ধনের শেষ তারিখ: ১৫ ডিসেম্বর ২০২৬</p>
 
+<div class="notice reg-rules"><strong>অংশগ্রহণের নিয়মাবলী :</strong>
+<ol>
+<li>প্রত্যেককে অবশ্যই কমপক্ষে এক শিক্ষাবর্ষ অত্র মাদ্রাসার ছাত্র হতে হবে অথবা সালানা ইমতিহানে অংশগ্রহণ করতে হবে।</li>
+<li>প্রত্যেককে অবশ্যই যেকোনো প্রতিষ্ঠান থেকে দাওরা ফারেগ হতে হবে অথবা এমন হতে হবে যে, পড়া-লেখা চালিয়ে গেলে দাওরা শেষ হয়ে যেতো।</li>
+<li>ফুযালাদের জন্য নিবন্ধন ফি ৫০০ টাকা এবং অন্যান্য আবনাদের জন্য ২০০ টাকা বিকাশের মাধ্যমে জমা দিয়ে অনলাইন ফর্ম পূরণ করতে হবে অথবা সরাসরি এসে ফরম পূরণ করতে হবে।</li>
+<li>অনলাইন ফর্ম পূরণ করার পর আপনার হোয়াটসঅ্যাপ নাম্বার আমাদের পার্সোনাল গ্রুপে এ্যাড করা হবে।</li>
+</ol>
+<p style="margin:10px 0 0"><strong>সার্বিক যোগাযোগ WhatsApp:</strong> <a href="https://wa.me/8801740007735" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">০১৭৪০০০৭৭৩৫</a></p>
+</div>
+
+<div class="panel" style="padding:8px">
+<iframe class="reg-form" src="https://docs.google.com/forms/d/e/1FAIpQLSc_svaR0HH2WaNdCZCWt8801ECynkK2DhIPqc8nixNQulSRZA/viewform?embedded=true" loading="lazy" title="রেজিস্ট্রেশন ফরম">ফর্ম লোড হচ্ছে...</iframe>
+</div>
+<div class="btn-row"><a class="btn outline" href="https://docs.google.com/forms/d/e/1FAIpQLSc_svaR0HH2WaNdCZCWt8801ECynkK2DhIPqc8nixNQulSRZA/viewform" target="_blank" rel="noopener">🔗 ফর্ম না দেখালে এখানে চাপুন</a></div>
+</section>
 <section id="members" class="page"><button class="back" onclick="history.back()">← ফিরে যান</button><h2>👥 আবনা ও ফুযালা তালিকা</h2>
 <div id="memAdmin"></div>
 <div class="filter-box"><div class="type-tabs" id="typeTabs"><button type="button" class="tab-btn active" data-type="সবাই">সবাই</button><button type="button" class="tab-btn" data-type="আবনা">আবনা</button><button type="button" class="tab-btn" data-type="ফুযালা">ফুযালা</button></div>
