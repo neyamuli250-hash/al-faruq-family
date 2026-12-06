@@ -1,12 +1,12 @@
-
-const CACHE_NAME = "ittihad-app-v2";
+const CACHE_NAME = "ittihad-app-v4";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.json",
   "./ittihad-icon-192.png",
-  "./ittihad-icon-512.png"
+  "./ittihad-icon-512.png",
+  "./jimmadar.js"
 ];
 
 self.addEventListener("install", event => {
