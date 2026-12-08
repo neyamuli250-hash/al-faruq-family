@@ -1,4 +1,4 @@
-const CACHE_NAME = "ittihad-app-v6";
+const CACHE_NAME = "ittihad-app-v7";
 
 const APP_FILES = [
   "./",
