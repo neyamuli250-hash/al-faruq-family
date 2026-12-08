@@ -993,7 +993,7 @@ try{if(localStorage.getItem('lang')==='ar')setLang('ar');}catch(e){}
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, , collection, onSnapshot, addDoc, updateDoc, writeBatch, doc, setDoc, getDoc, deleteDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, onSnapshot, addDoc, updateDoc, writeBatch, doc, setDoc, getDoc, deleteDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyDX1LlHwduiK2LzHVatgLUkuMLza5CDkjM",authDomain:"abnaye-muhammadnagar.firebaseapp.com",projectId:"abnaye-muhammadnagar",storageBucket:"abnaye-muhammadnagar.firebasestorage.app",messagingSenderId:"706252909814",appId:"1:706252909814:web:ba4ccbd13a0055a1a090d7"};
 const app=initializeApp(firebaseConfig); const db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});const auth=getAuth(app);
