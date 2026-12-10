@@ -275,8 +275,8 @@ let LANG='bn';
 const bn=n=>Number(n).toLocaleString(LANG==='ar'?'ar-EG':'bn-BD');
 const toEn=s=>String(s??'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>(String(s)+' '+toEn(s)).toLowerCase();
-/* বৈধ বাংলাদেশি মোবাইল নম্বর (01XXXXXXXXX) বা খালি স্ট্রিং */
+const norm=s=>toEn(s).normalize('NFC').toLowerCase().replace(/[\s:ঃ.\-]/g,'');
+/* বৈধ বাংলাদেশি মোবাইল নম্বর (01Xা খালি স্ট্রিং */
 function normPhone(p){let d=toEn(p).replace(/\D/g,'');if(d.startsWith('880'))d=d.slice(2);else if(d.length===10&&d[0]==='1')d='0'+d;return /^01[3-9]\d{8}$/.test(d)?d:'';}
 const WA_TEXT=encodeURIComponent('আসসালামু আলাইকুম, আমি ইত্তিহাদে আবনায়ে মুহাম্মাদনগর ওয়েবসাইট থেকে আপনার সাথে যোগাযোগ করছি।');
 
