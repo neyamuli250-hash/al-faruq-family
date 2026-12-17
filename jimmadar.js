@@ -152,7 +152,7 @@ function makeList(cfg){
 }
 
 makeList({
-  id:'jimmadar',col:'jimmadar',icon:'🧑‍🏫',title:'সালভিত্তিক জিম্মাদার',
+  id:'jimmadar',col:'jimmadar',icon:'🪪',title:'সালভিত্তিক জিম্মাদার',
   sub:'ব্যাচ / সাল অনুযায়ী জিম্মাদারদের তালিকা',
   searchPh:'নাম, ঠিকানা, ব্যাচ বা মোবাইল দিয়ে খুঁজুন...',
   afterPage:'members',groupKey:'batch',groupLabel:'ব্যাচ',chips:false,
